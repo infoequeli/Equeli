@@ -127,6 +127,47 @@ RUBRICS = [
 # {"slug": "obisk-pri-...", "title": "...", "rubric": "obiski", "date": "2027-01-15", "lede": "Kratek povzetek.",
 #  "body": "<p>Besedilo članka v HTML.</p>"}
 ARTICLES = [
+    dict(slug="hipoterapija-in-fascija-pri-otrocih-s-cerebralno-paralizo", rubric="analize", date="2026-12-07",
+         title="Hipoterapija in fascija pri otrocih s cerebralno paralizo",
+         lede="Konjeniški zavod Epona in UKC Ljubljana sta objavila protokol randomizirane klinične raziskave o vplivu hipoterapije na torakolumbalno fascijo pri otrocih s spastično cerebralno paralizo.",
+         body="""
+<p class="art-meta">Protokol raziskave · Vodja: dr. Sabina Devjak Novak, Konjeniški zavod Epona · <a href="https://doi.org/10.26659/pm3.2025.26.3-4.156" target="_blank" rel="noopener">Objavljeni protokol</a></p>
+<div class="art-stats">
+  <div><b>27</b><span>otrok s spastično cerebralno paralizo, starih 4–12 let</span></div>
+  <div><b>3</b><span>skupine: hipoterapija 1× na teden, 2× na teden in kontrolna skupina</span></div>
+  <div><b>5</b><span>lastnosti fascije, merjenih z napravo MyotonPRO</span></div>
+</div>
+<h2>Izhodišče</h2>
+<p>Učinki hipoterapije na grobo motoriko, ravnotežje in spastičnost pri otrocih s cerebralno paralizo so dobro dokumentirani. Manj pa vemo o tem, kaj se med hipoterapijo dogaja s torakolumbalno fascijo, vezivnim tkivom v ledvenem delu hrbta, ki povezuje mišice trupa in medenice ter sodeluje pri drži in gibanju. Vpliv hipoterapije na to tkivo doslej še ni bil raziskan.</p>
+<p>Raziskava zato preverja kratkoročne učinke hipoterapije na viskoelastične in biomehanske lastnosti fascije ter na kakovost življenja otrok in njihovih staršev oziroma skrbnikov.</p>
+<h2>Kako je zasnovana</h2>
+<ul>
+  <li><strong>Zasnova:</strong> randomizirana kontrolirana raziskava z enojno slepim ocenjevanjem.</li>
+  <li><strong>Udeleženci:</strong> 27 otrok s spastično cerebralno paralizo, starih od 4 do 12 let, na ravni II ali III po lestvici GMFCS, z napotitvijo zdravnika specialista in v redni nevrofizioterapiji.</li>
+  <li><strong>Skupine:</strong> hipoterapija enkrat na teden, hipoterapija dvakrat na teden in kontrolna skupina brez obravnave.</li>
+  <li><strong>Trajanje:</strong> 4 tedne, z meritvami pred, med in po obravnavi.</li>
+  <li><strong>Kraj izvajanja:</strong> Konjeniški zavod Epona, Novo mesto. Sponzor raziskave je UKC Ljubljana.</li>
+</ul>
+<h2>Kaj merijo</h2>
+<p><strong>Fascija.</strong> Z napravo MyotonPRO neinvazivno merijo frekvenco nihanja, togost, logaritemski dekrement, relaksacijo napetosti in lezenje tkiva.</p>
+<p><strong>Gibanje.</strong> Hoja na 10 metrov v udobnem in hitrem tempu, kadenca, stoja na eni nogi z odprtimi in zaprtimi očmi ter funkcionalni doseg naprej in v stran.</p>
+<p><strong>Kakovost življenja.</strong> Vprašalnik CP QOL-Child za otroke in njihove starše oziroma skrbnike.</p>
+<h2>Na katera vprašanja bo odgovorila</h2>
+<ul>
+  <li>Ali hipoterapija spremeni lastnosti torakolumbalne fascije?</li>
+  <li>Ali je pomembno, kako pogosto otrok prihaja na hipoterapijo?</li>
+  <li>Ali so spremembe fascije povezane z gibanjem in s kakovostjo življenja?</li>
+</ul>
+<h2>Zakaj je pomembna</h2>
+<p>Raziskava odpira novo področje razumevanja, kako gibanje konja deluje na telo. Z merljivimi podatki prispeva k z dokazi podprti fizioterapiji in k temu, da hipoterapija postane še trdnejši del celostne obravnave otrok s cerebralno paralizo. Gre za pomemben korak za stroko v Sloveniji.</p>
+<div class="callout"><strong>Opomba.</strong> Objavljen je protokol raziskave, rezultatov še ni. Ko bodo objavljeni, jih bomo predstavili na tej strani.</div>
+<p><a class="btn btn-dark" href="https://doi.org/10.26659/pm3.2025.26.3-4.156" target="_blank" rel="noopener">Preberite objavljeni protokol</a> <a class="btn btn-ghost" href="/za-podpornike/">Podprite raziskavo</a></p>
+<h2>Viri</h2>
+<ul class="refs">
+  <li>Can hippotherapy change the viscoelastic properties of thoracolumbar fascia and quality of life in children with spastic cerebral palsy and their parents/caregivers? A study protocol for a randomized controlled trial (2025). <em>Health, Sports &amp; Rehabilitation Medicine</em>, 26(3–4). doi:10.26659/pm3.2025.26.3-4.156</li>
+  <li>ClinicalTrials.gov, NCT07134582 (HYPPOTER25).</li>
+</ul>
+"""),
     dict(slug="meja-kot-dinamika-blizine-in-razdalje", rubric="analize", date="2026-11-27",
          title="Meja kot dinamika bližine in razdalje",
          lede="Kvalitativna analiza individualne terapije s pomočjo konja: kako se osebne meje pokažejo v telesu in prostoru ob konju, ki se giblje prosto.",
