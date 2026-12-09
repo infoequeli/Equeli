@@ -970,13 +970,39 @@ def research_stats():
 # ================= KNJIŽNICA RAZISKAV =================
 # Vsi viri preverjeni v PubMed (dec. 2026). Povzetki so naši; ne dodajaj virov brez DOI.
 LIBRARY = [
-    ("Gibalne težave in cerebralna paraliza", [
+    ("Gibalne težave in nevrološka stanja", [
         ("Zadnikar, M., & Kastrin, A. (2011)", "Effects of hippotherapy and therapeutic horseback riding on postural control or balance in children with cerebral palsy: a meta-analysis", "Developmental Medicine & Child Neurology, 53(8), 684–691", "10.1111/j.1469-8749.2011.03951.x", "Metaanaliza",
          "Slovenska raziskava (CIRIUS Kamnik). Pregled osmih študij je pokazal izboljšanje posturalne kontrole in ravnotežja pri otrocih s cerebralno paralizo med hipoterapijo in terapevtskim jahanjem. Vzorci so bili majhni."),
+        ("Bernardino, I., et al. (2025)", "Hippotherapy improves gross motor function in children with cerebral palsy: evidence from a systematic review", "NeuroRehabilitation, 57(4), 489–503", "10.1177/10538135251387278", "Sistematični pregled",
+         "25 študij s 602 otroki s cerebralno paralizo. Večina je pokazala klinično pomembno izboljšanje grobe motorike, zlasti stoje in hoje. Kakovost študij je zmerna (majhni vzorci)."),
+        ("Plotas, P., et al. (2024)", "Effects of hippotherapy on motor function of children with cerebral palsy: a systematic review study", "Italian Journal of Pediatrics, 50(1), 188", "10.1186/s13052-024-01715-9", "Sistematični pregled",
+         "Deset novejših študij nakazuje izboljšanje grobe motorike, ravnotežja, koordinacije in hoje pri otrocih od 2 do 14 let, samostojno ali ob drugih terapijah."),
+        ("Santos de Assis, G., et al. (2022)", "Physical therapy with hippotherapy compared to physical therapy alone in children with cerebral palsy: systematic review and meta-analysis", "Developmental Medicine & Child Neurology, 64(2), 156–161", "10.1111/dmcn.15042", "Metaanaliza",
+         "Fizioterapija s hipoterapijo je imela podobne učinke na grobo motoriko kot fizioterapija sama. Raven dokazov je zelo nizka; potrebne so večje in kakovostnejše študije."),
+        ("Faccioli, S., et al. (2023)", "Evidence-based management and motor rehabilitation of cerebral palsy children and adolescents: a systematic review", "Frontiers in Neurology, 14, 1171224", "10.3389/fneur.2023.1171224", "Pregled smernic",
+         "Pregled smernic in sistematičnih pregledov za rehabilitacijo cerebralne paralize. Hipoterapija je umeščena kot možno dopolnilo ciljno usmerjeni fizioterapiji."),
+        ("Vermöhlen, V., et al. (2018)", "Hippotherapy for patients with multiple sclerosis: a multicenter randomized controlled trial (MS-HIPPO)", "Multiple Sclerosis Journal, 24(10), 1375–1382", "10.1177/1352458517721354", "Randomizirana študija",
+         "70 odraslih z multiplo sklerozo. Dvanajst tednov hipoterapije ob običajni obravnavi je izboljšalo ravnotežje, utrujenost, spastičnost in kakovost življenja v primerjavi z običajno obravnavo."),
     ]),
     ("Avtizem", [
         ("Gabriels, R. L., et al. (2015)", "Randomized controlled trial of therapeutic horseback riding in children and adolescents with autism spectrum disorder", "Journal of the American Academy of Child & Adolescent Psychiatry, 54(7), 541–549", "10.1016/j.jaac.2015.04.007", "Randomizirana študija",
          "116 otrok in mladostnikov (6–16 let). Po desetih tednih terapevtskega jahanja so imeli v primerjavi s kontrolno skupino (aktivnosti v hlevu brez konj) manj razdražljivosti in hiperaktivnosti ter boljšo socialno komunikacijo in govor."),
+        ("Hou, Y., et al. (2026)", "Consistent across studies, divergent across outcomes: a three-level meta-analysis of animal-assisted interventions for autism spectrum disorder", "Autism", "10.1177/13623613261502233", "Metaanaliza",
+         "17 študij s 677 udeleženci, večinoma programi s konji. Majhen, a statistično pomemben učinek, najbolj na socialno delovanje. Gotovost dokazov je ocenjena kot nizka."),
+        ("Xiao, N., et al. (2023)", "Effects of equine-assisted activities and therapies for individuals with autism spectrum disorder: systematic review and meta-analysis", "International Journal of Environmental Research and Public Health, 20(3), 2630", "10.3390/ijerph20032630", "Metaanaliza",
+         "25 študij. Izboljšanje socialne kognicije, komunikacije, razdražljivosti in hiperaktivnosti, ne pa na vseh področjih. Za motoriko in senzoriko ni dovolj podatkov."),
+        ("Madigand, J., Rio, M., & Vandevelde, A. (2023)", "Equine assisted services impact on social skills in autism spectrum disorder: a meta-analysis", "Progress in Neuro-Psychopharmacology & Biological Psychiatry, 125, 110765", "10.1016/j.pnpbp.2023.110765", "Metaanaliza",
+         "Pet randomiziranih študij z 240 udeleženci. Pomemben pozitiven vpliv na socialno komunikacijo in socialno kognicijo."),
+        ("Trzmiel, T., et al. (2019)", "Equine assisted activities and therapies in children with autism spectrum disorder: a systematic review and a meta-analysis", "Complementary Therapies in Medicine, 42, 104–113", "10.1016/j.ctim.2018.11.004", "Metaanaliza",
+         "15 študij z 390 otroki. Posamezne študije poročajo o izboljšanju socializacije in vedenja, metaanaliza treh študij pa ni pokazala statistično pomembnih razlik."),
+    ]),
+    ("ADHD in pozornost", [
+        ("Pérez-Gómez, J., et al. (2021)", "Equine-assisted activities and therapies in children with attention-deficit/hyperactivity disorder: a systematic review", "Journal of Psychiatric and Mental Health Nursing, 28(6), 1079–1091", "10.1111/jpm.12710", "Sistematični pregled",
+         "Devet študij. Programi nakazujejo zmanjšanje simptomov ADHD, a je kakovostnih študij premalo za zanesljiv sklep o učinkovitosti."),
+        ("Ahn, B., et al. (2021)", "Effects of equine-assisted activities on attention and quality of life in children with cerebral palsy in a randomized trial: examining the comorbidity with ADHD", "BMC Pediatrics, 21(1), 135", "10.1186/s12887-021-02597-0", "Randomizirana študija",
+         "46 otrok s cerebralno paralizo. Po 16 tednih aktivnosti s konji boljša pozornost; pri otrocih, ki imajo tudi ADHD, še boljše socialno delovanje."),
+        ("Helmer, A., Delore, E., & Bart, O. (2024)", "Equine assisted occupational therapy for children with ADHD (ASTride): protocol development and preliminary study", "Clinical Neuropsychiatry, 21(1), 88–98", "10.36131/cnfioritieditore20240106", "Pilotna študija",
+         "Razvoj protokola delovne terapije s pomočjo konja za otroke z ADHD in preizkus s petimi otroki: izboljšanje izvršilnih funkcij in vsakodnevnega delovanja."),
     ]),
     ("Travma in posttravmatski stres", [
         ("Hediger, K., et al. (2021)", "Effectiveness of animal-assisted interventions for children and adults with post-traumatic stress disorder symptoms: a systematic review and meta-analysis", "European Journal of Psychotraumatology, 12(1), 1879713", "10.1080/20008198.2021.1879713", "Metaanaliza",
@@ -997,10 +1023,16 @@ LIBRARY = [
          "90 dolgotrajno hospitaliziranih psihiatričnih bolnikov. V skupini s psihoterapijo s pomočjo konja je bilo manj incidentov nasilnega vedenja kot ob običajni obravnavi."),
         ("Diaz, L., et al. (2022)", "Equine-assisted services for individuals with substance use disorders: a scoping review", "Substance Abuse Treatment, Prevention, and Policy, 17(1), 81", "10.1186/s13011-022-00506-x", "Pregled literature",
          "Pregled devetih študij pri zdravljenju odvisnosti. Nakazuje morebiten pozitiven vpliv na vztrajanje v zdravljenju, a so dokazi zaradi majhnih vzorcev še nezadostni."),
+        ("Ward, J., Hovey, A., & Brownlee, K. (2022)", "Mental health benefits of mounted equine-assisted therapies: a scoping review", "Health & Social Care in the Community, 30(6), e4920–e4935", "10.1111/hsc.13904", "Pregled literature",
+         "36 študij o programih z jahanjem. Jahanje nakazuje pozitiven prispevek pri različnih skupinah, ni pa še jasno, koliko doda k delu s konjem s tal."),
     ]),
     ("Konji, dobrobit in odnos človek–konj", [
         ("Rankins, E. M., et al. (2021)", "A survey of horse selection, longevity, and retirement in equine-assisted services in the United States", "Animals, 11(8), 2333", "10.3390/ani11082333", "Anketa",
          "Kako centri izbirajo konje, koliko let delajo in zakaj se upokojijo. Vedenje in šepavost sta bila glavna razloga za upokojitev."),
+        ("Malinowski, K., et al. (2018)", "The effects of equine assisted therapy on plasma cortisol and oxytocin concentrations and heart rate variability in horses and measures of symptoms of PTSD in veterans", "Journal of Equine Veterinary Science, 64, 17–26", "10.1016/j.jevs.2018.01.011", "Pilotna študija",
+         "Pri devetih terapevtskih konjih se kortizol in variabilnost srčnega utripa med srečanji nista spremenila, kar kaže, da delo zanje ni bilo stresno. Simptomi PTSM pri udeležencih so se zmanjšali."),
+        ("Müller-Klein, A., et al. (2024)", "A relaxed horse – a relaxed client? An experimental investigation of the effects of therapy horses' stress on clients' stress, mood, and anxiety", "Animals, 14(4), 604", "10.3390/ani14040604", "Eksperiment",
+         "Udeleženci niso intuitivno prepoznali, ali je bil konj pod stresom ali sproščen. Zato je strokovno spremljanje dobrobiti konja med srečanji nujno."),
         ("Scopa, C., et al. (2019)", "Emotional transfer in human-horse interaction: new perspectives on equine assisted interventions", "Animals, 9(12), 1030", "10.3390/ani9121030", "Pregled literature",
          "Predlaga, da je usklajevanje čustvenih stanj med človekom in konjem eden ključnih mehanizmov intervenc, in priporoča merjenje fizioloških signalov obeh."),
     ]),
