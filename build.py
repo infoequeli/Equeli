@@ -1092,8 +1092,12 @@ def library_block():
     return f"""<div class="cfilter lfilter" id="lfilter">
     <div class="cf-row cf-search"><label class="cf-l" for="lf-q">Iskanje</label><div class="cf-qwrap">{icon("search")}<input type="search" id="lf-q" placeholder="npr. avtizem, hoja, Slovenija" autocomplete="off"></div></div>
     <div class="cf-row"><label class="cf-l" for="lf-c">Država</label><select id="lf-c">{countries}</select><span class="cf-count" aria-live="polite"></span></div>
-    <div class="cf-row"><span class="cf-l">Tema</span><div class="cf-chips">{topics}</div></div>
-    <div class="cf-row"><span class="cf-l">Vrsta</span><div class="cf-chips">{kinds}</div></div>
+    <div class="cf-row cf-toggles">
+      <button type="button" class="map-btn" data-panel="lf-topic" aria-expanded="false" aria-controls="lf-topic">{icon("grid")}<span>Tema</span><i class="cf-badge" hidden></i></button>
+      <button type="button" class="map-btn" data-panel="lf-kind" aria-expanded="false" aria-controls="lf-kind">{icon("target")}<span>Vrsta raziskave</span><i class="cf-badge" hidden></i></button>
+    </div>
+    <div class="cf-row cf-panel" id="lf-topic" hidden><span class="cf-l">Tema</span><div class="cf-chips">{topics}</div></div>
+    <div class="cf-row cf-panel" id="lf-kind" hidden><span class="cf-l">Vrsta</span><div class="cf-chips">{kinds}</div></div>
   </div>
   <ul class="lib lib-grid">{"".join(cards)}</ul>
   <div class="cf-empty lf-empty" hidden><h3>Ni zadetkov</h3><p>Poskusite z drugo besedo ali izberite vse teme.</p></div>"""

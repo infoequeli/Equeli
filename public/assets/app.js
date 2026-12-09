@@ -391,9 +391,12 @@ document.querySelectorAll('.finder').forEach(function (root) {
   qi.addEventListener('input', apply);
   cs.addEventListener('change', apply);
   f.addEventListener('click', function (e) {
+    var p = e.target.closest('[data-panel]');
+    if (p) { var box = document.getElementById(p.dataset.panel), open = box.hidden; box.hidden = !open; p.setAttribute('aria-expanded', String(open)); return; }
     var b = e.target.closest('.cf-chip'); if (!b) return;
     if (b.hasAttribute('data-topic')) topic = b.dataset.topic; else kind = b.dataset.kind;
     b.parentNode.querySelectorAll('.cf-chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    f.querySelectorAll('[data-panel]').forEach(function (t) { var v = t.dataset.panel === 'lf-topic' ? topic : kind, bd = t.querySelector('.cf-badge'); if (bd) { bd.hidden = !v; bd.textContent = v ? '1' : ''; } });
     apply();
   });
   apply();
