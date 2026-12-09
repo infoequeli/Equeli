@@ -999,6 +999,18 @@ pages.append(page("/raziskava/", "Nacionalna raziskava", "Equeli obiskuje izvaja
   </div>
   <p class="fine" style="margin-top:20px">Zasebni raziskovalni zapiski ostanejo ločeni od javnih vsebin. Javno objavljamo samo zbirne podatke in potrjene profile.</p>
 </div></section>
+<section class="section white sec-rz" id="podpora-raziskavam"><div class="wrap">
+  <div class="head"><h2>Podpora pri raziskovanju vašega programa</h2><p class="lede">Bi radi preverili, kaj vaš program prinaša udeležencem ali vašim konjem? Equeli centrom brezplačno pomaga pri zasnovi in izvedbi preproste raziskave.</p></div>
+  <div class="goals">
+    <div>{badge("target")}<b>Raziskovalno vprašanje</b><span>Koga merimo, kdaj in kaj: jasno in nepristransko vprašanje.</span></div>
+    <div>{badge("clipboard")}<b>Zasnova in merila</b><span>Merjenje pred in po programu ali primerjava skupin ter izbira preverjenih vprašalnikov.</span></div>
+    <div>{badge("shield")}<b>Etika in soglasja</b><span>Informirano soglasje, varstvo podatkov in vzorci obrazcev za udeležence in starše.</span></div>
+    <div>{badge("chart")}<b>Obdelava podatkov</b><span>Preprosta analiza in pošteno poročanje o rezultatih, tudi kadar niso takšni, kot smo pričakovali.</span></div>
+    <div>{badge("leaf")}<b>Dobrobit konj</b><span>Raziskave o tem, kako konji doživljajo srečanja, so dober prvi korak za vsak center.</span></div>
+    <div>{badge("article")}<b>Objava</b><span>Z vašim dovoljenjem rezultate predstavimo na Equeli in jih delimo s strokovno javnostjo.</span></div>
+  </div>
+  <div class="callout"><strong>Kako se javite.</strong> Pišite nam na <a href="mailto:{EMAIL}?subject=Raziskava">{EMAIL}</a> z zadevo »Raziskava«. Dogovorili se bomo za kratek pogovor.</div>
+</div></section>
 <section class="section sec-rz"><div class="wrap">
   <div class="head-row"><div class="head"><h2>Iz raziskave</h2></div><a class="btn btn-ghost btn-sm" href="/clanki/">Vsi članki</a></div>
   {articles_block(3)}
