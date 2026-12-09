@@ -375,18 +375,20 @@ document.querySelectorAll('.finder').forEach(function (root) {
 (function () {
   var f = document.getElementById('lfilter'); if (!f) return;
   var cards = Array.prototype.slice.call(document.querySelectorAll('.lib-card'));
-  var qi = f.querySelector('#lf-q'), count = f.querySelector('.cf-count'), empty = document.querySelector('.lf-empty');
+  var qi = f.querySelector('#lf-q'), count = f.querySelector('.cf-count'), empty = document.querySelector('.lf-empty'), hint = document.querySelector('.lf-hint');
   var topic = '', kind = '', country = '';
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
   cards.forEach(function (c) { c._t = norm(c.dataset.text); });
   function apply() {
     var q = norm(qi.value), words = q ? q.split(' ') : [], n = 0;
+    var active = !!(q || country || topic || kind);
+    if (hint) hint.hidden = active;
     cards.forEach(function (c) {
-      var ok = (!country || c.dataset.country === country) && (!topic || c.dataset.topic === topic) && (!kind || c.dataset.kind === kind) && words.every(function (w) { return c._t.indexOf(w) > -1; });
+      var ok = active && (!country || c.dataset.country === country) && (!topic || c.dataset.topic === topic) && (!kind || c.dataset.kind === kind) && words.every(function (w) { return c._t.indexOf(w) > -1; });
       c.hidden = !ok; if (ok) n++;
     });
-    count.textContent = n + (n === 1 ? ' raziskava' : n === 2 ? ' raziskavi' : (n === 3 || n === 4) ? ' raziskave' : ' raziskav');
-    empty.hidden = n > 0;
+    count.textContent = active ? n + (n === 1 ? ' raziskava' : n === 2 ? ' raziskavi' : (n === 3 || n === 4) ? ' raziskave' : ' raziskav') : '';
+    empty.hidden = !active || n > 0;
   }
   qi.addEventListener('input', apply);
   f.addEventListener('click', function (e) {

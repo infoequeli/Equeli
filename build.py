@@ -1086,6 +1086,7 @@ def library_block():
     <div class="cf-row cf-panel" id="lf-topic" hidden><span class="cf-l">Tema</span><div class="cf-chips">{topics}</div></div>
     <div class="cf-row cf-panel" id="lf-kind" hidden><span class="cf-l">Vrsta</span><div class="cf-chips">{kinds}</div></div>
   </div>
+  <p class="lf-hint">V knjižnici je {len(cards)} raziskav. Vpišite iskalni pojem ali izberite državo, temo ali vrsto raziskave.</p>
   <ul class="lib lib-grid">{"".join(cards)}</ul>
   <div class="cf-empty lf-empty" hidden><h3>Ni zadetkov</h3><p>Poskusite z drugo besedo ali izberite vse teme.</p></div>"""
 
