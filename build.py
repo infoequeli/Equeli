@@ -514,6 +514,9 @@ home = f"""
       <div class="btn-row reveal d3"><a class="btn btn-dark" href="/izvajalci/">Poiščite center</a><a class="btn btn-ghost" href="/terapija-s-pomocjo-konja/">Več o terapiji s konji</a></div>
       <p class="h4-facts reveal d3"><b class="tnum">{N_SHOWN}</b> centrov v <b class="tnum">{N_REG}</b> regijah · pomoč pri iskanju je brezplačna</p>
     </div>
+    <div class="h3-photo">
+      <picture><source type="image/webp" srcset="/assets/img/hero-900.webp 900w, /assets/img/hero-1600.webp 1600w, /assets/img/hero-2352.webp 1882w" sizes="(max-width: 900px) 100vw, 50vw"><img src="/assets/img/hero-1600.jpg" srcset="/assets/img/hero-900.jpg 900w, /assets/img/hero-1600.jpg 1600w, /assets/img/hero-2352.jpg 1882w" sizes="(max-width: 900px) 100vw, 50vw" alt="Hipoterapija: udeleženka se nasloni na konja, ob njej je strokovna pomoč" fetchpriority="high" decoding="async"></picture>
+    </div>
   </div>
 </section>
 
@@ -522,7 +525,7 @@ home = f"""
     <div class="head"><h2>Za kaj iščete pomoč?</h2><p class="lede">Izberite področje in pokažemo centre, ki delajo s podobnimi potrebami.</p></div>
     <nav class="needs needs-wide" aria-label="Iskanje po potrebah">{need_tiles}</nav>
     <p class="fine home-all"><a href="/izvajalci/">Vsi terapevtski centri in iskanje po imenu →</a></p>
-    <div class="home-photo"><picture><source type="image/webp" srcset="/assets/img/hero-900.webp 900w, /assets/img/hero-1600.webp 1600w, /assets/img/hero-2352.webp 1882w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="/assets/img/hero-1600.jpg" srcset="/assets/img/hero-900.jpg 900w, /assets/img/hero-1600.jpg 1600w, /assets/img/hero-2352.jpg 1882w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Hipoterapija: udeleženka se nasloni na konja, ob njej je strokovna pomoč" loading="lazy" decoding="async"></picture></div>
+    <div class="home-photo">{photo("what", 1200)}</div>
   </div>
 </section>
 
