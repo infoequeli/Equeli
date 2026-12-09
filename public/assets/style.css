@@ -1309,3 +1309,4 @@ footer .logo-sub{display:none!important}footer .logo{margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){.sym *{animation:none!important}}
 .sym-gait .s2,.sym-gait .s3{stroke-dasharray:none;animation:none}.sym-gait path:first-child{stroke-width:3.5}
 .file-in{font:400 15px/1.4 var(--f-body);padding:12px;border:1px dashed var(--line);border-radius:12px;background:#fff;width:100%;box-sizing:border-box}
+.ph-photo img[src*="/p/about-"]{object-position:72% 12%}

@@ -366,7 +366,7 @@ PHOTOS = {
     "stable": ("https://images.pexels.com/photos/7883330/pexels-photo-7883330.jpeg", "Konja v čistem, svetlem hlevu"),
     "pro": ("local", "Konja se mirno paseta za leseno ograjo"),
     "articles": ("local", "Roka nežno pod konjevim gobcem"),
-    "about": ("local", "Haflinger mirno stoji na travniku"),
+    "about": ("local", "Rjav konj mirno stoji v pokritem prostoru in se ozira"),
     "contact": ("local", "Konji mirno gledajo iz lesenih boksov"),
     "therapy": ("local", "Odrasla oseba drži deklico, ki boža temnega konja"),
     "stroka": ("local", "Sedlo, pripravljeno na leseni ograji hleva"),
