@@ -415,6 +415,7 @@ PARTNERSHIPS = [
     dict(center="Konjeniški zavod EPONA", partner="Polžek – društvo za otroke s posebnimi potrebami", kraj="Novo mesto", regija="Jugovzhodna Slovenija", vrsta="Društvo", kaj="Terapije s pomočjo konja za otroke", vir="center"),
     dict(center="Konjeniški zavod EPONA", partner="Sonček – Društvo za cerebralno paralizo Dolenjske in Bele krajine", kraj="Novo mesto", regija="Jugovzhodna Slovenija", vrsta="Društvo", kaj="Terapije s pomočjo konja", vir="center"),
     dict(center="Marengo dežela", partner="OŠ Ane Gale Sevnica", kraj="Sevnica", regija="Posavska", vrsta="Šola", kaj="Občasno sodelovanje", vir="center"),
+    dict(center="Konjeniški center AMAY", partner="II. osnovna šola Žalec", kraj="Žalec", regija="Savinjska", vrsta="Šola", kaj="Športni dan s konji za učence oddelka s prilagojenim programom", vir="center"),
 ]
 
 
@@ -437,6 +438,7 @@ COORDS = {
     "Sonček – Društvo za cerebralno paralizo Dolenjske in Bele krajine": (45.8075, 15.1610),
     "Športno-terapevtski klub Pegasus": (45.9980, 14.9290),
     "Konjeniški center AMAY": (46.2630, 15.1780),
+    "II. osnovna šola Žalec": (46.2500, 15.1650),
     "Zavod Hipo Team": (45.8870, 13.7740),
     "Društvo Sožitje Krško": (45.9590, 15.4920),
     "Društvo Sožitje Brežice": (45.9040, 15.5920),
