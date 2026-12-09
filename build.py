@@ -522,7 +522,7 @@ home = f"""
 
 <section class="section white home-needs" id="podrocja">
   <div class="wrap">
-    <div class="head"><h2>Izberite področje, za katero potrebujete terapijo</h2><p class="lede">Pokažemo vam centre, ki delajo s podobnimi potrebami.</p></div>
+    <div class="head"><h2>Kako vam lahko pomagamo?</h2><p class="lede">Izberite področje, za katero potrebujete terapijo.</p></div>
     <nav class="needs needs-wide" aria-label="Iskanje po potrebah">{need_tiles}</nav>
     <p class="fine home-all"><a href="/izvajalci/">Vsi terapevtski centri in iskanje po imenu →</a></p>
     <div class="home-photo">{photo("what", 1200)}</div>
@@ -644,7 +644,7 @@ pages.append(page("/izvajalci/", "Za uporabnike · Terapevtski centri", "Poišč
                   hero("Za uporabnike", "Poiščite terapevtski center", "Za otroke, mladostnike in odrasle. Poiščite center po imenu, kraju ali področju. Če ne veste, kje začeti, vam pomagamo.",
                        f'<a class="btn btn-dark" href="#zemljevid">Seznam centrov</a><a class="btn btn-ghost" href="#iskanje">Pomoč pri iskanju</a>', seed=13) + f"""
 <section class="section white sec-needs"><div class="wrap">
-  <div class="head"><h2>Izberite področje, za katero potrebujete terapijo</h2></div>
+  <div class="head"><h2>Kako vam lahko pomagamo?</h2><p class="lede">Izberite področje, za katero potrebujete terapijo.</p></div>
   <nav class="needs needs-wide" aria-label="Iskanje po potrebah">{need_tiles}</nav>
 </div></section>
 <section class="section white sec-centers" id="zemljevid"><div class="wrap">
