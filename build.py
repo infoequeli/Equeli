@@ -16,7 +16,7 @@ from forms import provider_form, school_form, contact_form, parent_form, support
 
 
 def form_section(sid, kicker, title, lede, form_html, bg=True):
-    return f'<section class="section form-section{" plain" if not bg else ""}" id="{sid}-sekcija"><div class="wrap"><div class="form-wrap"><div class="form-title"><p class="kicker">{kicker}</p><h2>{title}</h2><p class="lede">{lede}</p></div>{form_html}</div></div></section>'
+    return f'<section class="section form-section{" plain" if not bg else ""}" id="{sid}-sekcija"><div class="wrap"><div class="form-title"><h2>{title}</h2><p class="lede">{lede}</p></div><div class="form-wrap">{form_html}</div></div></section>'
 
 e = html.escape
 import hashlib as _h
@@ -431,44 +431,62 @@ def _clink(name):
     c = next((x for x in CENTERS if x["name"] == name), None)
     return f'<a href="{c["url"]}" target="_blank" rel="noopener">{e(name)} ↗</a>' if c and c["url"] else e(name)
 
+NET_TYPES = [("sola", "Šole in vrtci"), ("zavod", "Vzgojno-izobraževalni zavodi"), ("zdrav", "Zdravstvo in socialno varstvo"),
+             ("drustvo", "Društva"), ("drugo", "Druge organizacije")]
+_HEALTH = ("bolnišnica", "bolnisnica", "csd", "center za socialno delo", "zdravstveni dom", "ukc", "dom starejših", "psihiatri")
+
+
+def net_type(p):
+    v, n = p.get("vrsta", ""), p["partner"].lower()
+    if any(k in n for k in _HEALTH):
+        return "zdrav"
+    if v in ("Šola", "Vrtec"):
+        return "sola"
+    if v == "Zavod":
+        return "zavod"
+    if v == "Društvo":
+        return "drustvo"
+    return "drugo"
+
+
 def network_section():
     rows = [p for p in PARTNERSHIPS if is_institution(p) and any(c["name"] == p["center"] and c.get("confirmed") for c in CENTERS)]
     reg_names = [r for r, _ in REGIONS]
     counts = [(r, len({p["partner"] for p in rows if p["regija"] == r})) for r in reg_names]
-    by_reg = ""
-    for r in reg_names:
-        rr = [p for p in rows if p["regija"] == r]
-        if not rr:
+    partners = []
+    for p in rows:
+        if p["partner"] not in partners:
+            partners.append(p["partner"])
+    groups, chips = "", ""
+    for tk, tl in NET_TYPES:
+        pl = sorted([pn for pn in partners if net_type(next(p for p in rows if p["partner"] == pn)) == tk], key=lambda pn: (reg_names.index(next(p for p in rows if p["partner"] == pn)["regija"]) if next(p for p in rows if p["partner"] == pn)["regija"] in reg_names else 99, pn))
+        if not pl:
             continue
-        partners = []
-        for p in rr:
-            if p["partner"] not in partners:
-                partners.append(p["partner"])
+        chips += f'<button type="button" class="cf-chip" aria-pressed="false" data-t="{tk}">{tl} <span class="nw-cnt">{len(pl)}</span></button>'
         items = ""
-        for pn in partners:
-            ps = [p for p in rr if p["partner"] == pn]
+        for pn in pl:
+            ps = [p for p in rows if p["partner"] == pn]
             centers = "".join(f'<li><span class="nw-c">{icon("link")}{_clink(p["center"])}</span><span class="nw-k">{e(p["kaj"])}</span>' + (f' <a class="nw-r" href="{p["porocilo"]}">Poročilo</a>' if p.get("porocilo") else '') + (f' <a class="nw-r" href="{p["vir_url"]}" target="_blank" rel="noopener">Vir ↗</a>' if p.get("vir_url") else '') + '</li>' for p in ps)
             _pu = PARTNER_URLS.get(pn)
             _pn = f'<a href="{_pu}" target="_blank" rel="noopener">{e(pn)} ↗</a>' if _pu else e(pn)
-            items += f'<div class="nw-i"><div class="nw-h"><b>{_pn}</b><span>{e(ps[0]["vrsta"])} · {e(ps[0]["kraj"])}</span></div><ul>{centers}</ul></div>'
-        by_reg += f'<div class="nw-reg" data-r="{e(r)}"><h3>{e(r)}</h3>{items}</div>'
+            items += f'<div class="nw-i" data-r="{e(ps[0]["regija"])}" data-t="{tk}"><div class="nw-h"><b>{_pn}</b><span>{icon("pin")}{e(ps[0]["kraj"])} · {e(ps[0]["regija"])}</span></div><ul>{centers}</ul></div>'
+        groups += f'<div class="nw-type" data-t="{tk}"><h3>{tl}</h3><div class="nw-items">{items}</div></div>'
     if not rows:
-        by_reg = '<p class="lede">Sodelovanja zapisujemo sproti.</p>'
-    n_inst = len({p["partner"] for p in rows})
-    return f"""<section class="section white" id="mreza"><div class="wrap">
-  <div class="head"><h2>Mreža sodelovanj</h2><p class="lede">{n_inst} ustanov po Sloveniji že sodeluje s terapevtskimi centri. Poiščite center ali ustanovo ali kliknite regijo na zemljevidu. Ob vsakem centru je povezava do njegove spletne strani.</p></div>
-  <div class="nw-grid">
-    <div class="nw-side">
-      <div class="nmap-bar"><label class="sr" for="nmap-q">Iskanje po mreži</label><input id="nmap-q" type="search" placeholder="Poiščite center, šolo, društvo ali kraj" autocomplete="off"></div>
-      {regions_map(counts, f"Stanje {UPDATED}. Kliknite regijo za sodelovanja v njej.", "Ustanove s sodelovanjem", "ustanov")}
+        groups = '<p class="lede">Sodelovanja zapisujemo sproti.</p>'
+    n_inst = len(partners)
+    return f"""<section class="section white sec-net" id="mreza"><div class="wrap">
+  <div class="head"><h2>Mreža sodelovanj</h2><p class="lede">{n_inst} ustanov po Sloveniji že sodeluje s terapevtskimi centri. Izberite vrsto ustanove, vpišite ime ali kraj ali kliknite regijo na zemljevidu.</p></div>
+  <div class="nw-top">
+    <div class="cfilter nw-filter">
+      <div class="cf-row"><label class="cf-l" for="nmap-q">Iskanje</label><div class="cf-qwrap">{icon("search")}<input id="nmap-q" type="search" placeholder="Ime šole, zavoda, društva, centra ali kraja" autocomplete="off"></div></div>
+      <div class="cf-row"><span class="cf-l">Vrsta</span><div class="cf-chips nw-chips"><button type="button" class="cf-chip" aria-pressed="true" data-t="">Vse</button>{chips}</div></div>
       <p class="fine" id="nmap-sel" hidden><span></span> <button type="button" class="linkbtn" id="nmap-all">Pokaži vse regije</button></p>
     </div>
-    <script src="/assets/mreza.js?v={_v('public/assets/mreza.js')}" defer></script>
-    <div class="nw-list">{by_reg}
-      <p class="fine">Ob skupnih programih, ki jih podprejo donatorji ali razpisi, bomo tukaj objavili tudi poročila o izvedbi.</p>
-      <p class="fine">Ustanova že sodeluje s centrom, pa je ni na seznamu? <a href="#povprasevanje">Sporočite nam</a>. Centri sodelovanja navedejo ob <a href="/za-izvajalce/#obrazec">prijavi</a>.</p>
-    </div>
+    {regions_map(counts, f"Stanje {UPDATED}. Kliknite regijo za sodelovanja v njej.", "Ustanove s sodelovanjem", "ustanov")}
   </div>
+  <div class="nw-list">{groups}</div>
+  <p class="fine">Ustanova že sodeluje s centrom, pa je ni na seznamu? <a href="/za-sole-in-zavode/#povprasevanje">Sporočite nam</a>. Centri sodelovanja navedejo ob <a href="/za-izvajalce/#obrazec">prijavi</a>. Ob skupnih programih, ki jih podprejo donatorji ali razpisi, bomo objavili tudi poročila o izvedbi.</p>
+  <script src="/assets/mreza.js?v={_v('public/assets/mreza.js')}" defer></script>
 </div></section>"""
 
 
@@ -556,8 +574,8 @@ FAQ_USERS = """<section class="section"><div class="wrap narrow">
 schools = hero("Za šole, vrtce in zavode", "Programi s pomočjo konj za skupine",
                "Povežemo vas s centrom v vaši regiji. Dogovor in plačilo urejate neposredno s centrom.",
                '<a class="btn btn-dark" href="#povprasevanje">Oddajte povpraševanje</a><a class="btn btn-ghost" href="#mreza">Obstoječa sodelovanja</a>', seed=3)
-schools += erasmus_teaser() + f"""
-<section class="section"><div class="wrap">
+schools += erasmus_teaser().replace('<section class="section">', '<section class="section sec-erz">', 1) + f"""
+<section class="section sec-kinds"><div class="wrap">
   <div class="kinds">
     <div>{badge("people")}<b>Delavnice za razred</b><span>Sodelovanje, komunikacija, samozavest</span></div>
     <div>{badge("heart")}<b>Posebne potrebe</b><span>Individualno ali v manjših skupinah</span></div>
@@ -566,7 +584,7 @@ schools += erasmus_teaser() + f"""
   </div>
 </div></section>
 {network_section()}
-{form_section("povprasevanje", "Povpraševanje", "Povpraševanje ustanove", "Opišite skupino in kaj iščete. Predlagamo centre v vaši regiji. Približno 5 minut.", school_form())}
+{form_section("povprasevanje", "Povpraševanje", "Povpraševanje ustanove", "Opišite skupino in kaj iščete. Predlagamo centre v vaši regiji.", school_form())}
 <section class="section"><div class="wrap narrow">
   <div class="head"><h2>Pogosta vprašanja</h2></div>
   <details><summary>Ali programi potekajo na naši lokaciji?</summary><div>Praviloma potekajo pri izvajalcu, kjer so konji in ustrezna infrastruktura. Zato je pomembno vnaprej urediti prevoz. Nekateri izvajalci ponujajo predavanja tudi na vaši lokaciji.</div></details>
@@ -662,7 +680,7 @@ pages.append(page("/izvajalci/", "Za uporabnike · Terapevtski centri", "Poišč
   </div></div>
   <p class="fine">Podatki so povzeti po registru Nazaj na konja, spletnih straneh centrov in prijavah centrov. Za termine in cene se obrnite neposredno na center. Če iščete izvajalca v svoji regiji, vam pri iskanju pomagamo.</p>
 </div></section>
-{form_section("iskanje", "Pomoč pri iskanju", "Pomagamo vam najti izvajalca", "Opišite situacijo in regijo. Odgovorimo vam s predlogom centrov. Približno 3 minute.", parent_form())}
+{form_section("iskanje", "Pomoč pri iskanju", "Pomagamo vam najti izvajalca", "Opišite situacijo in regijo. Odgovorimo vam s predlogom centrov.", parent_form())}
 {FAQ_USERS}
 <section class="section"><div class="wrap">
   <a class="stroka-link" href="/strokovni-okvir/">{badge("shield", "lg")}<div><h3>Kdo je usposobljen za delo s konjem?</h3><p>Zavod Nazaj na konja, register strokovnjakov, mednarodne smernice HETI in razlike med pristopi.</p></div><span class="go">Strokovni okvir →</span></a>
@@ -682,7 +700,7 @@ pages.append(page("/za-izvajalce/", "Za izvajalce", "Izvajalci intervencij s pom
     <div class="callout iz-help"><strong>Pomoč pri prijavah na razpise</strong><p>Če pripravljate prijavo na razpis ali iščete sredstva za svoj program, vam brezplačno pomagamo: pri iskanju primernih razpisov in partnerjev ter pri pripravi prijave. Pišite nam na <a href="mailto:info.equeli@gmail.com">info.equeli@gmail.com</a> ali pa se vam oglasimo sami, ko najdemo priložnost za vaš center.</p></div>
   </div>
 </div></section>
-{form_section("obrazec", "Obrazec", "Prijava izvajalca", "Izpolnite, kar veste. Manjkajoče dopolnimo po telefonu ali ob obisku. Profil objavimo šele, ko ga potrdite. Približno 15 minut.", provider_form())}""", "/za-izvajalce/"))
+{form_section("obrazec", "Obrazec", "Prijava izvajalca", "Izpolnite, kar veste. Manjkajoče dopolnimo po telefonu ali ob obisku. Profil objavimo šele, ko ga potrdite.", provider_form())}""", "/za-izvajalce/"))
 
 # ================= ERASMUS+ 2027 =================
 pages.append(page("/erasmus-2027/", "Erasmus+ 2027: poziv partnerjem", "Iščemo terapevtske centre s pomočjo konj ter šole, vrtce in zavode za skupno prijavo na Erasmus+ 2027.",

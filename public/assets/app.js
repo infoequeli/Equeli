@@ -112,14 +112,15 @@ document.querySelectorAll('form.eform').forEach(function (f) {
       cur = i;
       steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
       top.querySelector('.wz-n').textContent = 'Korak ' + (i + 1) + ' od ' + steps.length;
-      top.querySelector('.wz-t').textContent = i < steps.length - 1 ? 'Naprej: ' + steps[i + 1].querySelector('h3').textContent : 'Zadnji korak';
+      top.querySelector('.wz-t').textContent = i < steps.length - 1 ? 'Naprej: ' + ((steps[i + 1].querySelector('h3') || {}).textContent || '') : 'Zadnji korak';
       top.querySelector('i').style.width = ((i + 1) / steps.length * 100) + '%';
       back.hidden = i === 0;
       next.hidden = i === steps.length - 1;
       submit.hidden = i !== steps.length - 1;
       if (err) err.hidden = true;
       if (focus) {
-        var h = steps[i].querySelector('h3'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+        var h = steps[i].querySelector('h3') || steps[i].querySelector('legend, input, select, textarea');
+        if (h) { if (!/^(INPUT|SELECT|TEXTAREA)$/.test(h.tagName)) h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
         var y = f.getBoundingClientRect().top + window.scrollY - 90;
         if (Math.abs(window.scrollY - y) > 40) window.scrollTo({ top: y, behavior: 'smooth' });
       }

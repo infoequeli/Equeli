@@ -1057,3 +1057,33 @@ footer .logo-sub{display:none!important}footer .logo{margin-bottom:6px}
 .sec-principles + .section{padding-top:56px}
 /* obrazci na računalniku širši */
 @media (min-width:901px){.form-wrap{max-width:860px}}
+/* obrazci: naslov poravnan levo, obrazec na sredini; brez »Korak 1 od 5« */
+.form-section .form-title{max-width:760px;margin:0 0 28px}
+.wz-meta{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wz-top{margin-bottom:24px}
+/* Za šole: manjši razmiki */
+.sec-kinds{padding-block:32px}
+.sec-net{padding-block:48px}
+.sec-net + .form-section{padding-top:48px}
+/* Mreža: iskalnik + vrsta + zemljevid zgoraj, seznam po vrstah spodaj */
+.nw-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch;margin-bottom:8px}
+.nw-top .cfilter{margin:0;position:static;align-content:start}
+.nw-top .cf-row{flex-direction:row;align-items:center}
+.nw-top .cf-l{min-width:64px}
+.nw-top .cf-qwrap{max-width:none}
+.nw-chips{flex-wrap:wrap}
+.nw-cnt{opacity:.6;margin-left:2px}
+.sec-net .nw-list{display:block}
+.nw-type{margin-top:40px}
+.nw-type h3{font-size:clamp(20px,2vw,24px);margin:0 0 16px}
+.nw-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.nw-items .nw-i{margin:0}
+.nw-h span .ic{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.nw-empty{margin-top:32px;color:var(--muted,#62666A)}
+@media (max-width:900px){.nw-top{grid-template-columns:minmax(0,1fr)}.nw-top .cf-row{flex-direction:column;align-items:stretch}.nw-chips{flex-wrap:nowrap}}
+.nw-top .regions-map{display:block;position:static}
+.nw-top .regions-map .rm-list{display:none}
+#nmap-q{width:100%;box-sizing:border-box;font:400 16px/1.2 var(--f-body);border:1px solid var(--line);border-radius:12px;padding:11px 12px 11px 38px;background:#fff;color:var(--text)}
+#nmap-q:focus{outline:2px solid var(--blue-100,#DDE7DF);border-color:#293A35}
+.nw-top .cf-qwrap{flex:1}
+@media (max-width:900px){.nw-top .nw-chips{flex-wrap:wrap;overflow:visible}}
