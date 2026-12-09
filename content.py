@@ -126,7 +126,66 @@ RUBRICS = [
 # Primer:
 # {"slug": "obisk-pri-...", "title": "...", "rubric": "obiski", "date": "2027-01-15", "lede": "Kratek povzetek.",
 #  "body": "<p>Besedilo članka v HTML.</p>"}
+BODY_TPK_SLO = """
+<p class="art-meta">Pripravil: Equeli.si · Pregled razvoja področja · Viri so navedeni na koncu članka</p>
+<div class="art-stats">
+  <div><b>70. leta</b><span>prvi zapisani začetki hipoterapije v Sloveniji</span></div>
+  <div><b>2005</b><span>prvi tečaj hipoterapije za fizioterapevte in ustanovitev Nazaj na konja</span></div>
+  <div><b>50+</b><span>organizacij v bazi Equeli, ki izvajajo ali organizirajo programe s konji</span></div>
+</div>
+<h2>Najprej o izrazih</h2>
+<p>Krovni izraz za delo, pri katerem konj sodeluje pri podpori človeku, so <strong>intervence s pomočjo konja (IPK)</strong>. Delimo jih na <strong>terapijo s pomočjo konja (TPK)</strong>, ki jo izvaja ustrezno usposobljen strokovnjak z jasno postavljenimi terapevtskimi cilji, in <strong>aktivnosti s pomočjo konja (APK)</strong>, ki so manj formalne in niso vezane na terapevtske cilje. Hipoterapija, ki jo izvajajo fizioterapevti, je ena od oblik terapije s pomočjo konja. Zgodovina področja v Sloveniji se je začela prav z njo.</p>
+
+<h2>Začetki: posamezniki, društva in zavodi (od 70. let do 1995)</h2>
+<p>Viri si glede natančnega začetka niso povsem enotni, ker so prve pobude nastajale hkrati na več koncih. Najzgodnejši zapis sega v <strong>sedemdeseta leta</strong>, ko je prim. dr. Tatjana Veličkovič Dolenc, specialistka razvojne ortopedije, začela izvajati hipoterapijo v okviru Gorenjskega društva za cerebralno paralizo. Nekateri avtorji začetke postavljajo v leto 1989, ko je terapevtsko jahanje začelo izvajati Društvo multiple skleroze.</p>
+<p>V Zavodu za usposabljanje invalidne mladine (ZUIM) Kamnik, današnjem CIRIUS Kamnik, se je terapevtsko jahanje začelo v obdobju okoli let <strong>1990/91</strong>, ko so ga izvajali Cirila Burja, Adi Antonin, Niko Cankar in Anastasija Lavrič.</p>
+<p>Leta <strong>1993</strong> je Gorenjsko društvo za cerebralno paralizo skupaj s Kobilarno Lipica pripravilo prvo šolo v naravi s konji za 25 otrok s cerebralno paralizo. Ta dogodek pogosto navajajo kot začetek organizirane hipoterapije pri nas.</p>
+<p>Kot uradni začetek hipoterapije v Kamniku štejejo leto <strong>1995</strong>, ko je fizioterapevtka Monika Zadnikar kot prva Slovenka zaključila izobraževanje za hipoterapijo pri avstrijskem združenju za terapevtsko jahanje v Gradcu. Leta 1997 so v zavodu odprli hlev z jahalnico. V devetdesetih letih je hipoterapija zaživela tudi v Zdravilišču Topolšica in v Zavodu dr. Marijana Borštnarja Dornava.</p>
+
+<h2>Strokovna rast in prva izobraževanja (2000–2010)</h2>
+<p>Leta 2000 je Monika Zadnikar pri nemškem združenju za terapevtsko jahanje (DKThR) v Kölnu pridobila pooblastilo za vodenje tečajev hipoterapije. Prvi tečaj hipoterapije v Sloveniji je bil v ZUIM Kamnik leta <strong>2004</strong>, drugi pa leta <strong>2005</strong>, ko je usposabljanje zaključilo prvih 13 fizioterapevtov. Viri to leto opisujejo kot prelomnico.</p>
+<p>Istega leta, <strong>2005</strong>, je bila ustanovljena Ustanova – Fundacija Nazaj na konja s sedežem v Starošincah. Njena ustanovitelja Metka Demšar Goljevšček in Alexander Goljevšček sta se s svojima konjema v Starošince preselila že leta 2001. Fundacija si je za cilj zastavila strokoven razvoj vseh oblik terapije s pomočjo konja, ne le hipoterapije.</p>
+<p>Maja <strong>2006</strong> je Nazaj na konja pripravil prvi slovenski strokovni simpozij o terapiji s pomočjo konja. Kot glavna problema področja sta bila že takrat izpostavljena financiranje in usposabljanje strokovnih delavcev.</p>
+<p>Leta <strong>2008</strong> je fundacija začela izvajati program usposabljanja za terapevte s pomočjo konja. Namenjen je bil psihologom, pedagogom, specialnim pedagogom, zdravnikom in sorodnim poklicem. S tem se je terapija s pomočjo konja v Sloveniji prvič sistematično razširila tudi na pedagoško, psihosocialno in psihoterapevtsko področje.</p>
+
+<h2>Širjenje v javne zavode in društva (2010–2020)</h2>
+<p>V naslednjem desetletju so programe s konji uvedli številni javni zavodi za otroke in mladostnike s posebnimi potrebami: CUDV Draga, CUDV Črna na Koroškem, CUDV Dobrna (ki ima lastno infrastrukturo za hipoterapijo od leta 2012), Bolnišnica za otroke Rakitna in CIRIUS Vipava. Vedno pomembnejšo vlogo so imela tudi društva, na primer društva Sonček, ki programe organizirajo in delno financirajo za svoje člane.</p>
+<p>Ob javnih zavodih so začeli nastajati zasebni zavodi, društva in samostojni izvajalci po vsej državi. Strokovni simpozij leta <strong>2017</strong> je opozoril na potrebo po enotnih pogojih dela in cenah storitev. Diplomsko delo, ki je leta 2018 pregledalo stanje področja, je zajelo več kot 30 organizacij, ki izvajajo terapije s pomočjo konj.</p>
+
+<h2>Kje smo danes</h2>
+<p><strong>Izobraževanje in register.</strong> Zavod Nazaj na konja danes izvaja izobraževalni program »Terapevt za izvajanje terapije s pomočjo konja«, ki traja 18 mesecev in obsega 600 ur v devetih vsebinskih modulih. Vodi tudi strokovni register terapevtov, ki je za starše in ustanove najzanesljivejši vir podatkov o usposobljenosti izvajalcev. Fizioterapevti se za hipoterapijo usposabljajo po svojih strokovnih poteh.</p>
+<p><strong>Izvajalci.</strong> V bazi Equeli je trenutno več kot 50 organizacij, ki programe s konji izvajajo ali organizirajo: zasebni zavodi, samostojni izvajalci, društva, javni zavodi in konjeniški centri. Na equeli.si je predstavljenih 31 centrov z navedeno usposobljenostjo terapevtov. Največ jih je v osrednjeslovenski regiji, v Pomurju pa na equeli.si zaenkrat nimamo nobenega izvajalca.</p>
+<p><strong>Financiranje.</strong> Hipoterapija je edini program s konji, ki ga država priznava kot zdravstveni program. V pogovorih z izvajalci in zavodi pa smo slišali, da stroške programov večinoma krijejo zavodi sami, društva, starši in donatorji. Financiranje ostaja, tako kot leta 2006, največji izziv področja.</p>
+<p><strong>Raziskave.</strong> Področje se vse bolj povezuje z znanostjo. Objavljene so bile raziskave o vplivu terapije s pomočjo konja pri osebah z Downovim sindromom in o tem, kako terapijo doživljajo osebe s posebnimi potrebami. Konjeniški zavod Epona in UKC Ljubljana sta objavila protokol randomizirane klinične raziskave o hipoterapiji pri otrocih s cerebralno paralizo (<a href="/clanki/hipoterapija-in-fascija-pri-otrocih-s-cerebralno-paralizo/">več o tem</a>). Področje proučujejo tudi številna diplomska in magistrska dela.</p>
+
+<h2>Odprta vprašanja</h2>
+<ul>
+  <li><strong>Dostopnost:</strong> kako zagotoviti, da bo terapija s pomočjo konja dostopna tudi družinam, ki si je ne morejo privoščiti, in v regijah, kjer izvajalcev ni.</li>
+  <li><strong>Enotni standardi:</strong> jasni pogoji dela, cene in preverljiva usposobljenost izvajalcev, o katerih se govori od leta 2017.</li>
+  <li><strong>Povezovanje:</strong> več sodelovanja med izvajalci, šolami, zavodi, zdravstvom in financerji.</li>
+  <li><strong>Dobrobit konj:</strong> konj je enakovreden član terapevtskega tima, zato je skrb za njegovo dobrobit pogoj za kakovostno delo.</li>
+  <li><strong>Raziskave:</strong> več slovenskih raziskav, ki bi učinke terapije s pomočjo konja tudi izmerile.</li>
+</ul>
+<p>Equeli želi k temu prispevati z nacionalnim pregledom področja, preglednim seznamom izvajalcev in povezovanjem izvajalcev s šolami, zavodi in podporniki. Če imate dopolnitve ali popravke k zgodovini področja, nam pišite na <a href="mailto:info.equeli@gmail.com">info.equeli@gmail.com</a>.</p>
+
+<h2>Viri</h2>
+<ul class="art-sources">
+  <li>Zbornik prispevkov Sekcije za nevrofizioterapijo, URI – Soča, 2024 (poglavje o CIRIUS Kamnik). <a href="https://www.uri-soca.si/f/docs/spletne-publikacije/SNFT_Zbornik_prispevkov_s_CIP_2024.pdf" target="_blank" rel="noopener">Povezava</a></li>
+  <li>Raziskovalna naloga Terapija s pomočjo konja, ZOTKS, Mladi za napredek, 2021. <a href="https://zbirke.zotks.si/2021/resources/SS_Druga_podrocja_638874.pdf" target="_blank" rel="noopener">Povezava</a></li>
+  <li>Koleša, K. (2018). Pregled organizacij, ki izvajajo terapije s pomočjo konj v Sloveniji. Diplomsko delo, Fakulteta za socialno delo UL. <a href="https://egradiva.fsd.uni-lj.si/ediplome/senddoc/2173" target="_blank" rel="noopener">Povezava</a></li>
+  <li>Hipoterapija, novinarji.si, 2026. <a href="https://www.novinarji.si/studentski-izdelki/2026/05/hipoterapija/" target="_blank" rel="noopener">Povezava</a></li>
+  <li>Odločba k ustanovitvi Ustanove – Fundacije Nazaj na konja, Uradni list RS, 2005. <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2005-01-3361/odlocba-k-ustanovitvi-ustanove" target="_blank" rel="noopener">Povezava</a></li>
+  <li>Zavod Nazaj na konja: izobraževanje. <a href="https://nakonju.si/eng/izobrazevanje/" target="_blank" rel="noopener">Povezava</a></li>
+  <li>Kovačič, T., Filej, B. Vpliv terapije s pomočjo konja na motorične spretnosti in samopodobo oseb z Downovim sindromom. <a href="https://www.dlib.si/stream/URN:NBN:SI:DOC-J5YI1V43/dc8ed33f-c1b0-4ddd-b838-9c634231abea/PDF" target="_blank" rel="noopener">Povezava</a></li>
+  <li>Oven, A., Kregar, A. (2021). Terapija s pomočjo konja – izkušnje in doživljanje oseb s posebnimi potrebami. Revija za zdravstvene vede. <a href="https://dlib.si/stream/URN:NBN:SI:DOC-JVLZIZKN/d9732d94-f88b-4f9f-a35b-9ba41576cf0d/PDF" target="_blank" rel="noopener">Povezava</a></li>
+</ul>
+"""
+
 ARTICLES = [
+    dict(slug="terapija-s-pomocjo-konja-v-sloveniji-od-zacetkov-do-danes", rubric="analize", date="2026-12-10",
+         title="Terapija s pomočjo konja v Sloveniji: od začetkov do danes",
+         lede="Kako so se intervence s pomočjo konja pri nas razvile iz posameznih pobud fizioterapevtov, društev in zavodov v stroko z izobraževanji, registrom in raziskavami, in kje smo danes.",
+         body=BODY_TPK_SLO),
     dict(slug="hipoterapija-in-fascija-pri-otrocih-s-cerebralno-paralizo", rubric="analize", date="2026-12-07",
          title="Hipoterapija in fascija pri otrocih s cerebralno paralizo",
          lede="Konjeniški zavod Epona in UKC Ljubljana sta objavila protokol randomizirane klinične raziskave o vplivu hipoterapije na torakolumbalno fascijo pri otrocih s spastično cerebralno paralizo.",
