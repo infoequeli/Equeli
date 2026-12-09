@@ -29,6 +29,12 @@ def text(name, label, required=False, type="text", auto="", hint="", placeholder
     return f'<div class="field"><label for="{i}">{label}{star}</label>{h}<input id="{i}" name="{e(name)}" type="{type}"{req}{ac}{ph}{desc}></div>'
 
 
+def upload(name, label, hint="", accept=".pdf,.doc,.docx"):
+    i = _id(name)
+    h = f'<span class="hint" id="{i}h">{hint}</span>' if hint else ""
+    return f'<div class="field"><label for="{i}">{label} <span class="opt">neobvezno</span></label>{h}<input id="{i}" name="attachment" type="file" accept="{accept}" class="file-in" aria-describedby="{i}h"></div>'
+
+
 def area(name, label, required=False, hint="", rows=4):
     i = _id(name)
     req = ' required aria-required="true"' if required else ""
@@ -68,8 +74,9 @@ def group(title, *fields, note=""):
     return f'<div class="fgroup">{h}{n}<div class="fgrid">{"".join(fields)}</div></div>'
 
 
-def form(fid, subject, intro, groups, consent, submit):
-    return f"""<form class="eform" id="{fid}" action="{ACTION}" method="POST" accept-charset="UTF-8" novalidate>
+def form(fid, subject, intro, groups, consent, submit, files=False):
+    enc = ' enctype="multipart/form-data"' if files else ""
+    return f"""<form class="eform" id="{fid}" action="{ACTION}" method="POST" accept-charset="UTF-8"{enc} novalidate>
   <input type="hidden" name="_subject" value="{e(subject)}">
   <input type="hidden" name="_next" value="{SITE}/hvala/">
   <input type="hidden" name="_template" value="table">
@@ -241,3 +248,24 @@ def supporter_form():
         ],
         "Soglašam, da Equeli moje podatke uporabi za stik in predstavitev možnosti podpore.",
         "Pošljite")
+
+
+# ---------------- Prispevek za članke ----------------
+def article_form():
+    return form("prispevek", "Equeli – prispevek ali predlog za članke",
+        "",
+        [
+            group("Vaš prispevek",
+                radios("Vrsta", "Kaj želite?", ["Predlagati temo", "Poslati svoj članek ali zapis", "Povedati, kaj me zanima", "Deliti izkušnjo"], True),
+                text("Tema", "Tema ali naslov", True, placeholder="npr. Kako smo začeli s hipoterapijo"),
+                area("Sporočilo", "Opišite na kratko", hint="Nekaj stavkov je dovolj. Ne navajajte imen ali zdravstvenih podatkov drugih oseb brez njihovega soglasja.", rows=5),
+                upload("Datoteka", "Priložite članek ali gradivo", hint="PDF ali Word, do 5 MB. Če je datoteka večja, nam jo pošljite na info.equeli@gmail.com."),
+            ),
+            group("Kako vas dosežemo",
+                text("Ime", "Ime in priimek", True, auto="name"),
+                text("E-pošta", "E-pošta", True, type="email", auto="email"),
+                select("Pišem kot", "Pišem kot", ["Starš ali skrbnik", "Odrasla oseba zase", "Strokovnjak ali izvajalec", "Šola, vrtec ali zavod", "Študent ali raziskovalec", "Drugo"]),
+            ),
+        ],
+        "Soglašam, da Equeli moje podatke uporabi za odgovor. Prispevek objavimo samo po dogovoru z mano in ga lahko pred objavo uredimo.",
+        "Pošljite prispevek", files=True)

@@ -13,7 +13,7 @@ from icons import icon, badge
 from finder import finder
 from mapsvg import regions_map
 from faq_content import FAQ_USERS_ITEMS, FAQ_USERS_INTRO, FAQ_SCHOOLS_ITEMS, FAQ_SCHOOLS_INTRO
-from forms import provider_form, school_form, contact_form, parent_form, supporter_form
+from forms import article_form, provider_form, school_form, contact_form, parent_form, supporter_form
 
 
 def faq(items, intro, sid="vprasanja", bg=""):
@@ -1006,8 +1006,9 @@ pages.append(page("/raziskava/", "Nacionalna raziskava", "Equeli obiskuje izvaja
 
 # ================= ČLANKI =================
 pages.append(page("/clanki/", "Članki in zgodbe", "Zapisi z obiskov izvajalcev, pogovori s strokovnjaki in odgovori na vprašanja staršev.",
-                  hero("Članki in zgodbe", "Ljudje, konji in programi", "Zapisi z obiskov izvajalcev po Sloveniji, pogovori s strokovnjaki in odgovori na vprašanja, ki jih zastavljajo družine in ustanove.", seed=23) + f"""
-<section class="section white sec-first"><div class="wrap">{articles_block(feature=True)}</div></section>""", "/clanki/"))
+                  hero("Članki in zgodbe", "Ljudje, konji in programi", "Zapisi z obiskov izvajalcev po Sloveniji, pogovori s strokovnjaki in odgovori na vprašanja, ki jih zastavljajo družine in ustanove.", '<a class="btn btn-ghost" href="#prispevek-sekcija">Prispevajte članek ali temo</a>', seed=23) + f"""
+<section class="section white sec-first"><div class="wrap">{articles_block(feature=True)}</div></section>
+{form_section("prispevek", "Prispevek", "Prispevajte k člankom", "Predlagajte temo, pošljite svoj članek ali zapis ali nam povejte, kaj vas zanima. Vsak prispevek preberemo in vam odgovorimo.", article_form())}""", "/clanki/"))
 for a in ARTICLES:
     t, ic, _ = RUB[a["rubric"]]
     pages.append(page(f'/clanki/{a["slug"]}/', a["title"], a["lede"],
@@ -1028,7 +1029,7 @@ pages.append(page("/zasebnost/", "Obvestilo o zasebnosti", "Kako Equeli obdeluje
                   hero("Pravno", "Obvestilo o zasebnosti", f"Zadnja posodobitev: {UPDATED}", seed=17) + f"""
 <div class="wrap narrow article">
   <h2>Upravljavec</h2><p>Equeli, Ela Rebolj, e-pošta: {EMAIL}.</p>
-  <h2>Katere podatke zbiramo</h2><ul><li><strong>Obrazec za izvajalce:</strong> podatki o organizaciji, ekipi, programih in kontaktni osebi, za pripravo profila in povezovanje.</li><li><strong>Povpraševanje ustanove:</strong> podatki o ustanovi, kontaktni osebi in opis potreb skupine.</li><li><strong>Kontaktni obrazec:</strong> ime, e-pošta in sporočilo, za odgovor.</li></ul>
+  <h2>Katere podatke zbiramo</h2><ul><li><strong>Obrazec za izvajalce:</strong> podatki o organizaciji, ekipi, programih in kontaktni osebi, za pripravo profila in povezovanje.</li><li><strong>Povpraševanje ustanove:</strong> podatki o ustanovi, kontaktni osebi in opis potreb skupine.</li><li><strong>Kontaktni obrazec:</strong> ime, e-pošta in sporočilo, za odgovor.</li><li><strong>Prispevek za članke:</strong> ime, e-pošta, opis in morebitna priložena datoteka, za odgovor in dogovor o objavi. Prispevek objavimo le z vašim soglasjem.</li></ul>
   <p>Pravna podlaga je vaša privolitev ob oddaji obrazca. Ne zbiramo zdravstvenih podatkov o posameznikih.</p>
   <h2>Spletna stran</h2><p>Stran ne uporablja piškotkov za sledenje ali oglaševanje. Interaktivni vodnik ne shranjuje vaših izbir. Pisave nalagamo prek storitve Bunny Fonts, ki ne beleži osebnih podatkov. Stran gostuje pri Cloudflare.</p>
   <h2>Kje so podatki iz obrazcev</h2><p>Obrazci na tej strani pošiljajo podatke prek storitve FormSubmit (formsubmit.co) na e-poštni naslov Equeli (Google Gmail). Hranimo jih, dokler je potrebno za namen, ali do preklica privolitve.</p>
