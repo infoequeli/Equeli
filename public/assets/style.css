@@ -966,3 +966,37 @@ footer .logo-sub{display:none!important}footer .logo{margin-bottom:6px}
 .article blockquote p{margin:0}
 .refs li{font-size:14px;color:#55575c}
 @media (max-width:640px){.art-stats{grid-template-columns:1fr}}
+/* === telefon: bolj pregledna in privlačna postavitev === */
+@media (max-width:700px){
+ .section{padding-block:44px}
+ .h4{padding-block:12px 36px}
+ .h4 .h3-grid{display:flex;flex-direction:column;gap:20px}
+ .h4 .h3-photo{display:block;order:-1;min-height:0;aspect-ratio:16/10;border-radius:22px}
+ .h4 .h3-photo img{object-position:60% 40%}
+ .h4 h1{font-size:30px;line-height:1.12;letter-spacing:-.02em}
+ .h4 .lede{font-size:16px;margin-top:10px}
+ .needs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+ .need{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:96px;padding:14px;font-size:15px}
+ .need .ic{width:24px;height:24px}
+ .need-dark{grid-column:1/-1;flex-direction:row;align-items:center;min-height:56px;justify-content:center}
+ .h4-facts{font-size:13px;margin-top:14px}
+ .w3-copy .lede{font-size:16px}
+ .w3-photo{aspect-ratio:16/10;border-radius:22px}
+ .aud{gap:10px}
+ .aud-c{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:2px;padding:16px;border-radius:18px;align-items:center}
+ .aud-c .ic-wrap{grid-row:1/3;margin:0}
+ .aud-c b{font-size:16px}
+ .aud-c p{margin:0;font-size:14px;color:var(--muted,#6e6e73)}
+ .aud-c .go{display:none}
+ .page-hero{padding-block:20px 28px}
+ .page-hero h1{font-size:30px;line-height:1.12}
+ .page-hero .lede{font-size:16px}
+ .head h2{font-size:26px}
+ .head .lede{font-size:16px}
+}
+@media (max-width:700px){
+ .page-hero .btn-row{gap:8px;flex-wrap:wrap}
+ .page-hero .btn{padding:11px 18px;font-size:15px}
+ .page-hero .ph-photo{aspect-ratio:16/9;min-height:0;border-radius:20px}
+ .page-hero.has-photo{padding-bottom:20px}
+}
