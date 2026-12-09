@@ -717,7 +717,7 @@ pages.append(page("/za-podpornike/", "Za donatorje in fundacije", "Podjetja, fun
   <div class="head"><h2>Odprti projekti</h2><p class="lede">Vsak projekt je potrdil izvajalec. Podpora gre neposredno izvajalcu: pogodbo in plačilo uredite z njim, Equeli sredstev ne zbira in ne posreduje. Z veseljem vas povežemo.</p></div>
   {project_groups()}
 </div></section>
-<section class="section white"><div class="wrap">
+<section class="section white sec-principles"><div class="wrap">
   <div class="head"><p class="kicker">Načela</p><h2>Pregledno in neposredno</h2></div>
   <div class="goals three">
     <div>{badge("clipboard")}<b>Jasen namen in proračun</b><span>Vsaka priložnost ima opisan cilj, število udeležencev in razčlenjen proračun.</span></div>

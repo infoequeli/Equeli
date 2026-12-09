@@ -1049,3 +1049,11 @@ footer .logo-sub{display:none!important}footer .logo{margin-bottom:6px}
 .home-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
 @media (max-width:700px){.home-photo{aspect-ratio:4/3;border-radius:20px;margin-top:24px}}
 @media (min-width:701px){.home-photo{aspect-ratio:5/2}.home-photo img{object-position:50% 40%}}
+/* Za podpornike: več prostora nad karticami projektov, manj pri načelih */
+.proj-group p{margin-bottom:28px}
+.projs{margin-top:12px;row-gap:32px}
+.proj-group + .projs{padding-top:10px}
+.sec-principles{padding-block:40px}
+.sec-principles + .section{padding-top:56px}
+/* obrazci na računalniku širši */
+@media (min-width:901px){.form-wrap{max-width:860px}}
