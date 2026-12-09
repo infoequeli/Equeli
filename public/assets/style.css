@@ -1351,3 +1351,4 @@ footer .logo-sub{display:none!important}footer .logo{margin-bottom:6px}
 .lfilter .cf-chips{flex-wrap:wrap!important;overflow:visible!important}
 
 #lf-c{font:400 15px/1 var(--f-body);border:1px solid var(--line);border-radius:12px;padding:10px 36px 10px 12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%235a6b6c' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center/18px;appearance:none;color:var(--text)}
+.cf-chip small{font-size:12px;opacity:.65;margin-left:2px}

@@ -376,27 +376,26 @@ document.querySelectorAll('.finder').forEach(function (root) {
   var f = document.getElementById('lfilter'); if (!f) return;
   var cards = Array.prototype.slice.call(document.querySelectorAll('.lib-card'));
   var qi = f.querySelector('#lf-q'), count = f.querySelector('.cf-count'), empty = document.querySelector('.lf-empty');
-  var topic = '', kind = '', cs = f.querySelector('#lf-c');
+  var topic = '', kind = '', country = '';
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
   cards.forEach(function (c) { c._t = norm(c.dataset.text); });
   function apply() {
     var q = norm(qi.value), words = q ? q.split(' ') : [], n = 0;
     cards.forEach(function (c) {
-      var ok = (!cs.value || c.dataset.country === cs.value) && (!topic || c.dataset.topic === topic) && (!kind || c.dataset.kind === kind) && words.every(function (w) { return c._t.indexOf(w) > -1; });
+      var ok = (!country || c.dataset.country === country) && (!topic || c.dataset.topic === topic) && (!kind || c.dataset.kind === kind) && words.every(function (w) { return c._t.indexOf(w) > -1; });
       c.hidden = !ok; if (ok) n++;
     });
     count.textContent = n + (n === 1 ? ' raziskava' : n === 2 ? ' raziskavi' : (n === 3 || n === 4) ? ' raziskave' : ' raziskav');
     empty.hidden = n > 0;
   }
   qi.addEventListener('input', apply);
-  cs.addEventListener('change', apply);
   f.addEventListener('click', function (e) {
     var p = e.target.closest('[data-panel]');
     if (p) { var box = document.getElementById(p.dataset.panel), open = box.hidden; box.hidden = !open; p.setAttribute('aria-expanded', String(open)); return; }
     var b = e.target.closest('.cf-chip'); if (!b) return;
-    if (b.hasAttribute('data-topic')) topic = b.dataset.topic; else kind = b.dataset.kind;
+    if (b.hasAttribute('data-topic')) topic = b.dataset.topic; else if (b.hasAttribute('data-country')) country = b.dataset.country; else kind = b.dataset.kind;
     b.parentNode.querySelectorAll('.cf-chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-    f.querySelectorAll('[data-panel]').forEach(function (t) { var v = t.dataset.panel === 'lf-topic' ? topic : kind, bd = t.querySelector('.cf-badge'); if (bd) { bd.hidden = !v; bd.textContent = v ? '1' : ''; } });
+    f.querySelectorAll('[data-panel]').forEach(function (t) { var v = t.dataset.panel === 'lf-topic' ? topic : t.dataset.panel === 'lf-country' ? country : kind, bd = t.querySelector('.cf-badge'); if (bd) { bd.hidden = !v; bd.textContent = v ? '1' : ''; } });
     apply();
   });
   apply();

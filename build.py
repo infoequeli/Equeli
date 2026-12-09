@@ -1087,15 +1087,16 @@ def library_block():
         f'<button type="button" class="cf-chip" aria-pressed="false" data-topic="{i}">{e(t)}</button>' for i, (t, _) in enumerate(LIBRARY))
     from collections import Counter
     cc = Counter(w.split(",")[0] for _, items in LIBRARY for *_, w, _y, _h, _s in [(None,)*5 + (i[5], i[6], i[7], i[8]) for i in items])
-    countries = '<option value="">Vse države</option>' + "".join(f'<option value="{e(c)}">{e(c)} ({n})</option>' for c, n in sorted(cc.items(), key=lambda x: (x[0] != "Slovenija", x[0].replace("Č", "C~").replace("Š", "S~").replace("Ž", "Z~"))))
+    countries = '<button type="button" class="cf-chip" aria-pressed="true" data-country="">Vse države</button>' + "".join(f'<button type="button" class="cf-chip" aria-pressed="false" data-country="{e(c)}">{e(c)} <small>{n}</small></button>' for c, n in sorted(cc.items(), key=lambda x: (x[0] != "Slovenija", x[0].replace("Č", "C~").replace("Š", "S~").replace("Ž", "Z~"))))
     kinds = "".join(f'<button type="button" class="cf-chip" aria-pressed="{str(k == "").lower()}" data-kind="{k}">{l}</button>' for k, l in KIND_LABELS)
     return f"""<div class="cfilter lfilter" id="lfilter">
-    <div class="cf-row cf-search"><label class="cf-l" for="lf-q">Iskanje</label><div class="cf-qwrap">{icon("search")}<input type="search" id="lf-q" placeholder="npr. avtizem, hoja, Slovenija" autocomplete="off"></div></div>
-    <div class="cf-row"><label class="cf-l" for="lf-c">Država</label><select id="lf-c">{countries}</select><span class="cf-count" aria-live="polite"></span></div>
+    <div class="cf-row cf-search"><label class="cf-l" for="lf-q">Iskanje</label><div class="cf-qwrap">{icon("search")}<input type="search" id="lf-q" placeholder="npr. avtizem, hoja, Slovenija" autocomplete="off"></div><span class="cf-count" aria-live="polite"></span></div>
     <div class="cf-row cf-toggles">
+      <button type="button" class="map-btn" data-panel="lf-country" aria-expanded="false" aria-controls="lf-country">{icon("pin")}<span>Država</span><i class="cf-badge" hidden></i></button>
       <button type="button" class="map-btn" data-panel="lf-topic" aria-expanded="false" aria-controls="lf-topic">{icon("grid")}<span>Tema</span><i class="cf-badge" hidden></i></button>
       <button type="button" class="map-btn" data-panel="lf-kind" aria-expanded="false" aria-controls="lf-kind">{icon("target")}<span>Vrsta raziskave</span><i class="cf-badge" hidden></i></button>
     </div>
+    <div class="cf-row cf-panel" id="lf-country" hidden><span class="cf-l">Država</span><div class="cf-chips">{countries}</div></div>
     <div class="cf-row cf-panel" id="lf-topic" hidden><span class="cf-l">Tema</span><div class="cf-chips">{topics}</div></div>
     <div class="cf-row cf-panel" id="lf-kind" hidden><span class="cf-l">Vrsta</span><div class="cf-chips">{kinds}</div></div>
   </div>
