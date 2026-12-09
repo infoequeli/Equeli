@@ -12,7 +12,15 @@ from content import SITE, EMAIL, UPDATED, FORMS, REGIONS, APPROACHES, GUIDES, AR
 from icons import icon, badge
 from finder import finder
 from mapsvg import regions_map
+from faq_content import FAQ_USERS_ITEMS, FAQ_USERS_INTRO, FAQ_SCHOOLS_ITEMS, FAQ_SCHOOLS_INTRO
 from forms import provider_form, school_form, contact_form, parent_form, supporter_form
+
+
+def faq(items, intro, sid="vprasanja", bg=""):
+    qs = "".join(f'<details class="fq"><summary>{q}</summary><div class="fq-a">{a}</div></details>' for q, a in items)
+    return (f'<section class="section faq {bg}" id="{sid}"><div class="wrap faq-grid">'
+            f'<div class="faq-side"><h2>Pogosta vprašanja</h2><p>{intro}</p><a class="btn btn-ghost btn-sm" href="/kontakt/#obrazec">Vprašajte nas</a></div>'
+            f'<div class="faq-list">{qs}</div></div></section>')
 
 
 def form_section(sid, kicker, title, lede, form_html, bg=True):
@@ -136,7 +144,7 @@ def page(path, title, desc, body, active=""):
 <footer class="site-footer">
   <div class="wrap">
     <div class="fgrid">
-      <div><a class="logo" href="/" aria-label="Equeli, domov">{LOGO_BADGE}</a><p class="tag-line">Svet intervencij s pomočjo konj. Na enem mestu.</p><p style="margin-top:18px;font-size:15px">{EMAIL}</p></div>
+      <div><a class="logo" href="/" aria-label="Equeli, domov">{LOGO_BADGE}</a><p class="tag-line">Svet intervencij s pomočjo konj. Na enem mestu.</p><p style="margin-top:18px;font-size:15px">{EMAIL}</p><p class="f-social"><a href="https://www.instagram.com/equeli.konji/" target="_blank" rel="noopener" aria-label="Equeli na Instagramu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg><span>@equeli.konji</span></a></p></div>
       <div><h2>Za uporabnike</h2><ul><li><a href="/izvajalci/">Terapevtski centri</a></li><li><a href="/izvajalci/#iskanje">Pomoč pri iskanju</a></li><li><a href="/vodnik/">Vodniki po potrebah</a></li><li><a href="/kako-izbrati/">Kako izbrati program</a></li></ul></div>
       <div><h2>Za organizacije</h2><ul><li><a href="/za-sole-in-zavode/">Šole in zavodi</a></li><li><a href="/za-izvajalce/">Izvajalci</a></li><li><a href="/za-podpornike/">Donatorji in fundacije</a></li></ul></div>
       <div><h2>Spoznajte</h2><ul><li><a href="/terapija-s-pomocjo-konja/">Terapija s pomočjo konja</a></li><li><a href="/hipoterapija/">Hipoterapija</a></li><li><a href="/strokovni-okvir/">Strokovni okvir</a></li><li><a href="/mreza/">Mreža sodelovanj</a></li><li><a href="/raziskava/">Raziskava</a></li><li><a href="/clanki/">Članki</a></li></ul></div>
@@ -194,12 +202,30 @@ def fmt_date(s):
     return f"{int(d)}. {int(m)}. {y}"
 
 
-def articles_block(limit=None):
+ART_IMG = {}  # članki brez fotografij: animirana ploščica
+
+
+def read_min(a):
+    import re as _re
+    words = len(_re.sub(r"<[^>]+>", " ", a["body"]).split())
+    return max(2, round(words / 200))
+
+
+def art_card(a, big=False):
+    img = ART_IMG.get(a["slug"])
+    v = sum(map(ord, a["slug"])) % 3
+    pic = f'<div class="ac-img ac-anim ac-v{v}" aria-hidden="true"><i></i><i></i><i></i><svg class="ac-horse" viewBox="70 30 320 390">{HORSE_INNER}</svg><span class="ac-ic">{icon(RUB[a["rubric"]][1])}</span></div>'
+    return (f'<a class="acard{" acard-big" if big else ""}" href="/clanki/{a["slug"]}/">{pic}<div class="ac-body">'
+            f'<p class="ac-meta"><span class="ac-rub">{RUB[a["rubric"]][0]}</span><span>{fmt_date(a["date"])} · {read_min(a)} min branja</span></p>'
+            f'<h3>{e(a["title"])}</h3><p class="ac-lede">{e(a["lede"])}</p><span class="ac-go">Preberite članek →</span></div></a>')
+
+
+def articles_block(limit=None, feature=False):
     items = sorted(ARTICLES, key=lambda a: a["date"], reverse=True)[:limit]
     if items:
-        return '<div class="cards">' + "".join(
-            f'<a class="gcard art" href="/clanki/{a["slug"]}/"><div class="body">{badge(RUB[a["rubric"]][1])}<p class="meta">{RUB[a["rubric"]][0]} · {fmt_date(a["date"])}</p><h3>{e(a["title"])}</h3><p>{e(a["lede"])}</p><span class="go">Preberite</span></div></a>'
-            for a in items) + '</div>'
+        if feature:
+            return art_card(items[0], True) + ('<div class="acards">' + "".join(art_card(a) for a in items[1:]) + '</div>' if items[1:] else "")
+        return '<div class="acards">' + "".join(art_card(a) for a in items) + '</div>'
     rub = "".join(f'<div class="rubric">{badge(ic)}<div><b>{t}</b><span>{d}</span></div></div>' for _, t, ic, d in RUBRICS)
     return (f'<div class="empty"><div class="empty-main">{badge("article", "lg")}<div><h3>Prvi zapisi so v pripravi</h3><p>Članke objavljamo sproti z obiski izvajalcev. Vsaka zgodba je objavljena s soglasjem vseh, ki v njej nastopajo.</p>'
             f'<a class="link-arrow" href="/kontakt/#obrazec">Predlagajte zgodbo ali temo →</a></div></div><div class="rubrics">{rub}</div></div>')
@@ -574,13 +600,7 @@ pages.append(page("/", "Equeli · Intervencije s pomočjo konj v Sloveniji",
                   "Neodvisna platforma za intervencije s pomočjo konj v Sloveniji: terapevtski centri, vodniki in povezovanje s šolami in zavodi.", home))
 
 # (stran Za starše je združena s stranjo Za uporabnike /izvajalci/)
-FAQ_USERS = """<section class="section" id="vprasanja"><div class="wrap narrow">
-  <div class="head"><h2>Pogosta vprašanja</h2></div>
-  <details><summary>Ali potrebujemo napotnico ali diagnozo?</summary><div>Za večino programov ne. Nekateri izvajalci pred vključitvijo, zlasti pri hipoterapiji, zahtevajo mnenje zdravnika ali fizioterapevta. Vprašajte izvajalca vnaprej.</div></details>
-    <details><summary>Koliko stane?</summary><div>Cene se razlikujejo glede na pristop, trajanje in obliko. Nekateri programi v javnih zavodih in društvih so sofinancirani. Vprašajte izvajalca za ceno srečanja in cikla ter za morebitno sofinanciranje.</div></details>
-    <details><summary>Kako vem, da je izvajalec usposobljen?</summary><div>Vprašajte za temeljno izobrazbo, dodatno usposabljanje za delo s konjem in vpis v strokovni register.</div></details>
-    <details><summary>Ali lahko Equeli presodi, kaj je primerno za mojega otroka?</summary><div>Ne. Equeli pomaga z informacijami in iskanjem. O primernosti odloči usposobljen strokovnjak po osebnem pogovoru.</div></details>
-</div></section>"""
+FAQ_USERS = faq(FAQ_USERS_ITEMS, FAQ_USERS_INTRO)
 
 # ================= ZA ŠOLE IN ZAVODE =================
 schools = hero("Za šole, vrtce in zavode", "Programi s pomočjo konj za skupine",
@@ -597,13 +617,7 @@ schools += erasmus_teaser().replace('<section class="section">', '<section class
 </div></section>
 {network_section()}
 {form_section("povprasevanje", "Povpraševanje", "Povpraševanje ustanove", "Opišite skupino in kaj iščete. Predlagamo centre v vaši regiji.", school_form())}
-<section class="section"><div class="wrap narrow">
-  <div class="head"><h2>Pogosta vprašanja</h2></div>
-  <details><summary>Ali programi potekajo na naši lokaciji?</summary><div>Praviloma potekajo pri izvajalcu, kjer so konji in ustrezna infrastruktura. Zato je pomembno vnaprej urediti prevoz. Nekateri izvajalci ponujajo predavanja tudi na vaši lokaciji.</div></details>
-    <details><summary>Kdo sklene pogodbo in komu plačamo?</summary><div>Ustanova sklene dogovor in plača neposredno izvajalcu. Povezovanje prek Equeli je brezplačno.</div></details>
-    <details><summary>Kako lahko program financiramo?</summary><div>Ustanove programe financirajo iz lastnih sredstev, prispevkov staršev, razpisov ali s podporo podjetij. Če potrebujete dodatno financiranje, to označite v povpraševanju. Pri prijavah na razpise vam z veseljem pomagamo: pri iskanju primernih razpisov, povezovanju z izvajalci in pripravi prijave.</div></details>
-    <details><summary>Kakšne soglasja potrebujemo?</summary><div>Za mladoletne udeležence potrebujete soglasje staršev za udeležbo. Za fotografiranje in snemanje je potrebno ločeno soglasje.</div></details>
-</div></section>"""
+{faq(FAQ_SCHOOLS_ITEMS, FAQ_SCHOOLS_INTRO, "vprasanja-sole")}"""
 pages.append(page("/za-sole-in-zavode/", "Za šole in zavode", "Šolam, vrtcem, CUDV in drugim ustanovam pomagamo najti izvajalce programov s pomočjo konj in možnosti financiranja.", schools, "/za-sole-in-zavode/"))
 
 # ================= VODNIKI =================
@@ -724,7 +738,7 @@ pages.append(page("/erasmus-2027/", "Erasmus+ 2027: poziv partnerjem", "Iščemo
 pages.append(page("/o-equeli/", "O Equeli", "Equeli je neodvisna platforma za intervencije s pomočjo konj v Sloveniji.",
                   hero("O Equeli", "O platformi Equeli", "Equeli zbira in preverja informacije o izvajalcih, pristopih in možnostih vključevanja po vsej Sloveniji, da bi ljudje lažje našli zanesljive informacije in ustrezne programe.", seed=15) + """
 <div class="wrap narrow article">
-  <h2>Komu je namenjen</h2><p>Družinam, ki iščejo podporo za svoje otroke; šolam in zavodom, ki iščejo izvajalce; strokovnjakom in centrom, ki želijo predstaviti svoje delo; ter podjetjem in fundacijam, ki želijo podpreti dostopnost programov.</p>
+  <h2>Komu je namenjena</h2><ul><li><strong>Uporabnikom</strong>: otrokom, mladostnikom in odraslim ter njihovim družinam, ki iščejo terapevtski center.</li><li><strong>Šolam, vrtcem in zavodom</strong>, ki iščejo izvajalca za skupine ali partnerja za skupni projekt.</li><li><strong>Terapevtskim centrom in strokovnjakom</strong>, ki želijo brezplačno predstaviti svoje delo in se povezati z ustanovami.</li><li><strong>Donatorjem, podjetjem in fundacijam</strong>, ki želijo podpreti konkretne programe.</li></ul>
   <h2>Usposobljeni strokovnjaki</h2><p>Pri preverjanju usposobljenosti izvajalcev se opiramo na register usposobljenih strokovnjakov za intervencije s pomočjo konj, ki ga vodi <a href="https://nakonju.si/">Zavod Nazaj na konja</a>, izobraževalno in strokovno središče področja v Sloveniji. Več v <a href="/strokovni-okvir/">strokovnem okviru</a>.</p>
   <h2>Povezovanje</h2><p>Prizadevamo si za jasno in učinkovito povezovanje med izvajalci, uporabniki, vlagatelji in javnimi ustanovami. Družine hitreje najdejo ustrezen program, šole in zavodi preverjene izvajalce, podjetja in fundacije pa konkretne programe, ki jih lahko podprejo. Dogovori in plačila potekajo neposredno med sodelujočimi.</p>
   <h2>Raziskovalna pobuda</h2><p>Obiskujemo izvajalce po Sloveniji. Zanima nas, kako delajo, kakšne so njihove zmogljivosti, kje so ovire pri dostopnosti in katera sodelovanja bi pomagala. Zasebni raziskovalni zapiski so ločeni od javnih vsebin.</p>
@@ -973,12 +987,16 @@ pages.append(page("/raziskava/", "Nacionalna raziskava", "Equeli obiskuje izvaja
 # ================= ČLANKI =================
 pages.append(page("/clanki/", "Članki in zgodbe", "Zapisi z obiskov izvajalcev, pogovori s strokovnjaki in odgovori na vprašanja staršev.",
                   hero("Članki in zgodbe", "Ljudje, konji in programi", "Zapisi z obiskov izvajalcev po Sloveniji, pogovori s strokovnjaki in odgovori na vprašanja, ki jih zastavljajo družine in ustanove.", seed=23) + f"""
-<section class="section white"><div class="wrap">{articles_block()}</div></section>""", "/clanki/"))
+<section class="section white sec-first"><div class="wrap">{articles_block(feature=True)}</div></section>""", "/clanki/"))
 for a in ARTICLES:
     t, ic, _ = RUB[a["rubric"]]
     pages.append(page(f'/clanki/{a["slug"]}/', a["title"], a["lede"],
-                      hero(t, e(a["title"]), e(a["lede"]), crumbs=f'<a href="/clanki/">Članki</a> / {t} · {fmt_date(a["date"])}') +
-                      f'<div class="wrap narrow article">{a["body"]}</div>', "/clanki/"))
+                      f'<header class="art-head"><div class="wrap art-wrap"><p class="crumbs"><a href="/clanki/">Članki</a> / {t}</p><h1>{e(a["title"])}</h1><p class="lede">{e(a["lede"])}</p>'
+                      f'<p class="art-info"><span>{fmt_date(a["date"])}</span><span>{read_min(a)} min branja</span><span>{t}</span></p></div>'
+                      + (f'<div class="wrap"><div class="art-cover">{photo(ART_IMG[a["slug"]], 1600, "", True)}</div></div>' if ART_IMG.get(a["slug"]) else "") + '</header>'
+                      f'<div class="wrap art-wrap article art-body">{a["body"]}</div>'
+                      + (f'<section class="section white art-more"><div class="wrap"><div class="head-row"><div class="head"><h2>Preberite tudi</h2></div><a class="btn btn-ghost btn-sm" href="/clanki/">Vsi članki</a></div>'
+                         f'<div class="acards">{"".join(art_card(x) for x in sorted([x for x in ARTICLES if x["slug"] != a["slug"]], key=lambda x: x["date"], reverse=True)[:3])}</div></div></section>' if len(ARTICLES) > 1 else ""), "/clanki/"))
 
 # ================= HVALA =================
 pages.append(page("/hvala/", "Hvala", "Sporočilo je bilo poslano.",
