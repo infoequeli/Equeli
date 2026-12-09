@@ -1000,7 +1000,7 @@ pages.append(page("/raziskava/", "Nacionalna raziskava", "Equeli obiskuje izvaja
   <p class="fine" style="margin-top:20px">Zasebni raziskovalni zapiski ostanejo ločeni od javnih vsebin. Javno objavljamo samo zbirne podatke in potrjene profile.</p>
 </div></section>
 <section class="section white sec-rz" id="podpora-raziskavam"><div class="wrap">
-  <div class="head"><h2>Podpora pri raziskovanju vašega programa</h2><p class="lede">Bi radi preverili, kaj vaš program prinaša udeležencem ali vašim konjem? Equeli centrom brezplačno pomaga pri zasnovi in izvedbi preproste raziskave.</p></div>
+  <div class="head"><h2>Podpora pri raziskovanju vašega programa</h2><p class="lede">Bi radi preverili, kaj vaš program prinaša udeležencem ali vašim konjem? Equeli centrom pomaga pri zasnovi in izvedbi raziskave.</p></div>
   <div class="goals">
     <div>{badge("target")}<b>Raziskovalno vprašanje</b><span>Koga merimo, kdaj in kaj: jasno in nepristransko vprašanje.</span></div>
     <div>{badge("clipboard")}<b>Zasnova in merila</b><span>Merjenje pred in po programu ali primerjava skupin ter izbira preverjenih vprašalnikov.</span></div>
