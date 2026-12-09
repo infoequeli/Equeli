@@ -9,7 +9,7 @@ FORMS = {
     "izvajalci": "/za-izvajalce/#obrazec",
     "ustanove": "/za-sole-in-zavode/#povprasevanje",
     "kontakt": "/kontakt/#obrazec",
-    "starsi": "/za-starse/#iskanje",
+    "starsi": "/izvajalci/#iskanje",
     "podporniki": "/za-podpornike/#podpora",
 }
 

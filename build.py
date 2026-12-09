@@ -26,8 +26,8 @@ def _v(p):
 
 ASSET_V = {'css': _v('public/assets/style.css'), 'js': _v('public/assets/app.js')}
 
-NAV = [("/za-starse/", "Za starše"), ("/za-sole-in-zavode/", "Za šole in zavode"), ("/za-podpornike/", "Za donatorje"),
-       ("/izvajalci/", "Centri"), ("/raziskava/", "Raziskava"), ("/clanki/", "Članki"), ("/o-equeli/", "O Equeli")]
+NAV = [("/izvajalci/", "Za uporabnike"), ("/za-sole-in-zavode/", "Za šole in zavode"), ("/za-podpornike/", "Za donatorje"),
+       ("/raziskava/", "Raziskava"), ("/clanki/", "Članki"), ("/o-equeli/", "O Equeli")]
 ARR = '<span class="arr" aria-hidden="true">→</span>'
 
 # mehki prelivi za vizualne ploščice (po vrsti za vodnike)
@@ -137,7 +137,7 @@ def page(path, title, desc, body, active=""):
   <div class="wrap">
     <div class="fgrid">
       <div><a class="logo" href="/" aria-label="Equeli, domov">{LOGO_BADGE}</a><p class="tag-line">Svet intervencij s pomočjo konj. Na enem mestu.</p><p style="margin-top:18px;font-size:15px">{EMAIL}</p></div>
-      <div><h2>Za starše</h2><ul><li><a href="/za-starse/">Začnite tukaj</a></li><li><a href="/vodnik/">Vodniki po potrebah</a></li><li><a href="/kako-izbrati/">Kako izbrati program</a></li><li><a href="/izvajalci/">Terapevtski centri</a></li></ul></div>
+      <div><h2>Za uporabnike</h2><ul><li><a href="/izvajalci/">Terapevtski centri</a></li><li><a href="/izvajalci/#iskanje">Pomoč pri iskanju</a></li><li><a href="/vodnik/">Vodniki po potrebah</a></li><li><a href="/kako-izbrati/">Kako izbrati program</a></li></ul></div>
       <div><h2>Za organizacije</h2><ul><li><a href="/za-sole-in-zavode/">Šole in zavodi</a></li><li><a href="/za-izvajalce/">Izvajalci</a></li><li><a href="/za-podpornike/">Donatorji in fundacije</a></li></ul></div>
       <div><h2>Spoznajte</h2><ul><li><a href="/terapija-s-pomocjo-konja/">Terapija s pomočjo konja</a></li><li><a href="/hipoterapija/">Hipoterapija</a></li><li><a href="/strokovni-okvir/">Strokovni okvir</a></li><li><a href="/mreza/">Mreža sodelovanj</a></li><li><a href="/raziskava/">Raziskava</a></li><li><a href="/clanki/">Članki</a></li></ul></div>
       <div><h2>Equeli</h2><ul><li><a href="/o-equeli/">O Equeli</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/zasebnost/">Zasebnost</a></li><li><a href="/uredniska-politika/">Uredniška politika</a></li><li><a href="/dostopnost/">Dostopnost</a></li></ul></div>
@@ -316,7 +316,7 @@ PHOTOS = {
     "hipo": ("local", "Hipoterapija: udeleženka leži na konju, ob njej strokovna pomoč"),
 }
 # Fotografije: Pexels (brezplačna licenca, pripis ni obvezen). Izbrane ročno po ogledu. Zamenjaj z lastnimi, ko bodo soglasja centrov.
-KICKER_PHOTO = {"Za starše in družine": "parents", "Za šole, vrtce in zavode": "school", "Centri": "contact", "Za izvajalce": "pro",
+KICKER_PHOTO = {"Za uporabnike": "parents", "Za starše in družine": "parents", "Za šole, vrtce in zavode": "school", "Centri": "contact", "Za izvajalce": "pro",
                 "O Equeli": "about", "Za donatorje in fundacije": "donors", "Razlaga": "therapy", "Raziskava": "field",
                 "Članki in zgodbe": "articles", "Stroka": "stroka", "Pristop": "hipo"}
 
@@ -502,7 +502,7 @@ NEEDS = [("avtizem", "grid", "Avtizem"), ("gibalne-tezave", "move", "Gibalne te�
          ("tesnoba-samopodoba-odnosi", "leaf", "Tesnoba in samopodoba"), ("aktivnost-ob-konjih", "sun", "Aktivnost in sprostitev")]
 need_tiles = "".join(f'<a class="need" href="/vodnik/{s_}/">{icon(ic)}<span>{t}</span></a>' for s_, ic, t in NEEDS)
 need_tiles += f'<a class="need" href="/za-sole-in-zavode/">{icon("school")}<span>Šole in skupine</span></a>'
-need_tiles += f'<a class="need need-dark" href="/za-starse/#iskanje">{icon("message")}<span>Ne vem, kje začeti</span></a>'
+need_tiles += f'<a class="need need-dark" href="/izvajalci/#iskanje">{icon("message")}<span>Ne vem, kje začeti</span></a>'
 
 home = f"""
 <section class="hero2 h3 h4">
@@ -543,26 +543,16 @@ home = f"""
 </section>
 """
 pages.append(page("/", "Equeli · Intervencije s pomočjo konj v Sloveniji",
-                  "Neodvisna platforma za intervencije s pomočjo konj v Sloveniji: vodniki za starše, izvajalci za šole in zavode.", home))
+                  "Neodvisna platforma za intervencije s pomočjo konj v Sloveniji: terapevtski centri, vodniki in povezovanje s šolami in zavodi.", home))
 
-# ================= ZA STARŠE =================
-parents = hero("Za starše in družine", "Poiščite center za svojega otroka",
-               "Izberite področje in pokažemo centre, ki delajo z otroki s podobnimi potrebami. Če ne veste, kje začeti, nam pišite.",
-               '<a class="btn btn-dark" href="#iskanje">Pomoč pri iskanju</a><a class="btn btn-ghost" href="/kako-izbrati/">Kako izbrati program</a>', seed=2)
-parents += f"""
-<section class="section white"><div class="wrap">
-  <div class="head"><h2>Za kaj iščete pomoč?</h2></div>
-  <nav class="needs needs-wide" aria-label="Iskanje po potrebah">{need_tiles}</nav>
-</div></section>
-{form_section("iskanje", "Pomoč pri iskanju", "Pomagamo vam najti izvajalca", "Opišite situacijo in regijo. Odgovorimo vam s predlogom centrov. Približno 3 minute.", parent_form())}
-<section class="section"><div class="wrap narrow">
+# (stran Za starše je združena s stranjo Za uporabnike /izvajalci/)
+FAQ_USERS = """<section class="section"><div class="wrap narrow">
   <div class="head"><h2>Pogosta vprašanja</h2></div>
   <details><summary>Ali potrebujemo napotnico ali diagnozo?</summary><div>Za večino programov ne. Nekateri izvajalci pred vključitvijo, zlasti pri hipoterapiji, zahtevajo mnenje zdravnika ali fizioterapevta. Vprašajte izvajalca vnaprej.</div></details>
     <details><summary>Koliko stane?</summary><div>Cene se razlikujejo glede na pristop, trajanje in obliko. Nekateri programi v javnih zavodih in društvih so sofinancirani. Vprašajte izvajalca za ceno srečanja in cikla ter za morebitno sofinanciranje.</div></details>
     <details><summary>Kako vem, da je izvajalec usposobljen?</summary><div>Vprašajte za temeljno izobrazbo, dodatno usposabljanje za delo s konjem in vpis v strokovni register.</div></details>
     <details><summary>Ali lahko Equeli presodi, kaj je primerno za mojega otroka?</summary><div>Ne. Equeli pomaga z informacijami in iskanjem. O primernosti odloči usposobljen strokovnjak po osebnem pogovoru.</div></details>
 </div></section>"""
-pages.append(page("/za-starse/", "Za starše", "Vodnik za starše: od tega, kar veste o svojem otroku, do ustreznih pristopov s pomočjo konj, vprašanj in izvajalcev.", parents, "/za-starse/"))
 
 # ================= ZA ŠOLE IN ZAVODE =================
 schools = hero("Za šole, vrtce in zavode", "Programi s pomočjo konj za skupine",
@@ -605,7 +595,7 @@ def guide_centers(slug):
     return f"""<section class="section white gcent" id="centri"><div class="wrap">
   <div class="head-row"><div class="head"><h2>Centri za to področje</h2><p class="lede">{len(cs)} centrov s seznama Equeli ponuja pristope, ki so pri tem pogosti. Pokličite ali pišite neposredno centru.</p></div><div class="gc-f">{sel}</div></div>
   {center_cards(cs)}
-  <p class="gc-empty" hidden>V tej regiji še nimamo centra za to področje. <a href="/za-starse/#iskanje">Pomagamo vam poiskati izvajalca →</a></p>
+  <p class="gc-empty" hidden>V tej regiji še nimamo centra za to področje. <a href="/izvajalci/#iskanje">Pomagamo vam poiskati izvajalca →</a></p>
   <p class="fine">Vrstni red ni odvisen od plačil. O primernosti programa odloči strokovnjak v centru.</p>
 </div></section>"""
 
@@ -623,7 +613,7 @@ for i, g in enumerate(GUIDES):
   <h2>V Sloveniji</h2>
   <p>{e(g["slovenia"])}</p>
   {alert}
-  <div class="cta-card"><h2>Ne najdete pravega centra?</h2><p>Sporočite regijo in starost, pomagamo vam poiskati izvajalca.</p><div class="btn-row"><a class="btn btn-light" href="/za-starse/#iskanje">Pomoč pri iskanju</a><a class="btn btn-line" href="/kako-izbrati/">Kako izbrati program</a></div></div>
+  <div class="cta-card"><h2>Ne najdete pravega centra?</h2><p>Sporočite regijo in starost, pomagamo vam poiskati izvajalca.</p><div class="btn-row"><a class="btn btn-light" href="/izvajalci/#iskanje">Pomoč pri iskanju</a><a class="btn btn-line" href="/kako-izbrati/">Kako izbrati program</a></div></div>
   <p class="fine">Vodnik je informativen. O primernosti programa odloči usposobljen strokovnjak. Zadnja posodobitev {UPDATED}.</p>
   <p class="fine" style="margin-top:10px">Drugi vodniki: {others}</p>
 </div>"""
@@ -652,11 +642,15 @@ _CF = f"""  <div class="cfilter" id="cfilter">
 # ================= IMENIK =================
 mx = max(n for _, n in REGIONS)
 rows = "".join(f'<tr><td>{r}</td><td class="tnum">{n if n else "še ni zapisov"}' + (f'<span class="bar" style="width:{round(n / mx * 100)}px" aria-hidden="true"></span>' if n else "") + '</td></tr>' for r, n in REGIONS)
-pages.append(page("/izvajalci/", "Terapevtski centri", "Javni zavodi in terapevtski centri, ki v Sloveniji izvajajo intervencije s pomočjo konj.",
-                  hero("Centri", "Terapevtski centri v Sloveniji", "Javni zavodi in centri, ki izvajajo intervencije s pomočjo konj. Seznam sproti dopolnjujemo, ko se centri prijavijo.",
-                       f'<a class="btn btn-dark" href="/za-starse/#iskanje">Pomagamo poiskati izvajalca</a><a class="btn btn-ghost" href="/strokovni-okvir/">Strokovni okvir</a>', seed=13) + f"""
+pages.append(page("/izvajalci/", "Za uporabnike · Terapevtski centri", "Poiščite terapevtski center s pomočjo konj v Sloveniji po imenu, kraju, regiji ali področju. Za otroke, mladostnike in odrasle.",
+                  hero("Za uporabnike", "Poiščite terapevtski center", "Za otroke, mladostnike in odrasle. Poiščite center po imenu, kraju ali področju. Če ne veste, kje začeti, vam pomagamo.",
+                       f'<a class="btn btn-dark" href="#zemljevid">Seznam centrov</a><a class="btn btn-ghost" href="#iskanje">Pomoč pri iskanju</a>', seed=13) + f"""
+<section class="section white"><div class="wrap">
+  <div class="head"><h2>Za kaj iščete pomoč?</h2></div>
+  <nav class="needs needs-wide" aria-label="Iskanje po potrebah">{need_tiles}</nav>
+</div></section>
 <section class="section white" id="zemljevid"><div class="wrap">
-  <div class="head"><h2>Kje so izvajalci</h2><p class="lede">Na seznamu je {N_SHOWN} centrov v {N_REG} od 12 regij. Kliknite regijo na zemljevidu ali izberite pristop in prikazali se bodo centri v njej.</p></div>
+  <div class="head"><h2>Terapevtski centri</h2><p class="lede">Na seznamu je {N_SHOWN} centrov v {N_REG} od 12 regij. Vpišite ime ali kraj, izberite pristop ali kliknite regijo na zemljevidu.</p></div>
   <div class="nw-grid" id="cmap">
   <div class="nw-side">
   {_CF if len([c for c in CENTERS if c.get("confirmed")]) > 3 else ""}
@@ -666,12 +660,14 @@ pages.append(page("/izvajalci/", "Terapevtski centri", "Javni zavodi in terapevt
   <div class="nw-list">
   {"".join(f'<div class="cgroup" data-group="{g}"><div class="head"><h2>{t}</h2><p class="lede">{d}</p></div>{center_cards([c for c in CENTERS if c["group"] == g and c.get("confirmed")])}</div>' for g, t, d in GROUPS if any(c["group"] == g and c.get("confirmed") for c in CENTERS))}
   <div class="stroka-link" style="margin-top:32px">{badge("pin", "lg")}<div><h3>Vašega centra še ni na seznamu?</h3><p>Predstavitev je brezplačna. Profil objavimo, ko potrdite podatke.</p></div><a class="go" href="/za-izvajalce/#obrazec">Prijavite center →</a></div>
-  <div class="cf-empty" hidden><h3 class="cf-empty-t">Za ta izbor še nimamo centra.</h3><p class="cf-empty-p">Pišite nam, pomagamo poiskati izvajalca v bližini.</p><div class="btn-row"><a class="btn btn-dark" href="/za-starse/#iskanje">Pomoč pri iskanju</a><a class="btn btn-ghost cf-empty-reg" href="/za-izvajalce/#obrazec" hidden>Prijavite center</a></div></div>
+  <div class="cf-empty" hidden><h3 class="cf-empty-t">Za ta izbor še nimamo centra.</h3><p class="cf-empty-p">Pišite nam, pomagamo poiskati izvajalca v bližini.</p><div class="btn-row"><a class="btn btn-dark" href="/izvajalci/#iskanje">Pomoč pri iskanju</a><a class="btn btn-ghost cf-empty-reg" href="/za-izvajalce/#obrazec" hidden>Prijavite center</a></div></div>
   </div></div>
   <p class="fine">Podatki so povzeti po registru Nazaj na konja, spletnih straneh centrov in prijavah centrov. Za termine in cene se obrnite neposredno na center. Če iščete izvajalca v svoji regiji, vam pri iskanju pomagamo.</p>
 </div></section>
+{form_section("iskanje", "Pomoč pri iskanju", "Pomagamo vam najti izvajalca", "Opišite situacijo in regijo. Odgovorimo vam s predlogom centrov. Približno 3 minute.", parent_form())}
+{FAQ_USERS}
 <section class="section"><div class="wrap">
-  <a class="stroka-link" href="/strokovni-okvir/">{badge("shield", "lg")}<div><p class="kicker">Stroka</p><h3>Kdo je usposobljen za delo s konjem?</h3><p>Zavod Nazaj na konja, register strokovnjakov, mednarodne smernice HETI in razlike med pristopi.</p></div><span class="go">Strokovni okvir →</span></a>
+  <a class="stroka-link" href="/strokovni-okvir/">{badge("shield", "lg")}<div><h3>Kdo je usposobljen za delo s konjem?</h3><p>Zavod Nazaj na konja, register strokovnjakov, mednarodne smernice HETI in razlike med pristopi.</p></div><span class="go">Strokovni okvir →</span></a>
 </div></section>
 """, "/izvajalci/"))
 
@@ -711,7 +707,7 @@ pages.append(page("/o-equeli/", "O Equeli", "Equeli je neodvisna platforma za in
 # ================= KONTAKT =================
 pages.append(page("/kontakt/", "Kontakt", "Pišite Equeli za pomoč pri iskanju izvajalca, popravke podatkov, sodelovanje ali podporo programom.",
                   hero("Kontakt", "Kontakt", "Za pomoč pri iskanju izvajalca, popravke podatkov, sodelovanje ali podporo programom. Odgovorimo v nekaj delovnih dneh.",
-                       seed=16) + form_section("obrazec", "Sporočilo", "Pišite nam", "Če iščete izvajalca, lahko uporabite tudi <a href=\"/za-starse/#iskanje\">vodeno iskanje</a>.", contact_form(), bg=False) + f"""
+                       seed=16) + form_section("obrazec", "Sporočilo", "Pišite nam", "Če iščete izvajalca, lahko uporabite tudi <a href=\"/izvajalci/#iskanje\">vodeno iskanje</a>.", contact_form(), bg=False) + f"""
 <div class="wrap"><div class="form-wrap other">
   <div class="two"><div class="box"><h3>E-pošta</h3><p style="font-size:19px;user-select:all">{EMAIL}</p></div><div class="box"><h3>Za ustanove in podpornike</h3><p><a href="/za-sole-in-zavode/#povprasevanje">Povpraševanje ustanove</a> · <a href="/za-podpornike/#podpora">Podpora programom</a></p></div></div>
 </div></div>"""))
@@ -839,7 +835,7 @@ pages.append(page("/strokovni-okvir/", "Strokovni okvir", "Zavod Nazaj na konja 
 # ================= HIPOTERAPIJA =================
 pages.append(page("/hipoterapija/", "Hipoterapija", "Kaj je hipoterapija, kako poteka, komu je namenjena, kdo jo izvaja in kje v Sloveniji je na voljo.",
                   hero("Pristop", "Hipoterapija", "Fizioterapevtska ali delovnoterapevtska obravnava, pri kateri je gibanje konja v koraku terapevtsko sredstvo. Udeleženec ne jaha in ne vodi konja: konj nosi, terapevt usmerja.",
-                       '<a class="btn btn-dark" href="#kje">Kje je na voljo</a><a class="btn btn-ghost" href="/za-starse/#iskanje">Pomoč pri iskanju</a>', seed=25) + f"""
+                       '<a class="btn btn-dark" href="#kje">Kje je na voljo</a><a class="btn btn-ghost" href="/izvajalci/#iskanje">Pomoč pri iskanju</a>', seed=25) + f"""
 <section class="section white"><div class="wrap split">
   <div class="head"><p class="kicker">Kako deluje</p><h2>Gibanje konja kot terapevtsko sredstvo</h2>
     <p class="lede">Hrbet konja se v koraku premika v treh smereh: naprej in nazaj, levo in desno ter gor in dol. To je podobno gibanju medenice pri človekovi hoji. Udeleženec ta ritmični vzorec prejema več sto krat na srečanje, ne da bi moral hoditi sam.</p>
@@ -885,7 +881,7 @@ pages.append(page("/hipoterapija/", "Hipoterapija", "Kaj je hipoterapija, kako p
 <section class="section white" id="kje"><div class="wrap">
   <div class="head"><p class="kicker">Kje</p><h2>Hipoterapija v Sloveniji</h2><p class="lede">Hipoterapijo izvajajo predvsem javni zavodi v okviru rehabilitacije ter fizioterapevti in delovni terapevti z dodatnim usposabljanjem. Pišite nam in pomagamo poiskati izvajalca v vaši regiji.</p></div>
   {center_cards([c for c in CENTERS if "H" in c["offer"] and c.get("confirmed")])}
-  <div class="btn-row" style="margin-top:28px"><a class="btn btn-dark" href="/za-starse/#iskanje">Pomagamo poiskati izvajalca</a><a class="btn btn-ghost" href="/vodnik/gibalne-tezave/">Vodnik: gibalne težave</a></div>
+  <div class="btn-row" style="margin-top:28px"><a class="btn btn-dark" href="/izvajalci/#iskanje">Pomagamo poiskati izvajalca</a><a class="btn btn-ghost" href="/vodnik/gibalne-tezave/">Vodnik: gibalne težave</a></div>
 </div></section>"""))
 
 # ================= RAZISKAVA =================
@@ -981,6 +977,6 @@ with open("public/_headers", "w", encoding="utf-8") as f:
             "  Cache-Control: no-cache\n"
             "/assets/*\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n")
 with open("public/_redirects", "w", encoding="utf-8") as f:
-    f.write("/za-ustanove/ /za-sole-in-zavode/ 301\n/za-ustanove /za-sole-in-zavode/ 301\n")
+    f.write("/za-ustanove/ /za-sole-in-zavode/ 301\n/za-ustanove /za-sole-in-zavode/ 301\n/za-starse/ /izvajalci/ 301\n/za-starse /izvajalci/ 301\n")
 
 print(f"Zgrajeno: {len(pages) + 1} strani")

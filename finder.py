@@ -73,7 +73,7 @@ def finder(mode):
                     notes={n[0]: n[4] for n in NEEDS_P if n[4]}, guides={n[0]: n[3] for n in NEEDS_P if n[3]},
                     labels={**{k: l for k, l, _ in GOALS_P}, **{n[0]: n[1] for n in NEEDS_P}},
                     goalGuides={"gibanje": "gibalne-tezave", "custva": "tesnoba-samopodoba-odnosi", "ucenje": "adhd", "sprostitev": "aktivnost-ob-konjih"})
-        cta = [("za-starse/#iskanje", "Pomagamo vam najti izvajalca", True), ("izvajalci/", "Vsi centri", False)]
+        cta = [("izvajalci/#iskanje", "Pomagamo vam najti izvajalca", True), ("izvajalci/", "Vsi centri", False)]
     else:
         steps = [
             dict(id="inst", q="Kakšna je vaša ustanova?", type="one", opts=INST_S),
