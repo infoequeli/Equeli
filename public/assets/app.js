@@ -370,3 +370,30 @@ document.querySelectorAll('.finder').forEach(function (root) {
     });
   });
 })();
+
+/* Knjižnica raziskav: iskanje in filtri */
+(function () {
+  var f = document.getElementById('lfilter'); if (!f) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.lib-card'));
+  var qi = f.querySelector('#lf-q'), count = f.querySelector('.cf-count'), empty = document.querySelector('.lf-empty');
+  var topic = '', kind = '';
+  function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
+  cards.forEach(function (c) { c._t = norm(c.dataset.text); });
+  function apply() {
+    var q = norm(qi.value), words = q ? q.split(' ') : [], n = 0;
+    cards.forEach(function (c) {
+      var ok = (!topic || c.dataset.topic === topic) && (!kind || c.dataset.kind === kind) && words.every(function (w) { return c._t.indexOf(w) > -1; });
+      c.hidden = !ok; if (ok) n++;
+    });
+    count.textContent = n + (n === 1 ? ' raziskava' : n === 2 ? ' raziskavi' : (n === 3 || n === 4) ? ' raziskave' : ' raziskav');
+    empty.hidden = n > 0;
+  }
+  qi.addEventListener('input', apply);
+  f.addEventListener('click', function (e) {
+    var b = e.target.closest('.cf-chip'); if (!b) return;
+    if (b.hasAttribute('data-topic')) topic = b.dataset.topic; else kind = b.dataset.kind;
+    b.parentNode.querySelectorAll('.cf-chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    apply();
+  });
+  apply();
+})();

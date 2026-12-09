@@ -1066,17 +1066,33 @@ LIBRARY = [
 ]
 
 
+KIND_GROUP = {"Metaanaliza": "pregled", "Sistematični pregled": "pregled", "Pregled literature": "pregled", "Pregled smernic": "pregled",
+              "Randomizirana študija": "primerjava", "Klinična študija": "primerjava", "Eksperiment": "primerjava"}
+KIND_LABELS = [("", "Vse"), ("pregled", "Pregledi in metaanalize"), ("primerjava", "Primerjalne študije"), ("drugo", "Manjše in kvalitativne študije")]
+
+
 def library_block():
-    out = []
-    for theme, items in LIBRARY:
-        lis = "".join(
-            f'<li><div class="lib-meta"><span class="lib-tag">{e(kind)}</span><span>{e(where)} · {year}</span></div>'
-            f'<b>{e(head)}</b><p>{e(summ)}</p>'
-            f'<details class="lib-src"><summary>Vir</summary><span>{e(auth)}. {e(title)}. <i>{e(src)}</i>. '
-            f'<a href="https://doi.org/{doi}" rel="noopener" target="_blank">doi.org/{doi}</a></span></details></li>'
-            for auth, title, src, doi, kind, where, year, head, summ in items)
-        out.append(f'<details class="fq lib-grp"><summary>{e(theme)} <small>({len(items)})</small></summary><ul class="lib">{lis}</ul></details>')
-    return "".join(out)
+    cards = []
+    for ti, (theme, items) in enumerate(LIBRARY):
+        for auth, title, src, doi, kind, where, year, head, summ in items:
+            txt = " ".join([theme, head, summ, where, auth, title, kind, str(year)])
+            cards.append(
+                f'<li class="lib-card" data-topic="{ti}" data-kind="{KIND_GROUP.get(kind, "drugo")}" data-text="{e(txt)}">'
+                f'<div class="lib-meta"><span class="lib-tag">{e(kind)}</span><span>{e(where)} · {year}</span></div>'
+                f'<b>{e(head)}</b><p>{e(summ)}</p>'
+                f'<div class="lib-foot"><span class="lib-theme">{e(theme)}</span>'
+                f'<details class="lib-src"><summary>Vir</summary><span>{e(auth)}. {e(title)}. <i>{e(src)}</i>. '
+                f'<a href="https://doi.org/{doi}" rel="noopener" target="_blank">doi.org/{doi}</a></span></details></div></li>')
+    topics = '<button type="button" class="cf-chip" aria-pressed="true" data-topic="">Vse teme</button>' + "".join(
+        f'<button type="button" class="cf-chip" aria-pressed="false" data-topic="{i}">{e(t)}</button>' for i, (t, _) in enumerate(LIBRARY))
+    kinds = "".join(f'<button type="button" class="cf-chip" aria-pressed="{str(k == "").lower()}" data-kind="{k}">{l}</button>' for k, l in KIND_LABELS)
+    return f"""<div class="cfilter lfilter" id="lfilter">
+    <div class="cf-row cf-search"><label class="cf-l" for="lf-q">Iskanje</label><div class="cf-qwrap">{icon("search")}<input type="search" id="lf-q" placeholder="npr. avtizem, hoja, Slovenija" autocomplete="off"></div><span class="cf-count" aria-live="polite"></span></div>
+    <div class="cf-row"><span class="cf-l">Tema</span><div class="cf-chips">{topics}</div></div>
+    <div class="cf-row"><span class="cf-l">Vrsta</span><div class="cf-chips">{kinds}</div></div>
+  </div>
+  <ul class="lib lib-grid">{"".join(cards)}</ul>
+  <div class="cf-empty lf-empty" hidden><h3>Ni zadetkov</h3><p>Poskusite z drugo besedo ali izberite vse teme.</p></div>"""
 
 
 _rz_cells, _rz_bars, _rz_n = research_stats()
@@ -1126,7 +1142,7 @@ pages.append(page("/raziskava/", "Nacionalna raziskava", "Equeli obiskuje izvaja
 </div></section>
 <section class="section white sec-rz" id="knjiznica"><div class="wrap">
   <div class="head"><h2>Knjižnica raziskav</h2><p class="lede">Izbor recenziranih raziskav o intervencah s pomočjo konja z vsega sveta.</p></div>
-  <div class="faq-list">{library_block()}</div>
+  {library_block()}
   <p class="fine" style="margin-top:14px">Viri so preverjeni v bazi PubMed. Izbor sproti dopolnjujemo; predloge raziskav, tudi slovenskih, pošljite na <a href="mailto:{EMAIL}?subject=Knji%C5%BEnica%20raziskav">{EMAIL}</a>.</p>
 </div></section>
 <section class="section sec-rz"><div class="wrap">
