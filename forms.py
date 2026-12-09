@@ -64,7 +64,8 @@ def checks(prefix, label, options, hint=""):
 
 def group(title, *fields, note=""):
     n = f'<p class="group-note">{note}</p>' if note else ""
-    return f'<div class="fgroup"><h3>{title}</h3>{n}<div class="fgrid">{"".join(fields)}</div></div>'
+    h = f'<h3>{title}</h3>' if title else ""
+    return f'<div class="fgroup">{h}{n}<div class="fgrid">{"".join(fields)}</div></div>'
 
 
 def form(fid, subject, intro, groups, consent, submit):
@@ -197,7 +198,7 @@ def parent_form():
     return form("iskanje", "Equeli – pomoč pri iskanju izvajalca",
         "",
         [
-            group("Za koga iščete",
+            group("",
                 radios("Za koga", "Za koga iščete program?", ["Za otroka", "Za mladostnika", "Za odraslo osebo", "Zase"], True),
                 text("Starost", "Starost", True, placeholder="npr. 8 let"),
                 select("Področje", "Kaj najbolje opiše situacijo?", [g["title"] for g in GUIDES] + ["Drugo ali ne vem"], True, hint="Diagnoza ni potrebna. Izberite, kar je najbližje."),

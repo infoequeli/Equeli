@@ -252,16 +252,33 @@ document.querySelectorAll('.finder').forEach(function (root) {
   var cards = Array.prototype.slice.call(document.querySelectorAll('.center[data-offer]'));
   var groups = Array.prototype.slice.call(document.querySelectorAll('.cgroup'));
   var empty = document.querySelector('.cf-empty');
+  var qi = f.querySelector('#cf-q');
+  function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
   function apply() {
-    var r = sel.value, n = 0;
+    var r = sel.value, n = 0, q = qi ? norm(qi.value) : '';
+    var words = q ? q.split(' ') : [];
     cards.forEach(function (c) {
-      var ok = (!offer || c.dataset.offer.split(' ').indexOf(offer) > -1) && (!r || c.dataset.region.split('|').indexOf(r) > -1);
+      var nm = norm(c.dataset.name);
+      var ok = (!offer || c.dataset.offer.split(' ').indexOf(offer) > -1) && (!r || c.dataset.region.split('|').indexOf(r) > -1) && words.every(function (w) { return nm.indexOf(w) > -1; });
       c.hidden = !ok; if (ok) n++;
     });
     groups.forEach(function (g) { g.hidden = !g.querySelector('.center:not([hidden])'); });
     count.textContent = n + (n === 1 ? ' center' : n === 2 ? ' centra' : n < 5 && n > 2 ? ' centri' : ' centrov');
-    if (empty) empty.hidden = n > 0;
+    if (empty) {
+      empty.hidden = n > 0;
+      var et = empty.querySelector('.cf-empty-t'), ep = empty.querySelector('.cf-empty-p'), er = empty.querySelector('.cf-empty-reg');
+      if (q) {
+        et.textContent = '»' + qi.value.trim() + '« ni na seznamu Equeli.';
+        ep.textContent = 'Na seznamu so centri, ki so potrdili sodelovanje. Če iščete izvajalca, vam pomagamo. Če ste center, se lahko brezplačno prijavite.';
+        er.hidden = false;
+      } else {
+        et.textContent = 'Za ta izbor še nimamo centra.';
+        ep.textContent = 'Pišite nam, pomagamo poiskati izvajalca v bližini.';
+        er.hidden = true;
+      }
+    }
   }
+  if (qi) qi.addEventListener('input', apply);
   f.addEventListener('click', function (e) {
     var b = e.target.closest('.cf-chip'); if (!b) return;
     offer = b.dataset.offer;

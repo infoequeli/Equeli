@@ -234,7 +234,7 @@ def center_card(c):
         links += f'<a href="{c["url"]}" target="_blank" rel="noopener">{e(_host(c["url"]))} ↗</a>'
     if c["reg"]:
         links += f'<a href="{c["reg"]}" target="_blank" rel="noopener">Profil v registru ↗</a>'
-    return (f'<article class="center" data-offer="{" ".join(c["offer"])}" data-region="{"|".join(c["region"])}">'
+    return (f'<article class="center" data-offer="{" ".join(c["offer"])}" data-region="{"|".join(c["region"])}" data-name="{e((c["name"] + " " + meta).lower())}">'
             f'<h3>{e(c["name"])}</h3><p class="center-meta">{icon("pin")}{e(meta)}</p><div class="otags">{tags}</div>'
             f'<ul class="center-facts">{facts}</ul><div class="center-links">{links}</div></article>')
 
@@ -645,6 +645,7 @@ pages.append(page("/kako-izbrati/", "Kako izbrati program", "Vprašanja, ki jih 
 </div>""", "/vodnik/"))
 
 _CF = f"""  <div class="cfilter" id="cfilter">
+    <div class="cf-row cf-search"><label class="cf-l" for="cf-q">Iskanje</label><div class="cf-qwrap">{icon("search")}<input type="search" id="cf-q" placeholder="Ime centra, zavoda ali kraja" autocomplete="off"></div></div>
     <div class="cf-row"><span class="cf-l">Pristop</span><div class="cf-chips"><button type="button" class="cf-chip" aria-pressed="true" data-offer="">Vsi</button>{"".join(f'<button type="button" class="cf-chip" aria-pressed="false" data-offer="{k}">{v}</button>' for k, v in OFFER.items())}</div></div>
     <div class="cf-row"><label class="cf-l" for="cf-reg">Regija</label><select id="cf-reg"><option value="">Vsa Slovenija</option>{"".join(f'<option>{r}</option>' for r, _ in REGIONS)}</select><span class="cf-count" aria-live="polite"></span></div>
   </div>"""
@@ -665,7 +666,7 @@ pages.append(page("/izvajalci/", "Terapevtski centri", "Javni zavodi in terapevt
   <div class="nw-list">
   {"".join(f'<div class="cgroup" data-group="{g}"><div class="head"><h2>{t}</h2><p class="lede">{d}</p></div>{center_cards([c for c in CENTERS if c["group"] == g and c.get("confirmed")])}</div>' for g, t, d in GROUPS if any(c["group"] == g and c.get("confirmed") for c in CENTERS))}
   <div class="stroka-link" style="margin-top:32px">{badge("pin", "lg")}<div><h3>Vašega centra še ni na seznamu?</h3><p>Predstavitev je brezplačna. Profil objavimo, ko potrdite podatke.</p></div><a class="go" href="/za-izvajalce/#obrazec">Prijavite center →</a></div>
-  <div class="cf-empty" hidden><h3>Za ta izbor še nimamo centra.</h3><p>Pišite nam, pomagamo poiskati izvajalca v bližini.</p><a class="btn btn-dark" href="/za-starse/#iskanje">Pomoč pri iskanju</a></div>
+  <div class="cf-empty" hidden><h3 class="cf-empty-t">Za ta izbor še nimamo centra.</h3><p class="cf-empty-p">Pišite nam, pomagamo poiskati izvajalca v bližini.</p><div class="btn-row"><a class="btn btn-dark" href="/za-starse/#iskanje">Pomoč pri iskanju</a><a class="btn btn-ghost cf-empty-reg" href="/za-izvajalce/#obrazec" hidden>Prijavite center</a></div></div>
   </div></div>
   <p class="fine">Podatki so povzeti po registru Nazaj na konja, spletnih straneh centrov in prijavah centrov. Za termine in cene se obrnite neposredno na center. Če iščete izvajalca v svoji regiji, vam pri iskanju pomagamo.</p>
 </div></section>
