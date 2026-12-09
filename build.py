@@ -966,6 +966,59 @@ def research_stats():
     return cells, bars, len(shown)
 
 
+
+# ================= KNJIŽNICA RAZISKAV =================
+# Vsi viri preverjeni v PubMed (dec. 2026). Povzetki so naši; ne dodajaj virov brez DOI.
+LIBRARY = [
+    ("Gibalne težave in cerebralna paraliza", [
+        ("Zadnikar, M., & Kastrin, A. (2011)", "Effects of hippotherapy and therapeutic horseback riding on postural control or balance in children with cerebral palsy: a meta-analysis", "Developmental Medicine & Child Neurology, 53(8), 684–691", "10.1111/j.1469-8749.2011.03951.x", "Metaanaliza",
+         "Slovenska raziskava (CIRIUS Kamnik). Pregled osmih študij je pokazal izboljšanje posturalne kontrole in ravnotežja pri otrocih s cerebralno paralizo med hipoterapijo in terapevtskim jahanjem. Vzorci so bili majhni."),
+    ]),
+    ("Avtizem", [
+        ("Gabriels, R. L., et al. (2015)", "Randomized controlled trial of therapeutic horseback riding in children and adolescents with autism spectrum disorder", "Journal of the American Academy of Child & Adolescent Psychiatry, 54(7), 541–549", "10.1016/j.jaac.2015.04.007", "Randomizirana študija",
+         "116 otrok in mladostnikov (6–16 let). Po desetih tednih terapevtskega jahanja so imeli v primerjavi s kontrolno skupino (aktivnosti v hlevu brez konj) manj razdražljivosti in hiperaktivnosti ter boljšo socialno komunikacijo in govor."),
+    ]),
+    ("Travma in posttravmatski stres", [
+        ("Hediger, K., et al. (2021)", "Effectiveness of animal-assisted interventions for children and adults with post-traumatic stress disorder symptoms: a systematic review and meta-analysis", "European Journal of Psychotraumatology, 12(1), 1879713", "10.1080/20008198.2021.1879713", "Metaanaliza",
+         "Pregled 41 študij intervencij s pomočjo živali (ne le konj). Intervencije so zmanjšale simptome posttravmatskega stresa in depresije, avtorji pa poudarjajo potrebo po obsežnejših in bolje zasnovanih študijah."),
+        ("Palomar-Ciria, N., & Bello, H. J. (2023)", "Equine-assisted therapy in post-traumatic-stress disorder: a systematic review and meta-analysis", "Journal of Equine Veterinary Science, 128, 104871", "10.1016/j.jevs.2023.104871", "Metaanaliza",
+         "Intervence s pomočjo konja so kratkoročno zmanjšale posttravmatske simptome. Avtorja opozarjata na potrebo po nadaljnjih raziskavah in večji standardizaciji programov."),
+        ("Burton, L. E., Qeadan, F., & Burge, M. R. (2019)", "Efficacy of equine-assisted psychotherapy in veterans with posttraumatic stress disorder", "Journal of Integrative Medicine, 17(1), 14–19", "10.1016/j.joim.2018.11.001", "Klinična študija",
+         "20 veteranov. Šest tednov psihoterapije s pomočjo konja ni pokazalo statistično pomembne razlike v primerjavi s standardno terapijo; simptomi so se izboljšali v obeh skupinah. Dober primer poštenega poročanja."),
+        ("Earles, J. L., Vernon, L. L., & Yetz, J. P. (2015)", "Equine-assisted therapy for anxiety and posttraumatic stress symptoms", "Journal of Traumatic Stress, 28(2), 149–152", "10.1002/jts.21990", "Študija pred in po",
+         "16 odraslih po travmatskem dogodku. Po šestih srečanjih manj posttravmatskih simptomov, anksioznosti in depresije. Brez kontrolne skupine."),
+        ("Marchand, W. R. (2023)", "Potential mechanisms of action and outcomes of equine-assisted services for veterans with a history of trauma: a narrative review", "International Journal of Environmental Research and Public Health, 20(14), 6377", "10.3390/ijerph20146377", "Pregled literature",
+         "Pregled možnih mehanizmov delovanja, kot sta večja vključenost v zdravljenje in terapevtski odnos. Področje je po oceni avtorja v zgodnji fazi znanstvenega razvoja."),
+    ]),
+    ("Duševno zdravje", [
+        ("Wilson, K., et al. (2017)", "Equine-assisted psychotherapy for adolescents experiencing depression and/or anxiety: a therapist's perspective", "Clinical Child Psychology and Psychiatry, 22(1), 16–33", "10.1177/1359104515572379", "Kvalitativna študija",
+         "Pogled terapevtov na delo z mladostniki z depresijo ali anksioznostjo: opažali so več samozaupanja, boljšo samopodobo in asertivnost."),
+        ("Nurenberg, J. R., et al. (2015)", "Animal-assisted therapy with chronic psychiatric inpatients: equine-assisted psychotherapy and aggressive behavior", "Psychiatric Services, 66(1), 80–86", "10.1176/appi.ps.201300524", "Randomizirana študija",
+         "90 dolgotrajno hospitaliziranih psihiatričnih bolnikov. V skupini s psihoterapijo s pomočjo konja je bilo manj incidentov nasilnega vedenja kot ob običajni obravnavi."),
+        ("Diaz, L., et al. (2022)", "Equine-assisted services for individuals with substance use disorders: a scoping review", "Substance Abuse Treatment, Prevention, and Policy, 17(1), 81", "10.1186/s13011-022-00506-x", "Pregled literature",
+         "Pregled devetih študij pri zdravljenju odvisnosti. Nakazuje morebiten pozitiven vpliv na vztrajanje v zdravljenju, a so dokazi zaradi majhnih vzorcev še nezadostni."),
+    ]),
+    ("Konji, dobrobit in odnos človek–konj", [
+        ("Rankins, E. M., et al. (2021)", "A survey of horse selection, longevity, and retirement in equine-assisted services in the United States", "Animals, 11(8), 2333", "10.3390/ani11082333", "Anketa",
+         "Kako centri izbirajo konje, koliko let delajo in zakaj se upokojijo. Vedenje in šepavost sta bila glavna razloga za upokojitev."),
+        ("Scopa, C., et al. (2019)", "Emotional transfer in human-horse interaction: new perspectives on equine assisted interventions", "Animals, 9(12), 1030", "10.3390/ani9121030", "Pregled literature",
+         "Predlaga, da je usklajevanje čustvenih stanj med človekom in konjem eden ključnih mehanizmov intervenc, in priporoča merjenje fizioloških signalov obeh."),
+    ]),
+]
+
+
+def library_block():
+    out = []
+    for i, (theme, items) in enumerate(LIBRARY):
+        lis = "".join(
+            f'<li><span class="lib-tag">{e(kind)}</span><b>{e(title)}</b>'
+            f'<span class="lib-ref">{e(auth)} · {e(src)} · <a href="https://doi.org/{doi}" rel="noopener" target="_blank">DOI</a></span>'
+            f'<p>{e(summ)}</p></li>'
+            for auth, title, src, doi, kind, summ in items)
+        op = " open" if i == 0 else ""
+        out.append(f'<details class="fq lib-grp"{op}><summary>{e(theme)} <small>({len(items)})</small></summary><ul class="lib">{lis}</ul></details>')
+    return "".join(out)
+
 _rz_cells, _rz_bars, _rz_n = research_stats()
 pages.append(page("/raziskava/", "Nacionalna raziskava", "Equeli obiskuje izvajalce intervencij s pomočjo konj po Sloveniji in pripravlja pregled stanja, zmogljivosti in potreb.",
                   hero("Raziskava", "Nacionalni pregled intervencij s pomočjo konj", "Obiskujemo izvajalce po vsej Sloveniji. Zbiramo podatke o pristopih, strokovnih ekipah, zmogljivostih in ovirah pri dostopnosti, da bi družine in ustanove lažje našle ustrezne programe.",
@@ -1010,6 +1063,11 @@ pages.append(page("/raziskava/", "Nacionalna raziskava", "Equeli obiskuje izvaja
     <div>{badge("article")}<b>Objava</b><span>Z vašim dovoljenjem rezultate predstavimo na Equeli in jih delimo s strokovno javnostjo.</span></div>
   </div>
   <div class="callout"><strong>Kako se javite.</strong> Pišite nam na <a href="mailto:{EMAIL}?subject=Raziskava">{EMAIL}</a> z zadevo »Raziskava«. Dogovorili se bomo za kratek pogovor.</div>
+</div></section>
+<section class="section white sec-rz" id="knjiznica"><div class="wrap">
+  <div class="head"><h2>Knjižnica raziskav</h2><p class="lede">Izbor recenziranih raziskav o intervencah s pomočjo konja. Pri vsaki navajamo vrsto raziskave, saj niso vse enako zanesljive. Povzetki so naši, za podrobnosti preberite izvirnik.</p></div>
+  <div class="faq-list">{library_block()}</div>
+  <p class="fine" style="margin-top:14px">Viri so preverjeni v bazi PubMed. Izbor sproti dopolnjujemo; predloge raziskav, tudi slovenskih, pošljite na <a href="mailto:{EMAIL}?subject=Knji%C5%BEnica%20raziskav">{EMAIL}</a>.</p>
 </div></section>
 <section class="section sec-rz"><div class="wrap">
   <div class="head-row"><div class="head"><h2>Iz raziskave</h2></div><a class="btn btn-ghost btn-sm" href="/clanki/">Vsi članki</a></div>

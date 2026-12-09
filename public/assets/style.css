@@ -1310,3 +1310,12 @@ footer .logo-sub{display:none!important}footer .logo{margin-bottom:6px}
 .sym-gait .s2,.sym-gait .s3{stroke-dasharray:none;animation:none}.sym-gait path:first-child{stroke-width:3.5}
 .file-in{font:400 15px/1.4 var(--f-body);padding:12px;border:1px dashed var(--line);border-radius:12px;background:#fff;width:100%;box-sizing:border-box}
 .ph-photo img[src*="/p/about-"]{object-position:72% 12%}
+
+/* knjižnica raziskav */
+.lib{list-style:none;margin:0;padding:0 0 12px;display:grid;gap:12px}
+.lib li{border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.lib b{font:500 15.5px/1.35 var(--f-head)}
+.lib-ref{font-size:13px;color:var(--muted)}
+.lib p{margin:4px 0 0;font-size:14.5px;line-height:1.55;color:var(--text-2)}
+.lib-tag{align-self:flex-start;font:500 11.5px/1 var(--f-head);letter-spacing:.02em;background:var(--blue-50);color:var(--blue-ink);border-radius:var(--pill);padding:6px 10px;margin-bottom:4px}
+.lib-grp summary small{font-weight:400;color:var(--muted)}
