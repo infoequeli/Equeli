@@ -928,8 +928,9 @@ pages.append(page("/raziskava/", "Nacionalna raziskava", "Equeli obiskuje izvaja
                   hero("Raziskava", "Nacionalni pregled intervencij s pomočjo konj", "Obiskujemo izvajalce po vsej Sloveniji. Zbiramo podatke o pristopih, strokovnih ekipah, zmogljivostih in ovirah pri dostopnosti, da bi družine in ustanove lažje našle ustrezne programe.",
                        '<a class="btn btn-dark" href="#stanje">Prvi izsledki</a><a class="btn btn-ghost" href="/za-izvajalce/#obrazec">Sodelujte kot izvajalec</a>', seed=22) + f"""
 <section class="section white sec-rz" id="stanje"><div class="wrap">
-  <div class="head"><h2>Stanje na dan {UPDATED}</h2><p class="lede">Številke se sproti posodabljajo, ko centri potrdijo podatke.</p></div>
+  <div class="head"><h2>Naši trenutni podatki</h2><p class="lede">Anketo med izvajalci bomo izvedli v zadnjem tednu decembra. Do takrat objavljamo podatke, ki jih že imamo.</p></div>
   <div class="rz-stats">{_rz_cells}</div>
+  <p class="fine" style="margin-top:14px">Stanje na dan {UPDATED}. Številke se sproti posodabljajo, ko centri potrdijo podatke.</p>
 </div></section>
 <section class="section white sec-rz"><div class="wrap rz-two">
   <div>
