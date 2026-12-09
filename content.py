@@ -169,7 +169,7 @@ ARTICLES = [
 </ul>
 """),
     dict(slug="meja-kot-dinamika-blizine-in-razdalje", rubric="analize", date="2026-11-27",
-         title="Meja kot dinamika bližine in razdalje",
+         title="Program Moje meje",
          lede="Kvalitativna analiza individualne terapije s pomočjo konja: kako se osebne meje pokažejo v telesu in prostoru ob konju, ki se giblje prosto.",
          body="""
 <p class="art-meta">Avtorica: Ela Rebolj · Kvalitativna analiza · <a href="/assets/doc/meja-kot-dinamika-blizine-in-razdalje.pdf" target="_blank" rel="noopener">Celotna analiza (PDF, 10 strani)</a></p>
