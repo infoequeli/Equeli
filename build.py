@@ -211,10 +211,30 @@ def read_min(a):
     return max(2, round(words / 200))
 
 
+ART_TOPIC = {"hipoterapija-in-fascija-pri-otrocih-s-cerebralno-paralizo": ("gait", "Hipoterapija"),
+             "meja-kot-dinamika-blizine-in-razdalje": ("bounds", "Psihologija")}
+
+
+def art_symbol(a):
+    kind, label = ART_TOPIC.get(a["slug"], ("bars", RUB[a["rubric"]][0]))
+    if kind == "gait":
+        svg = ('<svg class="sym sym-gait" viewBox="0 0 240 120"><path d="M0 60 Q20 30 40 60 T80 60 T120 60 T160 60 T200 60 T240 60"/>'
+               '<path d="M0 60 Q20 30 40 60 T80 60 T120 60 T160 60 T200 60 T240 60" class="s2"/>'
+               '<path d="M0 60 Q20 30 40 60 T80 60 T120 60 T160 60 T200 60 T240 60" class="s3"/></svg>')
+    elif kind == "bounds":
+        svg = ('<svg class="sym sym-bounds" viewBox="0 0 240 120"><circle cx="120" cy="60" r="44" class="zone"/>'
+               '<circle cx="120" cy="60" r="9" class="me"/><circle cx="200" cy="60" r="9" class="other"/></svg>')
+    else:
+        svg = ('<svg class="sym sym-bars" viewBox="0 0 240 120"><rect x="50" y="40" width="22" height="60" rx="6"/>'
+               '<rect x="90" y="20" width="22" height="80" rx="6" class="b2"/><rect x="130" y="55" width="22" height="45" rx="6" class="b3"/>'
+               '<rect x="170" y="30" width="22" height="70" rx="6" class="b4"/></svg>')
+    return f'{svg}<span class="sym-label">{e(label)}</span>'
+
+
 def art_card(a, big=False):
     img = ART_IMG.get(a["slug"])
     v = sum(map(ord, a["slug"])) % 3
-    pic = f'<div class="ac-img ac-anim ac-v{v}" aria-hidden="true"><i></i><i></i><i></i><svg class="ac-horse" viewBox="70 30 320 390">{HORSE_INNER}</svg><span class="ac-ic">{icon(RUB[a["rubric"]][1])}</span></div>'
+    pic = f'<div class="ac-img ac-anim ac-v{v}" aria-hidden="true"><i></i><i></i>{art_symbol(a)}</div>'
     return (f'<a class="acard{" acard-big" if big else ""}" href="/clanki/{a["slug"]}/">{pic}<div class="ac-body">'
             f'<p class="ac-meta"><span class="ac-rub">{RUB[a["rubric"]][0]}</span><span>{fmt_date(a["date"])} · {read_min(a)} min branja</span></p>'
             f'<h3>{e(a["title"])}</h3><p class="ac-lede">{e(a["lede"])}</p><span class="ac-go">Preberite članek →</span></div></a>')

@@ -1290,3 +1290,21 @@ footer .logo-sub{display:none!important}footer .logo{margin-bottom:6px}
 .acard-big .ac-ic .ic{width:26px;height:26px}
 @keyframes acdraw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.ac-horse path{animation:none;stroke-dashoffset:0}}
+/* članki: simboli namesto risb */
+.ac-horse,.ac-ic{display:none}
+.sym{position:relative;width:62%;max-width:300px;height:auto;overflow:visible}
+.sym-label{position:absolute;left:18px;top:18px;background:#fff;color:#2f6f69;font:600 13px/1 var(--f-body);padding:8px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(23,36,38,.06)}
+.sym-gait path{fill:none;stroke:#2f6f69;stroke-width:3;stroke-linecap:round;stroke-dasharray:24 14;animation:gait 2.4s linear infinite}
+.sym-gait .s2{stroke:#8fb8ad;stroke-width:2;transform:translateY(-16px);animation-duration:3.2s;opacity:.8}
+.sym-gait .s3{stroke:#d8c3a5;stroke-width:2;transform:translateY(16px);animation-duration:4s;opacity:.9}
+@keyframes gait{to{stroke-dashoffset:-76}}
+.sym-bounds .zone{fill:rgba(47,111,105,.06);stroke:#2f6f69;stroke-width:1.5;stroke-dasharray:4 6;animation:breathe 5s ease-in-out infinite;transform-origin:120px 60px}
+.sym-bounds .me{fill:#2f6f69}
+.sym-bounds .other{fill:#c9a77f;animation:approach 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(.82)}}
+@keyframes approach{0%,100%{transform:translateX(0)}50%{transform:translateX(-36px)}}
+.sym-bars rect{fill:#8fb8ad;transform-box:fill-box;transform-origin:bottom;animation:grow 3s ease-in-out infinite alternate}
+.sym-bars .b2{fill:#2f6f69;animation-delay:.4s}.sym-bars .b3{fill:#d8c3a5;animation-delay:.8s}.sym-bars .b4{animation-delay:1.2s}
+@keyframes grow{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.sym *{animation:none!important}}
+.sym-gait .s2,.sym-gait .s3{stroke-dasharray:none;animation:none}.sym-gait path:first-child{stroke-width:3.5}
