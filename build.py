@@ -1078,9 +1078,9 @@ def library_block():
             txt = " ".join([theme, head, summ, where, auth, title, kind, str(year)])
             cards.append(
                 f'<li class="lib-card" data-country="{e(where.split(",")[0])}" data-topic="{ti}" data-kind="{KIND_GROUP.get(kind, "drugo")}" data-text="{e(txt)}">'
-                f'<div class="lib-meta"><span class="lib-tag">{e(kind)}</span><span>{e(where)} · {year}</span></div>'
+                f'<div class="lib-meta"><span>{e(where)} · {year}</span></div>'
                 f'<b>{e(head)}</b><p>{e(summ)}</p>'
-                f'<div class="lib-foot"><span class="lib-theme">{e(theme)}</span>'
+                f'<div class="lib-foot">'
                 f'<details class="lib-src"><summary>Vir</summary><span>{e(auth)}. {e(title)}. <i>{e(src)}</i>. '
                 f'<a href="https://doi.org/{doi}" rel="noopener" target="_blank">doi.org/{doi}</a></span></details></div></li>')
     topics = '<button type="button" class="cf-chip" aria-pressed="true" data-topic="">Vse teme</button>' + "".join(
