@@ -761,7 +761,7 @@ pages.append(page("/o-equeli/", "O Equeli", "Equeli je neodvisna platforma za in
   <h2>Komu je namenjena</h2><ul><li><strong>Uporabnikom</strong>: otrokom, mladostnikom in odraslim ter njihovim družinam, ki iščejo terapevtski center.</li><li><strong>Šolam, vrtcem in zavodom</strong>, ki iščejo izvajalca za skupine ali partnerja za skupni projekt.</li><li><strong>Terapevtskim centrom in strokovnjakom</strong>, ki želijo brezplačno predstaviti svoje delo in se povezati z ustanovami.</li><li><strong>Donatorjem, podjetjem in fundacijam</strong>, ki želijo podpreti konkretne programe.</li></ul>
   <h2>Usposobljeni strokovnjaki</h2><p>Pri preverjanju usposobljenosti izvajalcev se opiramo na register usposobljenih strokovnjakov za intervencije s pomočjo konj, ki ga vodi <a href="https://nakonju.si/">Zavod Nazaj na konja</a>, izobraževalno in strokovno središče področja v Sloveniji. Več v <a href="/strokovni-okvir/">strokovnem okviru</a>.</p>
   <h2>Povezovanje</h2><p>Prizadevamo si za jasno in učinkovito povezovanje med izvajalci, uporabniki, vlagatelji in javnimi ustanovami. Družine hitreje najdejo ustrezen program, šole in zavodi preverjene izvajalce, podjetja in fundacije pa konkretne programe, ki jih lahko podprejo. Dogovori in plačila potekajo neposredno med sodelujočimi.</p>
-  <h2>Raziskovalna pobuda</h2><p>Obiskujemo izvajalce po Sloveniji. Zanima nas, kako delajo, kakšne so njihove zmogljivosti, kje so ovire pri dostopnosti in katera sodelovanja bi pomagala. Javno objavljamo samo zbirne podatke in potrjene profile, zasebni raziskovalni zapiski so ločeni od javnih vsebin.</p><p>Centrom pomagamo tudi pri zasnovi in izvedbi lastnih raziskav: od raziskovalnega vprašanja in izbire preverjenih meril do soglasij, obdelave podatkov in objave rezultatov. Več na strani <a href="/raziskava/#podpora-raziskavam">Raziskava</a>.</p>
+  <h2>Raziskovalna pobuda</h2><p>Zbiramo podatke o izvajalcih po Sloveniji. Zanima nas, kako delajo, kakšne so njihove zmogljivosti, kje so ovire pri dostopnosti in katera sodelovanja bi pomagala. Javno objavljamo samo zbirne podatke in potrjene profile, zasebni raziskovalni zapiski so ločeni od javnih vsebin.</p><p>Centrom pomagamo tudi pri zasnovi in izvedbi lastnih raziskav: od raziskovalnega vprašanja in izbire preverjenih meril do soglasij, obdelave podatkov in objave rezultatov. Več na strani <a href="/raziskava/#podpora-raziskavam">Raziskava</a>.</p>
   <h2>Ustanoviteljica</h2><p>Equeli je ustanovila Ela Rebolj. Opravila je usposabljanje pri Zavodu Nazaj na konja in ima izkušnje z delom s konji. Platformo vodi kot neodvisna urednica in raziskovalka.</p>
   <div class="btn-row" style="margin-top:36px"><a class="btn btn-dark" href="/kontakt/">Kontakt</a><a class="btn btn-ghost" href="/uredniska-politika/">Uredniška politika</a></div>
 </div>""", "/o-equeli/"))
@@ -1092,8 +1092,8 @@ def library_block():
 
 
 _rz_cells, _rz_bars, _rz_n = research_stats()
-pages.append(page("/raziskava/", "Nacionalna raziskava", "Equeli obiskuje izvajalce intervencij s pomočjo konj po Sloveniji in pripravlja pregled stanja, zmogljivosti in potreb.",
-                  hero("Raziskava", "Nacionalni pregled intervencij s pomočjo konj", "Obiskujemo izvajalce po vsej Sloveniji. Zbiramo podatke o pristopih, strokovnih ekipah, zmogljivostih in ovirah pri dostopnosti, da bi družine in ustanove lažje našle ustrezne programe.",
+pages.append(page("/raziskava/", "Nacionalna raziskava", "Equeli pripravlja pregled stanja, zmogljivosti in potreb na področju intervenc s pomočjo konj v Sloveniji.",
+                  hero("Raziskava", "Nacionalni pregled intervencij s pomočjo konj", "Zbiramo podatke o pristopih, strokovnih ekipah, zmogljivostih in ovirah pri dostopnosti, da bi družine in ustanove lažje našle ustrezne programe.",
                        '<a class="btn btn-dark" href="#stanje">Prvi izsledki</a><a class="btn btn-ghost" href="/za-izvajalce/#obrazec">Sodelujte kot izvajalec</a>', seed=22) + f"""
 <section class="section white sec-rz" id="stanje"><div class="wrap">
   <div class="head"><h2>Naši trenutni podatki</h2></div>
@@ -1111,18 +1111,6 @@ pages.append(page("/raziskava/", "Nacionalna raziskava", "Equeli obiskuje izvaja
     <p class="lede">Raziskovalna baza po regijah. Podatke postopoma preverjamo.</p>
     {regions_chart(True)}
   </div>
-</div></section>
-<section class="section white sec-rz"><div class="wrap">
-  <div class="head"><h2>Kaj želimo razumeti</h2></div>
-  <div class="goals">
-    <div>{badge("search")}<b>Stanje področja</b><span>Kdo izvaja programe, kje in s katerimi pristopi.</span></div>
-    <div>{badge("shield")}<b>Usposobljenost</b><span>Strokovne ekipe, izobrazba in usposabljanja za delo s konjem.</span></div>
-    <div>{badge("people")}<b>Zmogljivosti in povpraševanje</b><span>Koliko udeležencev izvajalci sprejmejo in kje so čakalne vrste.</span></div>
-    <div>{badge("euro")}<b>Finančna dostopnost</b><span>Cene, sofinanciranje in ovire za družine.</span></div>
-    <div>{badge("link")}<b>Sodelovanja</b><span>Obstoječa partnerstva s šolami, zavodi in občinami.</span></div>
-    <div>{badge("leaf")}<b>Konji in prostor</b><span>Infrastruktura, dostopnost in skrb za konje.</span></div>
-  </div>
-  <p class="fine" style="margin-top:20px">Zasebni raziskovalni zapiski ostanejo ločeni od javnih vsebin. Javno objavljamo samo zbirne podatke in potrjene profile.</p>
 </div></section>
 <section class="section white sec-rz" id="podpora-raziskavam"><div class="wrap">
   <div class="head"><h2>Podpora pri raziskovanju vašega programa</h2><p class="lede">Bi radi preverili, kaj vaš program prinaša udeležencem ali vašim konjem? Equeli centrom pomaga pri zasnovi in izvedbi raziskave.</p></div>
