@@ -1319,3 +1319,17 @@ footer .logo-sub{display:none!important}footer .logo{margin-bottom:6px}
 .lib p{margin:4px 0 0;font-size:14.5px;line-height:1.55;color:var(--text-2)}
 .lib-tag{align-self:flex-start;font:500 11.5px/1 var(--f-head);letter-spacing:.02em;background:var(--blue-50);color:var(--blue-ink);border-radius:var(--pill);padding:6px 10px;margin-bottom:4px}
 .lib-grp summary small{font-weight:400;color:var(--muted)}
+.lib-meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:2px}
+.lib-meta .lib-tag{margin:0}
+.lib b{font-size:16.5px}
+.lib-src{margin-top:6px;font-size:13px;color:var(--muted)}
+.lib-src summary{cursor:pointer;color:var(--blue-ink);font-weight:500;list-style:none;display:inline}
+.lib-src summary::-webkit-details-marker{display:none}
+.lib-src summary::after{content:" ›"}
+.lib-src[open] summary::after{content:" ‹"}
+.lib-src>span{display:block;margin-top:6px;line-height:1.5;overflow-wrap:anywhere}
+.lib details.lib-src{border:0;border-radius:0;background:none;padding:0;margin:6px 0 0;box-shadow:none}
+.lib details.lib-src>summary{position:static;padding:0;font:500 13px/1.4 var(--f-body);color:var(--blue-ink);background:none;border:0}
+.lib details.lib-src>summary::after{content:" ›";position:static;display:inline;width:auto;height:auto;background:none;border-radius:0;transform:none;font:inherit;color:inherit}
+.lib details.lib-src[open]>summary::after{content:" ‹";transform:none}
+.lib details.lib-src>summary::before{display:none}
