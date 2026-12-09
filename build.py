@@ -574,7 +574,7 @@ pages.append(page("/", "Equeli · Intervencije s pomočjo konj v Sloveniji",
                   "Neodvisna platforma za intervencije s pomočjo konj v Sloveniji: terapevtski centri, vodniki in povezovanje s šolami in zavodi.", home))
 
 # (stran Za starše je združena s stranjo Za uporabnike /izvajalci/)
-FAQ_USERS = """<section class="section"><div class="wrap narrow">
+FAQ_USERS = """<section class="section" id="vprasanja"><div class="wrap narrow">
   <div class="head"><h2>Pogosta vprašanja</h2></div>
   <details><summary>Ali potrebujemo napotnico ali diagnozo?</summary><div>Za večino programov ne. Nekateri izvajalci pred vključitvijo, zlasti pri hipoterapiji, zahtevajo mnenje zdravnika ali fizioterapevta. Vprašajte izvajalca vnaprej.</div></details>
     <details><summary>Koliko stane?</summary><div>Cene se razlikujejo glede na pristop, trajanje in obliko. Nekateri programi v javnih zavodih in društvih so sofinancirani. Vprašajte izvajalca za ceno srečanja in cikla ter za morebitno sofinanciranje.</div></details>
@@ -677,10 +677,9 @@ _CF = f"""  <div class="cfilter" id="cfilter">
 mx = max(n for _, n in REGIONS)
 rows = "".join(f'<tr><td>{r}</td><td class="tnum">{n if n else "še ni zapisov"}' + (f'<span class="bar" style="width:{round(n / mx * 100)}px" aria-hidden="true"></span>' if n else "") + '</td></tr>' for r, n in REGIONS)
 pages.append(page("/izvajalci/", "Za uporabnike · Terapevtski centri", "Poiščite terapevtski center s pomočjo konj v Sloveniji po imenu, kraju, regiji ali področju. Za otroke, mladostnike in odrasle.",
-                  hero("Za uporabnike", "Poiščite terapevtski center", "Za otroke, mladostnike in odrasle. Poiščite center po imenu, kraju ali področju. Če ne veste, kje začeti, vam pomagamo.",
-                       f'<a class="btn btn-dark" href="#zemljevid">Seznam centrov</a><a class="btn btn-ghost" href="#iskanje">Pomoč pri iskanju</a>', seed=13) + f"""
+                  hero("Za uporabnike", "Poiščite terapevtski center", f"Za otroke, mladostnike in odrasle. Na seznamu je {N_SHOWN} centrov v {N_REG} od 12 regij. Iščite po imenu, kraju ali regiji, po potrebi še po področju in pristopu. Če ne veste, kje začeti, vam pomagamo.",
+                       f'<a class="btn btn-dark" href="#iskanje">Pomoč pri iskanju</a><a class="btn btn-ghost" href="#vprasanja">Pogosta vprašanja</a>', seed=13) + f"""
 <section class="section white sec-centers sec-first" id="zemljevid"><div class="wrap">
-  <div class="head"><h2>Poiščite center</h2><p class="lede">Na seznamu je {N_SHOWN} centrov v {N_REG} od 12 regij. Vpišite ime ali kraj ali izberite regijo. Po potrebi izberite še področje, pristop ali iščite z zemljevidom.</p></div>
   <div class="nw-grid cm-wide" id="cmap">
   <div class="nw-side">
   {_CF if len([c for c in CENTERS if c.get("confirmed")]) > 3 else ""}

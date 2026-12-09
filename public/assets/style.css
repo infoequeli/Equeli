@@ -1189,3 +1189,4 @@ footer .logo-sub{display:none!important}footer .logo{margin-bottom:6px}
 .section + .section{padding-top:clamp(24px,3vw,40px)}
 .form-section .form-title{margin-bottom:20px}
 .form-section .form-title h2{font-size:clamp(28px,3.4vw,40px)}
+.sec-first{padding-top:8px}
