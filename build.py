@@ -241,6 +241,13 @@ def center_card(c):
             f'<div class="center-links">{links}</div></article>')
 
 
+def _budget_range(pr):
+    vals = sorted({b for _, b in pr["budget"]}, key=lambda s: float(s.replace(".", "").replace(",", ".").replace("€", "").strip()))
+    if len(vals) == 1:
+        return f'Proračun: <b class="tnum">{e(vals[0])}</b>'
+    return f'Podpora od <b class="tnum">{e(vals[0])}</b> do <b class="tnum">{e(vals[-1])}</b>'
+
+
 def project_card(pr):
     rows = "".join(f'<li><span>{e(a)}</span><b class="tnum">{e(b)}</b></li>' for a, b in pr["budget"])
     ic = "chart" if pr["kind"] == "Raziskava" else "heart"
@@ -248,9 +255,11 @@ def project_card(pr):
     return (f'<article class="proj" id="{pr["slug"]}"><p class="opp-tag">{e(pr["kind"])}</p>'
             f'<div class="opp-head">{badge(ic)}<div><b>{e(pr["title"])}</b><span>{e(pr["center"])} · {e(pr["place"])}</span></div></div>'
             f'<p class="proj-goal">{e(pr["goal"])}</p>'
+            f'<p class="proj-sum">{icon("euro")}<span>{_budget_range(pr)}</span></p>'
+            f'<details class="center-more"><summary>Več o projektu</summary>'
             f'<ul class="center-facts"><li>{icon("people")}<span>{e(pr["who"])}</span></li>'
             f'<li>{icon("shield")}<span>Izvajalka v registru Zavoda Nazaj na konja</span></li></ul>'
-            f'<div class="proj-budget"><p>{icon("euro")}Proračun</p><ul>{rows}</ul><p class="proj-note">{e(pr["note"])}</p></div>'
+            f'<div class="proj-budget"><p>{icon("euro")}Proračun</p><ul>{rows}</ul><p class="proj-note">{e(pr["note"])}</p></div></details>'
             f'<div class="center-links"><a class="btn btn-dark" href="/za-podpornike/?projekt={pr["slug"]}#podpora">Podprite projekt</a>{ext}</div></article>')
 
 
@@ -655,9 +664,14 @@ pages.append(page("/kako-izbrati/", "Kako izbrati program", "Vprašanja, ki jih 
 
 _CF = f"""  <div class="cfilter" id="cfilter">
     <div class="cf-row cf-search"><label class="cf-l" for="cf-q">Iskanje</label><div class="cf-qwrap">{icon("search")}<input type="search" id="cf-q" placeholder="Ime centra, zavoda ali kraja" autocomplete="off"></div></div>
-    <div class="cf-row"><span class="cf-l">Pristop</span><div class="cf-chips"><button type="button" class="cf-chip" aria-pressed="true" data-offer="">Vsi</button>{"".join(f'<button type="button" class="cf-chip" aria-pressed="false" data-offer="{k}">{v}</button>' for k, v in OFFER.items())}</div></div>
-    <div class="cf-row"><label class="cf-l" for="cf-reg">Regija</label><select id="cf-reg"><option value="">Vsa Slovenija</option>{"".join(f'<option>{r}</option>' for r, _ in REGIONS)}</select><span class="cf-count" aria-live="polite"></span></div>
-    <div class="cf-row cf-maprow cf-mapuser"><button type="button" class="map-btn" data-map-toggle aria-expanded="false">{icon("pin")}<span>Išči z zemljevidom</span></button></div>
+    <div class="cf-row cf-regrow"><label class="cf-l" for="cf-reg">Regija</label><select id="cf-reg"><option value="">Vsa Slovenija</option>{"".join(f'<option>{r}</option>' for r, _ in REGIONS)}</select><span class="cf-count" aria-live="polite"></span></div>
+    <div class="cf-row cf-toggles">
+      <button type="button" class="map-btn" data-panel="cf-area" aria-expanded="false" aria-controls="cf-area">{icon("grid")}<span>Področje</span><i class="cf-badge" hidden></i></button>
+      <button type="button" class="map-btn" data-panel="cf-offer" aria-expanded="false" aria-controls="cf-offer">{icon("target")}<span>Pristop</span><i class="cf-badge" hidden></i></button>
+      <button type="button" class="map-btn" data-map-toggle aria-expanded="false">{icon("pin")}<span>Išči z zemljevidom</span></button>
+    </div>
+    <div class="cf-row cf-panel" id="cf-area" hidden><span class="cf-l">Področje</span><div class="cf-chips"><button type="button" class="cf-chip" aria-pressed="true" data-area="">Vsa</button>{"".join(f'<button type="button" class="cf-chip" aria-pressed="false" data-area="{GUIDE_OFFERS.get(s_, "")}">{t_}</button>' for s_, _, t_ in NEEDS)}</div></div>
+    <div class="cf-row cf-panel" id="cf-offer" hidden><span class="cf-l">Pristop</span><div class="cf-chips"><button type="button" class="cf-chip" aria-pressed="true" data-offer="">Vsi</button>{"".join(f'<button type="button" class="cf-chip" aria-pressed="false" data-offer="{k}">{v}</button>' for k, v in OFFER.items())}</div></div>
   </div>"""
 # ================= IMENIK =================
 mx = max(n for _, n in REGIONS)
@@ -665,12 +679,8 @@ rows = "".join(f'<tr><td>{r}</td><td class="tnum">{n if n else "še ni zapisov"}
 pages.append(page("/izvajalci/", "Za uporabnike · Terapevtski centri", "Poiščite terapevtski center s pomočjo konj v Sloveniji po imenu, kraju, regiji ali področju. Za otroke, mladostnike in odrasle.",
                   hero("Za uporabnike", "Poiščite terapevtski center", "Za otroke, mladostnike in odrasle. Poiščite center po imenu, kraju ali področju. Če ne veste, kje začeti, vam pomagamo.",
                        f'<a class="btn btn-dark" href="#zemljevid">Seznam centrov</a><a class="btn btn-ghost" href="#iskanje">Pomoč pri iskanju</a>', seed=13) + f"""
-<section class="section white sec-needs"><div class="wrap">
-  <div class="head"><h2>Kako vam lahko pomagamo?</h2><p class="lede">Izberite področje, za katero potrebujete terapijo.</p></div>
-  <nav class="needs needs-wide" aria-label="Iskanje po potrebah">{need_tiles}</nav>
-</div></section>
-<section class="section white sec-centers" id="zemljevid"><div class="wrap">
-  <div class="head"><h2>Poiščite center</h2><p class="lede">Na seznamu je {N_SHOWN} centrov v {N_REG} od 12 regij. Vpišite ime ali kraj ali izberite pristop. Iščete lahko tudi z zemljevidom.</p></div>
+<section class="section white sec-centers sec-first" id="zemljevid"><div class="wrap">
+  <div class="head"><h2>Poiščite center</h2><p class="lede">Na seznamu je {N_SHOWN} centrov v {N_REG} od 12 regij. Vpišite ime ali kraj ali izberite regijo. Po potrebi izberite še področje, pristop ali iščite z zemljevidom.</p></div>
   <div class="nw-grid cm-wide" id="cmap">
   <div class="nw-side">
   {_CF if len([c for c in CENTERS if c.get("confirmed")]) > 3 else ""}

@@ -1157,3 +1157,35 @@ footer .logo-sub{display:none!important}footer .logo{margin-bottom:6px}
 .rz-bars i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,#3d7a73 var(--w),#eef2f0 var(--w))}
 .rz-bars b{text-align:right}
 @media (max-width:800px){.rz-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rz-two{grid-template-columns:minmax(0,1fr)}.rz-bars li{grid-template-columns:minmax(0,1fr) 80px 24px}}
+/* Za uporabnike: področje in pristop kot skriti izbiri */
+.sec-first{padding-top:48px}
+.cm-wide .cfilter{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.cm-wide .cf-search{grid-column:1;grid-row:1}
+.cm-wide .cf-regrow{grid-column:2;grid-row:1}
+.cm-wide .cf-toggles,.cm-wide .cf-panel{grid-column:1/-1;grid-row:auto}
+.cm-wide .cf-row:nth-child(3){grid-column:1/-1;grid-row:auto}
+.cf-toggles{display:flex;flex-direction:row!important;flex-wrap:wrap;gap:8px!important;align-items:center}
+.cf-badge{font-style:normal;font-size:11px;font-weight:600;background:#2f6f69;color:#fff;border-radius:999px;min-width:18px;height:18px;display:inline-grid;place-items:center;padding:0 5px}
+.cf-badge[hidden]{display:none}
+.map-btn[aria-expanded="true"]{border-color:#2f6f69}
+@media (max-width:900px){.cm-wide .cf-search,.cm-wide .cf-regrow{grid-column:auto;grid-row:auto}}
+/* projekti: enaka velikost, podrobnosti na klik */
+.proj{min-height:360px}
+.proj-goal{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.proj-sum{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:14px;color:var(--text-2,#3c4043)}
+.proj-sum .ic{width:18px;height:18px;flex:none;color:var(--blue);margin-top:1px}
+.proj .center-more .center-facts li:first-child{display:flex}
+.proj .center-more .proj-budget{margin-top:12px}
+.proj .opp-head b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:700px){.proj{min-height:0}}
+.cm-wide .cfilter > .cf-row{grid-column:1/-1!important;grid-row:auto!important}
+.cm-wide .cfilter > .cf-row.cf-search{grid-column:1!important;grid-row:1!important}
+.cm-wide .cfilter > .cf-row.cf-regrow{grid-column:2!important;grid-row:1!important}
+@media (max-width:900px){.cm-wide .cfilter > .cf-row.cf-search,.cm-wide .cfilter > .cf-row.cf-regrow{grid-column:1/-1!important;grid-row:auto!important}}
+.cf-panel .cf-chips{flex-wrap:wrap;overflow:visible}
+.projs{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+/* manjši razmiki med deli na računalniku (vse strani) */
+.section{padding-block:clamp(40px,5vw,64px)}
+.section + .section{padding-top:clamp(24px,3vw,40px)}
+.form-section .form-title{margin-bottom:20px}
+.form-section .form-title h2{font-size:clamp(28px,3.4vw,40px)}

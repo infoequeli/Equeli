@@ -260,7 +260,8 @@ document.querySelectorAll('.finder').forEach(function (root) {
     var words = q ? q.split(' ') : [];
     cards.forEach(function (c) {
       var nm = norm(c.dataset.name);
-      var ok = (!offer || c.dataset.offer.split(' ').indexOf(offer) > -1) && (!r || c.dataset.region.split('|').indexOf(r) > -1) && words.every(function (w) { return nm.indexOf(w) > -1; });
+      var offs = c.dataset.offer.split(' ');
+      var ok = (!offer || offs.indexOf(offer) > -1) && (!area || area.split('').some(function (k) { return offs.indexOf(k) > -1; })) && (!r || c.dataset.region.split('|').indexOf(r) > -1) && words.every(function (w) { return nm.indexOf(w) > -1; });
       c.hidden = !ok; if (ok) n++;
     });
     groups.forEach(function (g) { g.hidden = !g.querySelector('.center:not([hidden])'); });
@@ -280,10 +281,21 @@ document.querySelectorAll('.finder').forEach(function (root) {
     }
   }
   if (qi) qi.addEventListener('input', apply);
+  var area = '';
   f.addEventListener('click', function (e) {
+    var p = e.target.closest('[data-panel]');
+    if (p) {
+      var box = document.getElementById(p.dataset.panel), open = box.hidden;
+      box.hidden = !open; p.setAttribute('aria-expanded', String(open));
+      return;
+    }
     var b = e.target.closest('.cf-chip'); if (!b) return;
-    offer = b.dataset.offer;
-    f.querySelectorAll('.cf-chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    if (b.hasAttribute('data-area')) area = b.dataset.area; else offer = b.dataset.offer;
+    b.parentNode.querySelectorAll('.cf-chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    f.querySelectorAll('[data-panel]').forEach(function (t) {
+      var v = t.dataset.panel === 'cf-area' ? area : offer, bd = t.querySelector('.cf-badge');
+      if (bd) { bd.hidden = !v; bd.textContent = v ? '1' : ''; }
+    });
     apply();
   });
   sel.addEventListener('change', apply);
