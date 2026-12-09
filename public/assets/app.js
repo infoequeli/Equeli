@@ -343,3 +343,18 @@ document.querySelectorAll('.finder').forEach(function (root) {
 
 /* Predizbira projekta v obrazcu za podpornike (?projekt=slug) */
 (function(){try{var q=new URLSearchParams(location.search).get("projekt");if(!q)return;var c=document.getElementById(q);var sel=document.querySelector('#podpora select[name="Projekt"]');if(!c||!sel)return;var t=c.querySelector(".opp-head b").textContent;for(var i=0;i<sel.options.length;i++){if(sel.options[i].text.indexOf(t)>-1){sel.selectedIndex=i;break;}}}catch(e){}})();
+
+/* Iskanje z zemljevidom: zemljevid je skrit, prikaže se na klik */
+(function () {
+  document.querySelectorAll('[data-map-toggle]').forEach(function (b) {
+    var sec = b.closest('section'), box = sec && sec.querySelector('.map-opt'); if (!box) return;
+    var lab = b.querySelector('span');
+    b.addEventListener('click', function () {
+      var open = box.hidden;
+      box.hidden = !open;
+      b.setAttribute('aria-expanded', String(open));
+      lab.textContent = open ? 'Skrij zemljevid' : 'Išči z zemljevidom';
+      if (open) { var f = box.querySelector('.regions-map'); if (f) f.classList.add('in'); }
+    });
+  });
+})();

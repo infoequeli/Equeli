@@ -477,14 +477,15 @@ def network_section():
         groups = '<p class="lede">Sodelovanja zapisujemo sproti.</p>'
     n_inst = len(partners)
     return f"""<section class="section white sec-net" id="mreza"><div class="wrap">
-  <div class="head"><h2>Mreža sodelovanj</h2><p class="lede">{n_inst} ustanov po Sloveniji že sodeluje s terapevtskimi centri. Izberite vrsto ustanove, vpišite ime ali kraj ali kliknite regijo na zemljevidu.</p></div>
+  <div class="head"><h2>Mreža sodelovanj</h2><p class="lede">{n_inst} ustanov po Sloveniji že sodeluje s terapevtskimi centri. Izberite vrsto ustanove ali vpišite ime ali kraj. Iščete lahko tudi z zemljevidom.</p></div>
   <div class="nw-top">
     <div class="cfilter nw-filter">
       <div class="cf-row"><label class="cf-l" for="nmap-q">Iskanje</label><div class="cf-qwrap">{icon("search")}<input id="nmap-q" type="search" placeholder="Ime šole, zavoda, društva, centra ali kraja" autocomplete="off"></div></div>
       <div class="cf-row"><span class="cf-l">Vrsta</span><div class="cf-chips nw-chips"><button type="button" class="cf-chip" aria-pressed="true" data-t="">Vse</button>{chips}</div></div>
+      <div class="cf-row cf-maprow"><button type="button" class="map-btn" data-map-toggle aria-expanded="false">{icon("pin")}<span>Išči z zemljevidom</span></button></div>
       <p class="fine" id="nmap-sel" hidden><span></span> <button type="button" class="linkbtn" id="nmap-all">Pokaži vse regije</button></p>
     </div>
-    {regions_map(counts, f"Stanje {UPDATED}. Kliknite regijo za sodelovanja v njej.", "Ustanove s sodelovanjem", "ustanov")}
+    <div class="map-opt" hidden>{regions_map(counts, f"Stanje {UPDATED}. Kliknite regijo za sodelovanja v njej.", "Ustanove s sodelovanjem", "ustanov")}</div>
   </div>
   <div class="nw-list">{groups}</div>
   <p class="fine">Ustanova že sodeluje s centrom, pa je ni na seznamu? <a href="/za-sole-in-zavode/#povprasevanje">Sporočite nam</a>. Centri sodelovanja navedejo ob <a href="/za-izvajalce/#obrazec">prijavi</a>. Ob skupnih programih, ki jih podprejo donatorji ali razpisi, bomo objavili tudi poročila o izvedbi.</p>
@@ -656,6 +657,7 @@ _CF = f"""  <div class="cfilter" id="cfilter">
     <div class="cf-row cf-search"><label class="cf-l" for="cf-q">Iskanje</label><div class="cf-qwrap">{icon("search")}<input type="search" id="cf-q" placeholder="Ime centra, zavoda ali kraja" autocomplete="off"></div></div>
     <div class="cf-row"><span class="cf-l">Pristop</span><div class="cf-chips"><button type="button" class="cf-chip" aria-pressed="true" data-offer="">Vsi</button>{"".join(f'<button type="button" class="cf-chip" aria-pressed="false" data-offer="{k}">{v}</button>' for k, v in OFFER.items())}</div></div>
     <div class="cf-row"><label class="cf-l" for="cf-reg">Regija</label><select id="cf-reg"><option value="">Vsa Slovenija</option>{"".join(f'<option>{r}</option>' for r, _ in REGIONS)}</select><span class="cf-count" aria-live="polite"></span></div>
+    <div class="cf-row cf-maprow cf-mapuser"><button type="button" class="map-btn" data-map-toggle aria-expanded="false">{icon("pin")}<span>Išči z zemljevidom</span></button></div>
   </div>"""
 # ================= IMENIK =================
 mx = max(n for _, n in REGIONS)
@@ -668,11 +670,11 @@ pages.append(page("/izvajalci/", "Za uporabnike · Terapevtski centri", "Poišč
   <nav class="needs needs-wide" aria-label="Iskanje po potrebah">{need_tiles}</nav>
 </div></section>
 <section class="section white sec-centers" id="zemljevid"><div class="wrap">
-  <div class="head"><h2>Poiščite center</h2><p class="lede">Na seznamu je {N_SHOWN} centrov v {N_REG} od 12 regij. Vpišite ime ali kraj, izberite pristop ali kliknite regijo na zemljevidu.</p></div>
+  <div class="head"><h2>Poiščite center</h2><p class="lede">Na seznamu je {N_SHOWN} centrov v {N_REG} od 12 regij. Vpišite ime ali kraj ali izberite pristop. Iščete lahko tudi z zemljevidom.</p></div>
   <div class="nw-grid cm-wide" id="cmap">
   <div class="nw-side">
   {_CF if len([c for c in CENTERS if c.get("confirmed")]) > 3 else ""}
-  {shown_regions_chart()}
+  <div class="map-opt" hidden>{shown_regions_chart()}</div>
   <p class="fine" id="cmap-sel" hidden><span></span> <button type="button" class="linkbtn" id="cmap-all">Pokaži vse regije</button></p>
   </div>
   <div class="nw-list">
@@ -902,11 +904,47 @@ pages.append(page("/hipoterapija/", "Hipoterapija", "Kaj je hipoterapija, kako p
 </div></section>"""))
 
 # ================= RAZISKAVA =================
+def research_stats():
+    shown = [c for c in CENTERS if c.get("confirmed")]
+    rows = [p for p in PARTNERSHIPS if is_institution(p) and any(c["name"] == p["center"] and c.get("confirmed") for c in CENTERS)]
+    n_inst = len({p["partner"] for p in rows})
+    n_reg_prof = len([c for c in shown if c.get("reg")])
+    n_an = len([x for x in ARTICLES if x["rubric"] == "analize"])
+    stats = [("46", "organizacij in izvajalskih mest v raziskovalni bazi"),
+             (str(len(shown)), "centrov je potrdilo sodelovanje"),
+             (f"{N_REG}/12", "regij s potrjenim centrom"),
+             (str(n_inst), "ustanov v mreži sodelovanj"),
+             (str(n_reg_prof), "centrov s profilom v registru Nazaj na konja"),
+             (str(len(PROJECTS)), "odprtih projektov za podporo")]
+    cells = "".join(f'<div class="rz-stat"><b class="tnum">{v}</b><span>{l}</span></div>' for v, l in stats)
+    cnt = sorted(((OFFER[k], len([c for c in shown if k in c["offer"]])) for k in OFFER), key=lambda x: -x[1])
+    mx = max(n for _, n in cnt) or 1
+    bars = "".join(f'<li><span>{e(l)}</span><i style="--w:{round(n / mx * 100)}%"></i><b class="tnum">{n}</b></li>' for l, n in cnt if n)
+    return cells, bars, len(shown)
+
+
+_rz_cells, _rz_bars, _rz_n = research_stats()
 pages.append(page("/raziskava/", "Nacionalna raziskava", "Equeli obiskuje izvajalce intervencij s pomočjo konj po Sloveniji in pripravlja pregled stanja, zmogljivosti in potreb.",
                   hero("Raziskava", "Nacionalni pregled intervencij s pomočjo konj", "Obiskujemo izvajalce po vsej Sloveniji. Zbiramo podatke o pristopih, strokovnih ekipah, zmogljivostih in ovirah pri dostopnosti, da bi družine in ustanove lažje našle ustrezne programe.",
-                       '<a class="btn btn-dark" href="/za-izvajalce/#obrazec">Sodelujte kot izvajalec</a><a class="btn btn-ghost" href="#metoda">Kako poteka</a>', seed=22) + f"""
-<section class="section white"><div class="wrap">
-  <div class="head"><p class="kicker">Cilji</p><h2>Kaj želimo razumeti</h2></div>
+                       '<a class="btn btn-dark" href="#stanje">Prvi izsledki</a><a class="btn btn-ghost" href="/za-izvajalce/#obrazec">Sodelujte kot izvajalec</a>', seed=22) + f"""
+<section class="section white sec-rz" id="stanje"><div class="wrap">
+  <div class="head"><h2>Stanje na dan {UPDATED}</h2><p class="lede">Številke se sproti posodabljajo, ko centri potrdijo podatke.</p></div>
+  <div class="rz-stats">{_rz_cells}</div>
+</div></section>
+<section class="section white sec-rz"><div class="wrap rz-two">
+  <div>
+    <h2>Katere pristope ponujajo centri</h2>
+    <p class="lede">Število potrjenih centrov ({_rz_n}) po pristopu. En center pogosto ponuja več pristopov.</p>
+    <ul class="rz-bars">{_rz_bars}</ul>
+  </div>
+  <div>
+    <h2>Kje so izvajalci</h2>
+    <p class="lede">Raziskovalna baza po regijah. Podatke postopoma preverjamo.</p>
+    {regions_chart(True)}
+  </div>
+</div></section>
+<section class="section white sec-rz"><div class="wrap">
+  <div class="head"><h2>Kaj želimo razumeti</h2></div>
   <div class="goals">
     <div>{badge("search")}<b>Stanje področja</b><span>Kdo izvaja programe, kje in s katerimi pristopi.</span></div>
     <div>{badge("shield")}<b>Usposobljenost</b><span>Strokovne ekipe, izobrazba in usposabljanja za delo s konjem.</span></div>
@@ -915,23 +953,10 @@ pages.append(page("/raziskava/", "Nacionalna raziskava", "Equeli obiskuje izvaja
     <div>{badge("link")}<b>Sodelovanja</b><span>Obstoječa partnerstva s šolami, zavodi in občinami.</span></div>
     <div>{badge("leaf")}<b>Konji in prostor</b><span>Infrastruktura, dostopnost in skrb za konje.</span></div>
   </div>
+  <p class="fine" style="margin-top:20px">Zasebni raziskovalni zapiski ostanejo ločeni od javnih vsebin. Javno objavljamo samo zbirne podatke in potrjene profile.</p>
 </div></section>
-<section class="section" id="metoda"><div class="wrap">
-  <div class="head"><p class="kicker">Metoda</p><h2>Kako poteka</h2></div>
-  <ol class="journey">
-    <li><div>{badge("search", "ring")}<b>Pregled virov</b><span>Javni podatki, registri in spletne strani.</span></div></li>
-    <li><div>{badge("clipboard", "ring")}<b>Vprašalnik</b><span>Izvajalec dopolni podatke o ekipi in programih.</span></div></li>
-    <li><div>{badge("mic", "ring")}<b>Obisk in pogovor</b><span>Osebni obisk, intervju in fotografije s soglasjem.</span></div></li>
-    <li><div>{badge("shield", "ring")}<b>Potrjen profil</b><span>Objava šele po potrditvi izvajalca.</span></div></li>
-  </ol>
-</div></section>
-<section class="section white"><div class="wrap split">
-  <div class="head"><p class="kicker">Prvi podatki</p><h2>Kje so izvajalci</h2><p class="lede">Raziskovalna baza trenutno vključuje 46 organizacij in izvajalskih mest. Podatke postopoma preverjamo, zato se številke še spreminjajo.</p>
-    <p class="fine" style="margin-top:20px">Zasebni raziskovalni zapiski ostanejo ločeni od javnih vsebin. Javno objavljamo samo zbirne podatke in potrjene profile.</p></div>
-  {regions_chart(True)}
-</div></section>
-<section class="section"><div class="wrap">
-  <div class="head-row"><div class="head"><p class="kicker">Objave</p><h2>Iz raziskave</h2></div><a class="btn btn-ghost btn-sm" href="/clanki/">Vsi članki</a></div>
+<section class="section sec-rz"><div class="wrap">
+  <div class="head-row"><div class="head"><h2>Iz raziskave</h2></div><a class="btn btn-ghost btn-sm" href="/clanki/">Vsi članki</a></div>
   {articles_block(3)}
 </div></section>"""))
 
