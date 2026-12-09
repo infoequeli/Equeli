@@ -510,24 +510,9 @@ home = f"""
     <div class="h3-copy">
       <h1 class="reveal d1">Intervencije s&nbsp;pomočjo konj v&nbsp;Sloveniji.</h1>
       <p class="lede reveal d2">Pomagamo vam najti pravi terapevtski center za vaše potrebe.</p>
-      <div class="btn-row reveal d3"><a class="btn btn-dark" href="/izvajalci/">Poiščite center</a></div>
+      <p class="h4-what reveal d2">Pri terapiji s pomočjo konja usposobljen strokovnjak, na primer fizioterapevt, psiholog ali specialni pedagog, vključi v svoje delo konja. Srečanja potekajo po načrtu, v varnem okolju in z jasnimi cilji.</p>
+      <div class="btn-row reveal d3"><a class="btn btn-dark" href="/izvajalci/">Poiščite center</a><a class="btn btn-ghost" href="/terapija-s-pomocjo-konja/">Več o terapiji s konji</a></div>
       <p class="h4-facts reveal d3"><b class="tnum">{N_SHOWN}</b> centrov v <b class="tnum">{N_REG}</b> regijah · pomoč pri iskanju je brezplačna</p>
-    </div>
-    <div class="h3-photo">
-      <picture><source type="image/webp" srcset="/assets/img/hero-900.webp 900w, /assets/img/hero-1600.webp 1600w, /assets/img/hero-2352.webp 1882w" sizes="(max-width: 900px) 100vw, 50vw"><img src="/assets/img/hero-1600.jpg" srcset="/assets/img/hero-900.jpg 900w, /assets/img/hero-1600.jpg 1600w, /assets/img/hero-2352.jpg 1882w" sizes="(max-width: 900px) 100vw, 50vw" alt="Hipoterapija: udeleženka se nasloni na konja, ob njej je strokovna pomoč" fetchpriority="high" decoding="async"></picture>
-    </div>
-  </div>
-</section>
-
-<section class="section what w3" id="terapija">
-  <div class="wrap">
-    <div class="w3-grid">
-      <div class="w3-copy">
-        <h2>Kaj je terapija s&nbsp;pomočjo konja?</h2>
-        <p class="lede">Usposobljen strokovnjak, na primer fizioterapevt, psiholog ali specialni pedagog, vključi v svoje delo posebej pripravljenega konja. Srečanja potekajo po načrtu, v varnem okolju in z jasnimi cilji.</p>
-        <div class="btn-row"><a class="btn btn-dark" href="/terapija-s-pomocjo-konja/">Več o terapiji</a></div>
-      </div>
-      <div class="w3-photo reveal-img">{photo("what", 1000)}</div>
     </div>
   </div>
 </section>
@@ -537,6 +522,7 @@ home = f"""
     <div class="head"><h2>Za kaj iščete pomoč?</h2><p class="lede">Izberite področje in pokažemo centre, ki delajo s podobnimi potrebami.</p></div>
     <nav class="needs needs-wide" aria-label="Iskanje po potrebah">{need_tiles}</nav>
     <p class="fine home-all"><a href="/izvajalci/">Vsi terapevtski centri in iskanje po imenu →</a></p>
+    <div class="home-photo"><picture><source type="image/webp" srcset="/assets/img/hero-900.webp 900w, /assets/img/hero-1600.webp 1600w, /assets/img/hero-2352.webp 1882w" sizes="(max-width: 1200px) 100vw, 1200px"><img src="/assets/img/hero-1600.jpg" srcset="/assets/img/hero-900.jpg 900w, /assets/img/hero-1600.jpg 1600w, /assets/img/hero-2352.jpg 1882w" sizes="(max-width: 1200px) 100vw, 1200px" alt="Hipoterapija: udeleženka se nasloni na konja, ob njej je strokovna pomoč" loading="lazy" decoding="async"></picture></div>
   </div>
 </section>
 
