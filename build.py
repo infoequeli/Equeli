@@ -510,7 +510,7 @@ home = f"""
     <div class="h3-copy">
       <h1 class="reveal d1">Intervencije s&nbsp;pomočjo konj v&nbsp;Sloveniji.</h1>
       <p class="lede reveal d2">Pomagamo vam najti pravi terapevtski center za vaše potrebe.</p>
-      <div class="btn-row reveal d3"><a class="btn btn-dark" href="#podrocja">Poiščite center</a></div>
+      <div class="btn-row reveal d3"><a class="btn btn-dark" href="/izvajalci/">Poiščite center</a></div>
       <p class="h4-facts reveal d3"><b class="tnum">{N_SHOWN}</b> centrov v <b class="tnum">{N_REG}</b> regijah · pomoč pri iskanju je brezplačna</p>
     </div>
     <div class="h3-photo">
