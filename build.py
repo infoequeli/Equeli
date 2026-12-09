@@ -509,8 +509,8 @@ home = f"""
   <div class="wrap h3-grid">
     <div class="h3-copy">
       <h1 class="reveal d1">Intervencije s&nbsp;pomočjo konj v&nbsp;Sloveniji.</h1>
-      <p class="lede reveal d2">Pomagamo vam najti pravi terapevtski center za vaše potrebe. Izberite področje, ki vas zanima.</p>
-      <nav class="needs reveal d3" aria-label="Iskanje po potrebah">{need_tiles}</nav>
+      <p class="lede reveal d2">Pomagamo vam najti pravi terapevtski center za vaše potrebe.</p>
+      <div class="btn-row reveal d3"><a class="btn btn-dark" href="#podrocja">Poiščite center</a><a class="btn btn-ghost" href="#terapija">Kaj je terapija s konji</a></div>
       <p class="h4-facts reveal d3"><b class="tnum">{N_SHOWN}</b> centrov v <b class="tnum">{N_REG}</b> regijah · pomoč pri iskanju je brezplačna</p>
     </div>
     <div class="h3-photo">
@@ -519,21 +519,30 @@ home = f"""
   </div>
 </section>
 
-<section class="section what w3">
+<section class="section what w3" id="terapija">
   <div class="wrap">
     <div class="w3-grid">
       <div class="w3-copy">
         <h2>Kaj je terapija s&nbsp;pomočjo konja?</h2>
         <p class="lede">Usposobljen strokovnjak, na primer fizioterapevt, psiholog ali specialni pedagog, vključi v svoje delo posebej pripravljenega konja. Srečanja potekajo po načrtu, v varnem okolju in z jasnimi cilji.</p>
-        <div class="btn-row"><a class="btn btn-dark" href="/terapija-s-pomocjo-konja/">Več o terapiji</a><a class="btn btn-ghost" href="/izvajalci/">Centri</a></div>
+        <div class="btn-row"><a class="btn btn-dark" href="/terapija-s-pomocjo-konja/">Več o terapiji</a></div>
       </div>
       <div class="w3-photo reveal-img">{photo("what", 1000)}</div>
     </div>
   </div>
 </section>
 
-<section class="section white">
+<section class="section white home-needs" id="podrocja">
   <div class="wrap">
+    <div class="head"><h2>Za kaj iščete pomoč?</h2><p class="lede">Izberite področje in pokažemo centre, ki delajo s podobnimi potrebami.</p></div>
+    <nav class="needs needs-wide" aria-label="Iskanje po potrebah">{need_tiles}</nav>
+    <p class="fine home-all"><a href="/izvajalci/">Vsi terapevtski centri in iskanje po imenu →</a></p>
+  </div>
+</section>
+
+<section class="section home-aud">
+  <div class="wrap">
+    <div class="head"><h2>Za organizacije</h2></div>
     <div class="aud">
       <a class="aud-c" href="/za-sole-in-zavode/">{badge("school", "lg")}<b>Šole in ustanove</b><p>Programi za skupine in povezava z izvajalci.</p><span class="go">Za šole in zavode →</span></a>
       <a class="aud-c" href="/za-izvajalce/">{badge("shield", "lg")}<b>Izvajalci</b><p>Brezplačna predstavitev vašega centra.</p><span class="go">Za izvajalce →</span></a>
@@ -645,13 +654,13 @@ rows = "".join(f'<tr><td>{r}</td><td class="tnum">{n if n else "še ni zapisov"}
 pages.append(page("/izvajalci/", "Za uporabnike · Terapevtski centri", "Poiščite terapevtski center s pomočjo konj v Sloveniji po imenu, kraju, regiji ali področju. Za otroke, mladostnike in odrasle.",
                   hero("Za uporabnike", "Poiščite terapevtski center", "Za otroke, mladostnike in odrasle. Poiščite center po imenu, kraju ali področju. Če ne veste, kje začeti, vam pomagamo.",
                        f'<a class="btn btn-dark" href="#zemljevid">Seznam centrov</a><a class="btn btn-ghost" href="#iskanje">Pomoč pri iskanju</a>', seed=13) + f"""
-<section class="section white"><div class="wrap">
+<section class="section white sec-needs"><div class="wrap">
   <div class="head"><h2>Za kaj iščete pomoč?</h2></div>
   <nav class="needs needs-wide" aria-label="Iskanje po potrebah">{need_tiles}</nav>
 </div></section>
-<section class="section white" id="zemljevid"><div class="wrap">
-  <div class="head"><h2>Terapevtski centri</h2><p class="lede">Na seznamu je {N_SHOWN} centrov v {N_REG} od 12 regij. Vpišite ime ali kraj, izberite pristop ali kliknite regijo na zemljevidu.</p></div>
-  <div class="nw-grid" id="cmap">
+<section class="section white sec-centers" id="zemljevid"><div class="wrap">
+  <div class="head"><h2>Poiščite center</h2><p class="lede">Na seznamu je {N_SHOWN} centrov v {N_REG} od 12 regij. Vpišite ime ali kraj, izberite pristop ali kliknite regijo na zemljevidu.</p></div>
+  <div class="nw-grid cm-wide" id="cmap">
   <div class="nw-side">
   {_CF if len([c for c in CENTERS if c.get("confirmed")]) > 3 else ""}
   {shown_regions_chart()}
@@ -674,17 +683,16 @@ pages.append(page("/izvajalci/", "Za uporabnike · Terapevtski centri", "Poišč
 # ================= ZA IZVAJALCE =================
 pages.append(page("/za-izvajalce/", "Za izvajalce", "Izvajalci intervencij s pomočjo konj lahko brezplačno potrdijo in dopolnijo podatke o svojem centru.",
                   hero("Za izvajalce", "Predstavite svoj center", "Equeli pripravlja neodvisen pregled intervencij s pomočjo konj v Sloveniji. Predstavitev je brezplačna, profil objavimo šele po vaši potrditvi.",
-                       '<a class="btn btn-dark" href="#obrazec">Izpolnite obrazec</a><a class="btn btn-ghost" href="/kontakt/">Imate vprašanje?</a>', seed=14) + erasmus_teaser() + f"""
-<section class="section white"><div class="wrap">
-  <div class="head"><p class="kicker">Kako poteka</p><h2>Potek</h2></div>
+                       '<a class="btn btn-dark" href="#obrazec">Izpolnite obrazec</a><a class="btn btn-ghost" href="/kontakt/">Imate vprašanje?</a>', seed=14) + erasmus_teaser().replace('<section class="section">', '<section class="section sec-erz">', 1) + f"""
+<section class="section white sec-tight"><div class="wrap">
+  <div class="head"><h2>Potek</h2></div>
   <ol class="process"><li><h3>Obrazec</h3><p>Izpolnite, kar veste (približno 15 minut). Manjkajoče lahko dopolnimo po telefonu.</p></li><li><h3>Preverjanje</h3><p>Podatke preverimo in vas po potrebi kontaktiramo.</p></li><li><h3>Osnutek profila</h3><p>Pripravimo osnutek in vam ga pošljemo v pregled.</p></li><li><h3>Objava</h3><p>Profil objavimo šele po vaši potrditvi.</p></li></ol>
+  <div class="iz-grid">
+    <div><h2>Vaši podatki</h2>
+    <ul class="iz-list"><li>organizacija, lokacije izvajanja in kontaktna oseba,</li><li>strokovna ekipa, izobrazba in usposabljanje za delo s konjem,</li><li>programi, starostne skupine, oblike, trajanje in cena (če jo želite objaviti),</li><li>konji, infrastruktura in dostopnost,</li><li>sodelovanja ter interes za povezovanje s šolami in zunanje financirane projekte.</li></ul></div>
+    <div class="callout iz-help"><strong>Pomoč pri prijavah na razpise</strong><p>Če pripravljate prijavo na razpis ali iščete sredstva za svoj program, vam brezplačno pomagamo: pri iskanju primernih razpisov in partnerjev ter pri pripravi prijave. Pišite nam na <a href="mailto:info.equeli@gmail.com">info.equeli@gmail.com</a> ali pa se vam oglasimo sami, ko najdemo priložnost za vaš center.</p></div>
+  </div>
 </div></section>
-<div class="wrap narrow article">
-  <h2>Kaj vas bomo vprašali</h2>
-  <ul><li>organizacija, lokacije izvajanja in kontaktna oseba,</li><li>strokovna ekipa, izobrazba in usposabljanje za delo s konjem,</li><li>programi, starostne skupine, oblike, trajanje in cena (če jo želite objaviti),</li><li>konji, infrastruktura in dostopnost,</li><li>sodelovanja ter interes za povezovanje s šolami in zunanje financirane projekte.</li></ul>
-  <div class="callout"><strong>Kaj bo javno in kaj ne.</strong> Javno objavimo samo podatke o organizaciji, ekipi in programih, ki jih potrdite. Podatki o zmogljivostih, omejitvah, financiranju in sodelovanjih ostanejo zasebni.</div>
-  <div class="callout"><strong>Pomoč pri prijavah na razpise.</strong> Če pripravljate prijavo na razpis ali iščete sredstva za svoj program, vam pri tem brezplačno pomagamo: pri iskanju primernih razpisov in partnerjev ter pri pripravi prijave. Pišite nam na <a href="mailto:info.equeli@gmail.com">info.equeli@gmail.com</a> ali pa se vam oglasimo sami, ko najdemo priložnost za vaš center.</div>
-</div>
 {form_section("obrazec", "Obrazec", "Prijava izvajalca", "Izpolnite, kar veste. Manjkajoče dopolnimo po telefonu ali ob obisku. Profil objavimo šele, ko ga potrdite. Približno 15 minut.", provider_form())}""", "/za-izvajalce/"))
 
 # ================= ERASMUS+ 2027 =================

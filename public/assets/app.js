@@ -298,7 +298,7 @@ document.querySelectorAll('.finder').forEach(function (root) {
     d.setAttribute('tabindex', '0'); d.setAttribute('role', 'button');
     function pick() {
       var r = d.getAttribute('data-r'); sel.value = sel.value === r ? '' : r; apply(); mark();
-      if (window.innerWidth < 900) { var l = document.querySelector('#cmap .nw-list'); if (l) l.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      if (window.innerWidth < 900 || document.querySelector('#cmap.cm-wide')) { var l = document.querySelector('#cmap .nw-list'); if (l) l.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }
     d.addEventListener('click', pick);
     d.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });

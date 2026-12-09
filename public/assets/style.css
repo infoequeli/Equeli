@@ -1005,3 +1005,41 @@ footer .logo-sub{display:none!important}footer .logo{margin-bottom:6px}
 #cf-q{width:100%;box-sizing:border-box;font:400 16px/1.2 var(--f-body);border:1px solid var(--line);border-radius:12px;padding:11px 12px 11px 38px;background:#fff;color:var(--text)}
 #cf-q:focus{outline:2px solid var(--blue-100,#DDE7DF);border-color:#293A35}
 @media (max-width:700px){.cf-qwrap{max-width:none;width:100%}}
+/* Za uporabnike: iskalnik in zemljevid zgoraj čez celo širino, centri spodaj */
+.sec-needs{padding-bottom:24px}
+.sec-centers{padding-top:32px}
+.cm-wide{display:block}
+.cm-wide .nw-side{position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch;margin-bottom:8px}
+.cm-wide .cfilter{margin:0;align-content:start}
+.cm-wide .cf-row{flex-direction:row;align-items:center}
+.cm-wide .cf-row .cf-l{min-width:64px}
+.cm-wide .cf-qwrap{max-width:none}
+.cm-wide #cmap-sel{grid-column:1/-1;margin:0}
+.cm-wide .nw-list{display:block}
+.cm-wide .cgroup{margin-top:48px}
+.cm-wide .cgroup:first-child{margin-top:40px}
+@media (max-width:900px){.cm-wide .nw-side{grid-template-columns:minmax(0,1fr)}.cm-wide .cf-row{flex-direction:column;align-items:stretch}}
+/* Za izvajalce: bolj strnjeno */
+.sec-erz{padding-block:28px 0}
+.sec-tight{padding-top:48px}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;margin-top:56px;align-items:start}
+.iz-grid h2{margin:0 0 14px}
+.iz-list{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--text)}
+.iz-help{margin:0}
+.iz-help p{margin:6px 0 0}
+@media (max-width:800px){.iz-grid{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:40px}}
+.iz-grid h2{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.01em}
+.sec-tight{padding-bottom:40px}
+.sec-tight + section{padding-top:48px}
+.sec-centers .cgroup .head h2{font-size:clamp(24px,2.6vw,32px)}
+/* domača stran: uvod → terapija → področja → organizacije */
+.h4 .h3-copy .btn-row{margin-top:24px}
+.home-needs{padding-top:24px}
+.home-all{margin-top:18px}
+.home-aud .aud{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.home-aud .aud{grid-template-columns:minmax(0,1fr)}}
+.h4{padding-bottom:40px}
+.w3{padding-block:56px}
+.home-needs{padding-block:48px}
+.home-aud{padding-block:48px 72px}
+@media (max-width:700px){.h4{padding-bottom:20px}.w3{padding-block:32px}.home-needs,.home-aud{padding-block:32px}.h4 .btn-row{gap:8px;flex-wrap:wrap}.h4 .btn{padding:11px 18px;font-size:15px}}
