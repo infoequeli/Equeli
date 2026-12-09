@@ -218,6 +218,7 @@ def _host(u):
 def center_card(c):
     meta = " · ".join([c["place"], ", ".join(c["region"])])
     tags = "".join(f'<span class="otag{" h" if k == "H" else ""}">{OFFER[k]}</span>' for k in c["offer"])
+    who = f'<p class="center-who">{icon("target")}<span>{e(c["who"])}</span></p>' if c["who"] else ""
     facts = f'<li>{icon("target")}<span>{e(c["who"])}</span></li>' if c["who"] else ""
     facts += f'<li>{icon("people")}<span>{e(c["team"])}</span></li>' if c["team"] else ""
     facts += f'<li>{icon("leaf")}<span>Terapevtski konji: {e(c["horses"])}</span></li>' if c["horses"] else ""
@@ -236,7 +237,8 @@ def center_card(c):
         links += f'<a href="{c["reg"]}" target="_blank" rel="noopener">Profil v registru ↗</a>'
     return (f'<article class="center" data-offer="{" ".join(c["offer"])}" data-region="{"|".join(c["region"])}" data-name="{e((c["name"] + " " + meta).lower())}">'
             f'<h3>{e(c["name"])}</h3><p class="center-meta">{icon("pin")}{e(meta)}</p><div class="otags">{tags}</div>'
-            f'<ul class="center-facts">{facts}</ul><div class="center-links">{links}</div></article>')
+            f'{who}<details class="center-more"><summary>Več o centru</summary><ul class="center-facts">{facts}</ul></details>'
+            f'<div class="center-links">{links}</div></article>')
 
 
 def project_card(pr):

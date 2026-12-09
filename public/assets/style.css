@@ -1088,3 +1088,34 @@ footer .logo-sub{display:none!important}footer .logo{margin-bottom:6px}
 .nw-top .cf-qwrap{flex:1}
 @media (max-width:900px){.nw-top .nw-chips{flex-wrap:wrap;overflow:visible}}
 .form-section .form-wrap{margin-inline:0}
+/* Za uporabnike: zemljevid → iskanje → enako velike kartice */
+.cm-wide .nw-side{display:flex;flex-direction:column;gap:16px}
+.cm-wide .regions-map{order:-1;position:static;display:block}
+.cm-wide .regions-map svg{max-width:760px;margin:10px auto 0}
+.cm-wide .regions-map .rm-list{display:none}
+.cm-wide .cfilter{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px 28px;align-items:start}
+.cm-wide .cf-search{grid-column:1/2}
+.cm-wide .cf-row:last-child{grid-column:2/3;grid-row:1}
+.cm-wide .cf-row:nth-child(2){grid-column:1/-1}
+.cm-wide .cf-chips{flex-wrap:wrap;overflow:visible}
+@media (max-width:900px){.cm-wide .cfilter{grid-template-columns:minmax(0,1fr)}.cm-wide .cf-search,.cm-wide .cf-row:last-child,.cm-wide .cf-row:nth-child(2){grid-column:auto;grid-row:auto}.cm-wide .cf-chips{flex-wrap:nowrap;overflow-x:auto}}
+/* kartice centrov: enaka zgradba, podrobnosti na klik */
+.center{min-height:300px}
+.center h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;line-height:1.25}
+.center .otags{max-height:62px;overflow:hidden}
+.center-who{display:flex;gap:8px;margin:2px 0 0;font-size:14px;line-height:1.5;color:var(--text)}
+.center-who .ic{flex:none;width:16px;height:16px;margin-top:3px;color:var(--muted,#62666A)}
+.center-who span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.center-more summary{cursor:pointer;font-size:14px;font-weight:500;color:#2f6f69;list-style:none;padding:4px 0}
+.center-more summary::-webkit-details-marker{display:none}
+.center-more summary::after{content:" ↓"}
+.center-more[open] summary::after{content:" ↑"}
+.center-more .center-facts{margin-top:6px}
+.center-more .center-facts li:first-child{display:none}
+.centers{align-items:stretch}
+.center-more{border:0;border-radius:0;margin:0;padding:0}
+.center-more summary{display:inline-block;position:static;padding:2px 0;margin:0;font:500 14px/1.4 var(--f-body);color:#2f6f69;border:0;background:none;min-height:0}
+.center-more summary::after,.center-more[open] summary::after{content:" ↓";position:static;transform:none;border:0;width:auto;height:auto;display:inline;top:auto}
+.center-more[open] summary::after{content:" ↑"}
+.center-who .ic{color:var(--blue)}
+@media (max-width:700px){.center h3{min-height:0}.center{min-height:0}}
