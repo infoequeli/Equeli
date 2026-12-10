@@ -181,7 +181,67 @@ BODY_TPK_SLO = """
 </ul>
 """
 
+BODY_NASRCJU = """
+<p class="art-meta">Avtor: Zavod Equiness · Analiza anonimnih vprašalnikov projekta NaSrčJu (LAS) · Objavljeno z dovoljenjem zavoda</p>
+<div class="art-stats">
+  <div><b>51</b><span>začetnih in 51 končnih vprašalnikov otrok</span></div>
+  <div><b>3,34 → 3,66</b><span>skupna povprečna samoocena na lestvici od 1 do 4</span></div>
+  <div><b>84,9 % → 94,0 %</b><span>delež odgovorov »precej drži« ali »zelo drži«</span></div>
+</div>
+<h2>O projektu</h2>
+<p>Zavod Equiness iz Jugorja pri Metliki je v okviru projekta NaSrčJu, ki ga je podprla lokalna akcijska skupina (LAS), izvajal program za otroke v naravi in ob konjih. Program izhaja iz pristopa Čuteča pot modrosti, ki otroke vabi k opazovanju svojih občutkov, telesnih odzivov in osebnih moči ter k doživljanju naravnega okolja.</p>
+<p>Otroci so na začetku in na koncu programa izpolnili anonimne vprašalnike. Z njimi so ocenili 12 trditev s petih področij: čustvena pismenost, umirjanje in opora narave, samozaupanje, odnosi in sodelovanje ter odnos do narave.</p>
+<h2>Kaj se je pokazalo</h2>
+<p>Pri vseh 12 trditvah je bila povprečna ocena po programu višja kot pred njim. Največje razlike so se pokazale pri tem, kako znajo otroci povedati, kaj čutijo, kako zaupajo vase in kako opazijo dogajanje v svojem telesu:</p>
+<ul>
+  <li><strong>»Znam povedati, kaj čutim«:</strong> s 2,84 na 3,47 (+0,63),</li>
+  <li><strong>»Verjamem, da lahko premagam izzive«:</strong> s 3,08 na 3,61 (+0,53),</li>
+  <li><strong>»Opazim, kaj se dogaja v mojem telesu«:</strong> s 3,18 na 3,64 (+0,46).</li>
+</ul>
+<p>Pri odnosu do narave in občutku miru ob živalih so bile razlike manjše, a so bile ocene že na začetku zelo visoke (na primer »Ob živalih se počutim bolj mirno«: 3,80 na začetku). Pri štiristopenjski lestvici je zato prostora za dvig manj, kar ne pomeni, da ta področja v programu niso bila pomembna.</p>
+<h3>Primerjava po področjih</h3>
+<table class="art-table">
+  <thead><tr><th>Področje</th><th>Pred</th><th>Po</th><th>Razlika</th></tr></thead>
+  <tbody>
+    <tr><td>Čustvena pismenost</td><td>3,12</td><td>3,59</td><td>+0,47</td></tr>
+    <tr><td>Umirjanje in opora narave</td><td>3,45</td><td>3,68</td><td>+0,22</td></tr>
+    <tr><td>Samozaupanje</td><td>3,15</td><td>3,64</td><td>+0,49</td></tr>
+    <tr><td>Odnosi in sodelovanje</td><td>3,34</td><td>3,61</td><td>+0,27</td></tr>
+    <tr><td>Odnos do narave</td><td>3,68</td><td>3,80</td><td>+0,12</td></tr>
+  </tbody>
+</table>
+<h3>Primerjava vseh 12 trditev</h3>
+<table class="art-table">
+  <thead><tr><th>Trditev</th><th>Pred</th><th>Po</th><th>Razlika</th></tr></thead>
+  <tbody>
+    <tr><td>V1. Opazim, kako se počutim.</td><td>3,35</td><td>3,65</td><td>+0,30</td></tr>
+    <tr><td>V2. Znam povedati, kaj čutim.</td><td>2,84</td><td>3,47</td><td>+0,63</td></tr>
+    <tr><td>V3. Opazim, kaj se dogaja v mojem telesu (npr. napetost, mir).</td><td>3,18</td><td>3,64</td><td>+0,46</td></tr>
+    <tr><td>V4. Ko mi je težko, znam najti način, da se umirim.</td><td>3,08</td><td>3,47</td><td>+0,39</td></tr>
+    <tr><td>V5. Narava mi pomaga, da se počutim bolje.</td><td>3,47</td><td>3,70</td><td>+0,23</td></tr>
+    <tr><td>V6. Ob živalih se počutim bolj mirno.</td><td>3,80</td><td>3,86</td><td>+0,06</td></tr>
+    <tr><td>V7. Verjamem, da lahko premagam izzive.</td><td>3,08</td><td>3,61</td><td>+0,53</td></tr>
+    <tr><td>V8. Pogumno poskusim nove stvari.</td><td>3,22</td><td>3,67</td><td>+0,46</td></tr>
+    <tr><td>V9. V skupini se počutim sprejetega.</td><td>3,32</td><td>3,63</td><td>+0,31</td></tr>
+    <tr><td>V10. Rad/a sodelujem z drugimi.</td><td>3,35</td><td>3,58</td><td>+0,23</td></tr>
+    <tr><td>V11. Zanimivo mi je opazovati živali in rastline.</td><td>3,65</td><td>3,76</td><td>+0,12</td></tr>
+    <tr><td>V12. Pomembno mi je skrbeti za naravo, rastline in živali.</td><td>3,72</td><td>3,84</td><td>+0,12</td></tr>
+  </tbody>
+</table>
+<p class="art-note">Lestvica: 1 – sploh ne drži, 4 – zelo drži. Povprečja so izračunana le iz razvidnih odgovorov, zato se število odgovorov med trditvami nekoliko razlikuje.</p>
+<h2>Kako brati rezultate</h2>
+<p>Avtorji analize poudarjajo, da rezultati nakazujejo spodbuden premik v skupinskih samoocenah otrok. Ker vprašalniki niso bili povezani po posameznih otrocih in ni bilo primerjalne kontrolne skupine, ugotovitve predstavljajo opisno in jih ne razlagajo kot dokaz, da je spremembe povzročil prav program. Analiza tudi pokaže, da se povprečje in delež pozitivnih odgovorov ne gibljeta vedno enako: pri sodelovanju v skupini se je povprečje zvišalo, delež ocen 3 in 4 pa se je nekoliko znižal.</p>
+<p>Prav takšna previdnost je pomembna za razvoj področja. Spremljanje z enostavnimi vprašalniki pred in po programu je dober prvi korak, ki ga zmore vsak center. Naslednji korak so lahko raziskave, ki spremembe spremljajo pri posameznih udeležencih in jih primerjajo s kontrolno skupino.</p>
+<h2>O Zavodu Equiness</h2>
+<p>Equiness je neprofitni zavod z izkušnjami v projektih Erasmus+. Pri svojem delu izhaja iz razumevanja, da smo ljudje del narave in da se lahko skozi opazovanje, sobivanje in stik z živalskim in rastlinskim svetom veliko naučimo o sebi, odnosih in skupnosti. Več o zavodu: <a href="https://www.equiness.eu/" target="_blank" rel="noopener">equiness.eu</a> in <a href="/izvajalci/">profil na equeli.si</a>.</p>
+<p>Ste tudi vi izvedli raziskavo ali spremljali učinke svojega programa? Pišite nam na <a href="mailto:info.equeli@gmail.com">info.equeli@gmail.com</a>, z veseljem jo predstavimo.</p>
+"""
+
 ARTICLES = [
+    dict(slug="nasrcju-otroci-ob-konjih-in-v-naravi", rubric="analize", date="2026-12-10",
+         title="NaSrčJu: kako otroci ocenjujejo sebe pred programom v naravi in ob konjih in po njem",
+         lede="Zavod Equiness je v projektu NaSrčJu z anonimnimi vprašalniki spremljal samooceno 51 otrok. Po programu so bile ocene višje pri vseh 12 trditvah, najbolj pri izražanju čustev in samozaupanju.",
+         body=BODY_NASRCJU),
     dict(slug="terapija-s-pomocjo-konja-v-sloveniji-od-zacetkov-do-danes", rubric="analize", date="2026-12-10",
          title="Terapija s pomočjo konja v Sloveniji: od začetkov do danes",
          lede="Kako so se intervence s pomočjo konja pri nas razvile iz posameznih pobud fizioterapevtov, društev in zavodov v stroko z izobraževanji, registrom in raziskavami, in kje smo danes.",
