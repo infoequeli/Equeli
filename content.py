@@ -233,8 +233,13 @@ BODY_NASRCJU = """
 <p>Rezultati kažejo spodbuden premik: po programu so otroci sebe opisovali bolj samozavestno, bolje so znali ubesediti svoja čustva in bolj pozorno so opazili, kaj se dogaja v njihovem telesu. Prav te veščine so temelj čustvene pismenosti in samouravnavanja, ki ju je program želel krepiti. Visoke ocene pri odnosu do narave in živali že na začetku kažejo, da so otroci v program vstopili z odprtostjo, na kateri je bilo mogoče graditi.</p>
 <p>Zavod Equiness je rezultate predstavil skrbno in pošteno: kot skupinske samoocene otrok, brez pretiravanja o vzrokih. Prav tak pristop krepi zaupanje v naše področje. Hkrati je to lep zgled, kako lahko vsak center z enostavnimi vprašalniki pred programom in po njem spremlja, kaj se pri udeležencih spreminja, in na tem gradi naprej.</p>
 <h2>O Zavodu Equiness</h2>
-<p>Equiness je neprofitni zavod z izkušnjami v projektih Erasmus+. Pri svojem delu izhaja iz razumevanja, da smo ljudje del narave in da se lahko skozi opazovanje, sobivanje in stik z živalskim in rastlinskim svetom veliko naučimo o sebi, odnosih in skupnosti. Več o zavodu: <a href="https://www.equiness.eu/" target="_blank" rel="noopener">equiness.eu</a> in <a href="/izvajalci/">profil na equeli.si</a>.</p>
+<p>Equiness je neprofitni zavod z izkušnjami v projektih LAS in projektih, ki jih podpirajo zasebne fundacije. Pri svojem delu izhaja iz razumevanja, da smo ljudje del narave in da se lahko skozi opazovanje, sobivanje in stik z živalskim in rastlinskim svetom veliko naučimo o sebi, odnosih in skupnosti. Več o zavodu: <a href="https://www.equiness.eu/" target="_blank" rel="noopener">equiness.eu</a> in <a href="/izvajalci/">profil na equeli.si</a>.</p>
 <p>Ste tudi vi izvedli raziskavo ali spremljali učinke svojega programa? Pišite nam na <a href="mailto:info.equeli@gmail.com">info.equeli@gmail.com</a>, z veseljem jo predstavimo.</p>
+<div class="art-funding">
+  <p>Projekt je podprt s sredstvi Evropske unije in se izvaja v okviru Strateškega načrta skupne kmetijske politike 2023–2027 za Slovenijo.</p>
+  <img src="/assets/img/nasrcju/eu-skp.jpg" alt="Sofinancira Evropska unija · Republika Slovenija · Skupna kmetijska politika" width="1688" height="166" loading="lazy">
+  <img src="/assets/img/nasrcju/leader.png" alt="LEADER – Lokalni razvoj, ki ga vodi skupnost" width="1755" height="460" loading="lazy">
+</div>
 """
 
 ARTICLES = [
@@ -525,6 +530,11 @@ def shown_centers():
 # vir     = "potrjeno" (potrdili obe strani) | "center" (navedel center) | "javno" (javni vir, npr. spletna stran ustanove)
 # porocilo = (neobvezno) povezava do javnega poročila o skupnem programu; prikaže se le, če obstaja
 PARTNERSHIPS = [
+    # Zavod Equiness – navedla Sara Grahelj po e-pošti (10. 12. 2026) za objavo v mreži
+    dict(center="Zavod Equiness", partner="OŠ Bršljin", kraj="Novo mesto", regija="Jugovzhodna Slovenija", vrsta="Šola", kaj="Sodelovanje s šolo", vir="center"),
+    dict(center="Zavod Equiness", partner="OŠ Loka Črnomelj", kraj="Črnomelj", regija="Jugovzhodna Slovenija", vrsta="Šola", kaj="Sodelovanje s šolo", vir="center"),
+    dict(center="Zavod Equiness", partner="Belokranjski domovi za starejše", kraj="Bela krajina", regija="Jugovzhodna Slovenija", vrsta="Zavod", kaj="Sodelovanje z domovi za starejše", vir="center"),
+    dict(center="Zavod Equiness", partner="Kempler Institut", kraj="Nizozemska", regija="Tujina", vrsta="Drugo", kaj="Mednarodno sodelovanje", vir="center"),
     # Iz javnih virov (19. 11. 2026) – v potrditev poslano centrom po e-pošti; vir_url = kje je sodelovanje objavljeno.
     # Rock Ranč – navedla Živa Logar v obrazcu (22. 11. 2026), objava potrjena
     dict(center="Zavedno delo s konji, Rock Ranč", partner="Strokovni center Kranj", kraj="Kranj", regija="Gorenjska", vrsta="Zavod", kaj="Projekt aktivnosti s pomočjo konj za mladostnike (2026), načrtujejo nadaljevanje", vir="potrjeno", vir_url="https://vzkranj.splet.arnes.si/2026/08/02/rock-ranc/"),
@@ -574,6 +584,9 @@ COORDS = {
     "Športno-terapevtski klub Pegasus": (45.9980, 14.9290),
     "Konjeniški center AMAY": (46.2630, 15.1780),
     "Zavod Equiness": (45.6370, 15.3020),
+    "OŠ Bršljin": (45.8150, 15.1520),
+    "OŠ Loka Črnomelj": (45.5730, 15.1880),
+    "Belokranjski domovi za starejše": (45.5790, 15.1950),
     "LIAN – aktivnosti s konji, Andreja Zega": (45.8870, 13.9080),
     "Ljudska univerza Ajdovščina": (45.8860, 13.9050),
     "DS Camping Banjšice": (46.0350, 13.7000),

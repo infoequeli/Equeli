@@ -1361,3 +1361,6 @@ footer .logo-sub{display:none!important}footer .logo{margin-bottom:6px}
 .art-note{font-size:14px;color:#62666A}
 @media(max-width:600px){.art-table{font-size:14px}.art-table th,.art-table td{padding:8px 6px}}
 .art-stats b{white-space:nowrap;font-size:28px}
+.art-funding{margin-top:40px;padding-top:24px;border-top:1px solid #EAE6DF;font-size:14px;color:#62666A}
+.art-funding img{display:block;width:100%;max-width:560px;height:auto;margin:14px 0}
+.art-funding img+img{max-width:220px}
