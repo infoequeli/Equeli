@@ -189,7 +189,7 @@ BODY_NASRCJU = """
   <div><b>84,9 % → 94,0 %</b><span>delež odgovorov »precej drži« ali »zelo drži«</span></div>
 </div>
 <h2>O projektu</h2>
-<p>Zavod Equiness iz Jugorja pri Metliki je v okviru projekta NaSrčJu, ki ga je podprla lokalna akcijska skupina (LAS), izvajal program za otroke v naravi in ob konjih. Program izhaja iz pristopa Čuteča pot modrosti, ki otroke vabi k opazovanju svojih občutkov, telesnih odzivov in osebnih moči ter k doživljanju naravnega okolja.</p>
+<p>Zavod Equiness iz Jugorja pri Metliki je v okviru projekta NaSrčJu, ki ga je podprla lokalna akcijska skupina (LAS), izvajal program za otroke v naravi. Program izhaja iz pristopa Čuteča pot modrosti, ki otroke vabi k opazovanju svojih občutkov, telesnih odzivov in osebnih moči ter k doživljanju naravnega okolja.</p>
 <p>Otroci so na začetku in na koncu programa izpolnili anonimne vprašalnike. Z njimi so ocenili 12 trditev s petih področij: čustvena pismenost, umirjanje in opora narave, samozaupanje, odnosi in sodelovanje ter odnos do narave.</p>
 <h2>Kaj se je pokazalo</h2>
 <p>Pri vseh 12 trditvah je bila povprečna ocena po programu višja kot pred njim. Največje razlike so se pokazale pri tem, kako znajo otroci povedati, kaj čutijo, kako zaupajo vase in kako opazijo dogajanje v svojem telesu:</p>
@@ -239,7 +239,7 @@ BODY_NASRCJU = """
 
 ARTICLES = [
     dict(slug="nasrcju-otroci-ob-konjih-in-v-naravi", rubric="analize", date="2026-12-10",
-         title="NaSrčJu: kako otroci ocenjujejo sebe pred programom v naravi in ob konjih in po njem",
+         title="NaSrčJu: kako so otroci ocenili sebe pred programom v naravi in po njem",
          lede="Zavod Equiness je v projektu NaSrčJu z anonimnimi vprašalniki spremljal samooceno 51 otrok. Po programu so bile ocene višje pri vseh 12 trditvah, najbolj pri izražanju čustev in samozaupanju.",
          body=BODY_NASRCJU),
     dict(slug="terapija-s-pomocjo-konja-v-sloveniji-od-zacetkov-do-danes", rubric="analize", date="2026-12-10",
