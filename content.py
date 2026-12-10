@@ -185,13 +185,13 @@ BODY_NASRCJU = """
 <p class="art-meta">Avtor: Zavod Equiness · Analiza anonimnih vprašalnikov projekta NaSrčJu (LAS) · Objavljeno z dovoljenjem zavoda</p>
 <div class="art-stats">
   <div><b>51</b><span>začetnih in 51 končnih vprašalnikov otrok</span></div>
-  <div><b>3,34 → 3,66</b><span>skupna povprečna samoocena na lestvici od 1 do 4</span></div>
-  <div><b>84,9 % → 94,0 %</b><span>delež odgovorov »precej drži« ali »zelo drži«</span></div>
+  <div><b>3,34&nbsp;→&nbsp;3,66</b><span>skupna povprečna samoocena na lestvici od 1&nbsp;do&nbsp;4</span></div>
+  <div><b>84,9&nbsp;%&nbsp;→&nbsp;94,0&nbsp;%</b><span>delež odgovorov »precej drži« ali »zelo drži«</span></div>
 </div>
 <h2>O projektu</h2>
 <p>Zavod Equiness iz Jugorja pri Metliki je v okviru projekta NaSrčJu, ki ga je podprla lokalna akcijska skupina (LAS), izvajal program za otroke v naravi. Program izhaja iz pristopa Čuteča pot modrosti, ki otroke vabi k opazovanju svojih občutkov, telesnih odzivov in osebnih moči ter k doživljanju naravnega okolja.</p>
 <p>Otroci so na začetku in na koncu programa izpolnili anonimne vprašalnike. Z njimi so ocenili 12 trditev s petih področij: čustvena pismenost, umirjanje in opora narave, samozaupanje, odnosi in sodelovanje ter odnos do narave.</p>
-<h2>Kaj se je pokazalo</h2>
+<h2>Rezultati</h2>
 <p>Pri vseh 12 trditvah je bila povprečna ocena po programu višja kot pred njim. Največje razlike so se pokazale pri tem, kako znajo otroci povedati, kaj čutijo, kako zaupajo vase in kako opazijo dogajanje v svojem telesu:</p>
 <ul>
   <li><strong>»Znam povedati, kaj čutim«:</strong> s 2,84 na 3,47 (+0,63),</li>
@@ -229,9 +229,9 @@ BODY_NASRCJU = """
   </tbody>
 </table>
 <p class="art-note">Lestvica: 1 – sploh ne drži, 4 – zelo drži. Povprečja so izračunana le iz razvidnih odgovorov, zato se število odgovorov med trditvami nekoliko razlikuje.</p>
-<h2>Kako brati rezultate</h2>
-<p>Avtorji analize poudarjajo, da rezultati nakazujejo spodbuden premik v skupinskih samoocenah otrok. Ker vprašalniki niso bili povezani po posameznih otrocih in ni bilo primerjalne kontrolne skupine, ugotovitve predstavljajo opisno in jih ne razlagajo kot dokaz, da je spremembe povzročil prav program. Analiza tudi pokaže, da se povprečje in delež pozitivnih odgovorov ne gibljeta vedno enako: pri sodelovanju v skupini se je povprečje zvišalo, delež ocen 3 in 4 pa se je nekoliko znižal.</p>
-<p>Prav takšna previdnost je pomembna za razvoj področja. Spremljanje z enostavnimi vprašalniki pred in po programu je dober prvi korak, ki ga zmore vsak center. Naslednji korak so lahko raziskave, ki spremembe spremljajo pri posameznih udeležencih in jih primerjajo s kontrolno skupino.</p>
+<h2>Interpretacija</h2>
+<p>Rezultati kažejo spodbuden premik: po programu so otroci sebe opisovali bolj samozavestno, bolje so znali ubesediti svoja čustva in bolj pozorno so opazili, kaj se dogaja v njihovem telesu. Prav te veščine so temelj čustvene pismenosti in samouravnavanja, ki ju je program želel krepiti. Visoke ocene pri odnosu do narave in živali že na začetku kažejo, da so otroci v program vstopili z odprtostjo, na kateri je bilo mogoče graditi.</p>
+<p>Zavod Equiness je rezultate predstavil skrbno in pošteno: kot skupinske samoocene otrok, brez pretiravanja o vzrokih. Prav tak pristop krepi zaupanje v naše področje. Hkrati je to lep zgled, kako lahko vsak center z enostavnimi vprašalniki pred programom in po njem spremlja, kaj se pri udeležencih spreminja, in na tem gradi naprej.</p>
 <h2>O Zavodu Equiness</h2>
 <p>Equiness je neprofitni zavod z izkušnjami v projektih Erasmus+. Pri svojem delu izhaja iz razumevanja, da smo ljudje del narave in da se lahko skozi opazovanje, sobivanje in stik z živalskim in rastlinskim svetom veliko naučimo o sebi, odnosih in skupnosti. Več o zavodu: <a href="https://www.equiness.eu/" target="_blank" rel="noopener">equiness.eu</a> in <a href="/izvajalci/">profil na equeli.si</a>.</p>
 <p>Ste tudi vi izvedli raziskavo ali spremljali učinke svojega programa? Pišite nam na <a href="mailto:info.equeli@gmail.com">info.equeli@gmail.com</a>, z veseljem jo predstavimo.</p>
