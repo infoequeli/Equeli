@@ -509,7 +509,7 @@ CENTERS = [
     dict(name="Sonček – Primorsko društvo za cerebralno paralizo", place="Nova Gorica", region=["Goriška"], group="organizator", offer=["H"],
          who="Člani društva; hipoterapija v Brjah", team="", horses="", url="https://www.soncek.org/drustva/", reg=""),
     dict(name="Sonček – Notranjsko društvo za cerebralno paralizo", place="Slavinje", region=["Primorsko-notranjska"], group="organizator", offer=["H", "J"],
-         who="Člani društva; Brinje pri Vipavi", team="", horses="", url="https://www.soncek.org/drustva/", reg=""),
+         who="Hipoterapija za člane društva pri Zavodu Hipo Team v Brjah pri Ajdovščini", team="", horses="", url="https://www.soncek.org/drustva/", reg=""),
     dict(name="Sonček – Društvo za cerebralno paralizo Dolenjske in Bele krajine", place="Novo mesto", region=["Jugovzhodna Slovenija"], group="organizator", offer=["H", "J"],
          who="Člani društva", team="", horses="", url="https://www.soncek.org/drustva/", reg=""),
     dict(name="Društvo za cerebralno paralizo Ponikve", place="Videm-Dobrepolje", region=["Osrednjeslovenska"], group="organizator", offer=["H"],
