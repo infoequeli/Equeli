@@ -1360,4 +1360,4 @@ footer .logo-sub{display:none!important}footer .logo{margin-bottom:6px}
 .art-table td:not(:first-child),.art-table th:not(:first-child){text-align:right;white-space:nowrap}
 .art-note{font-size:14px;color:#62666A}
 @media(max-width:600px){.art-table{font-size:14px}.art-table th,.art-table td{padding:8px 6px}}
-.art-stats b{white-space:nowrap;font-size:clamp(22px,5.2vw,32px)}
+.art-stats b{white-space:nowrap;font-size:28px}

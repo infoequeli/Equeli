@@ -186,7 +186,7 @@ BODY_NASRCJU = """
 <div class="art-stats">
   <div><b>51</b><span>začetnih in 51 končnih vprašalnikov otrok</span></div>
   <div><b>3,34&nbsp;→&nbsp;3,66</b><span>skupna povprečna samoocena na lestvici od 1&nbsp;do&nbsp;4</span></div>
-  <div><b>84,9&nbsp;%&nbsp;→&nbsp;94,0&nbsp;%</b><span>delež odgovorov »precej drži« ali »zelo drži«</span></div>
+  <div><b>85&nbsp;%&nbsp;→&nbsp;94&nbsp;%</b><span>delež odgovorov »precej drži« ali »zelo drži« (84,9 % → 94,0 %)</span></div>
 </div>
 <h2>O projektu</h2>
 <p>Zavod Equiness iz Jugorja pri Metliki je v okviru projekta NaSrčJu, ki ga je podprla lokalna akcijska skupina (LAS), izvajal program za otroke v naravi. Program izhaja iz pristopa Čuteča pot modrosti, ki otroke vabi k opazovanju svojih občutkov, telesnih odzivov in osebnih moči ter k doživljanju naravnega okolja.</p>
