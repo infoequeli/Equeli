@@ -363,7 +363,7 @@ CENTERS = [
          url="https://www.skatlica.si/", reg=""),
     dict(name="Zavod Equiness", place="Jugorje pri Metliki", region=["Jugovzhodna Slovenija"], group="register", offer=["T", "A"],
          who="Otroci, mladostniki, odrasli in starejši, šolske in vrtčevske skupine ter uporabniki zavodov; individualno, v manjših skupinah ali za razrede",
-         programs="Terapija s pomočjo konja in aktivnosti s konji. Cena po dogovoru.",
+         programs="Terapija s pomočjo konja in aktivnosti s konji.",
          team="Sara Grahelj, vodja zavoda in programov: mag. inž. zootehnike, v izobraževanju iz geštalt terapije", horses="7",
          space="Zunanja jahalnica ali ograda, dostop za invalidski voziček, sanitarije, parkirišče",
          url="https://www.equiness.eu/", reg="", confirmed=True),
