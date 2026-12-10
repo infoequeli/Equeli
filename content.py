@@ -534,6 +534,8 @@ PARTNERSHIPS = [
     dict(center="Zavod Equiness", partner="OŠ Bršljin", kraj="Novo mesto", regija="Jugovzhodna Slovenija", vrsta="Šola", kaj="Sodelovanje s šolo", vir="center"),
     dict(center="Zavod Equiness", partner="OŠ Loka Črnomelj", kraj="Črnomelj", regija="Jugovzhodna Slovenija", vrsta="Šola", kaj="Sodelovanje s šolo", vir="center"),
     dict(center="Zavod Equiness", partner="Belokranjski domovi za starejše", kraj="Bela krajina", regija="Jugovzhodna Slovenija", vrsta="Zavod", kaj="Sodelovanje z domovi za starejše", vir="center"),
+    dict(center="Zavod Equiness", partner="Zavod Zajčja luknja", kraj="", regija="", vrsta="Zavod", kaj="Sodelovanje z zavodom", vir="center"),
+    dict(center="Zavod Equiness", partner="Zavetje narave", kraj="", regija="", vrsta="Drugo", kaj="Sodelovanje", vir="center"),
     dict(center="Zavod Equiness", partner="Kempler Institut", kraj="Nizozemska", regija="Tujina", vrsta="Drugo", kaj="Mednarodno sodelovanje", vir="center"),
     # Iz javnih virov (19. 11. 2026) – v potrditev poslano centrom po e-pošti; vir_url = kje je sodelovanje objavljeno.
     # Rock Ranč – navedla Živa Logar v obrazcu (22. 11. 2026), objava potrjena

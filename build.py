@@ -526,7 +526,7 @@ def network_section():
             centers = "".join(f'<li><span class="nw-c">{icon("link")}{_clink(p["center"])}</span><span class="nw-k">{e(p["kaj"])}</span>' + (f' <a class="nw-r" href="{p["porocilo"]}">Poročilo</a>' if p.get("porocilo") else '') + (f' <a class="nw-r" href="{p["vir_url"]}" target="_blank" rel="noopener">Vir ↗</a>' if p.get("vir_url") else '') + '</li>' for p in ps)
             _pu = PARTNER_URLS.get(pn)
             _pn = f'<a href="{_pu}" target="_blank" rel="noopener">{e(pn)} ↗</a>' if _pu else e(pn)
-            items += f'<div class="nw-i" data-r="{e(ps[0]["regija"])}" data-t="{tk}"><div class="nw-h"><b>{_pn}</b><span>{icon("pin")}{e(ps[0]["kraj"])} · {e(ps[0]["regija"])}</span></div><ul>{centers}</ul></div>'
+            items += f'<div class="nw-i" data-r="{e(ps[0]["regija"])}" data-t="{tk}"><div class="nw-h"><b>{_pn}</b><span>{(icon("pin") + e(" · ".join(x for x in (ps[0]["kraj"], ps[0]["regija"]) if x))) if (ps[0]["kraj"] or ps[0]["regija"]) else ""}</span></div><ul>{centers}</ul></div>'
         groups += f'<div class="nw-type" data-t="{tk}"><h3>{tl}</h3><div class="nw-items">{items}</div></div>'
     if not rows:
         groups = '<p class="lede">Sodelovanja zapisujemo sproti.</p>'
