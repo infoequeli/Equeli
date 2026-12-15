@@ -417,7 +417,7 @@ CENTERS = [
     dict(name="Posestvo Jurečič – terapije s konji", place="Ljubljana", region=["Osrednjeslovenska"], group="register", offer=["S"],
          who="Čustvene in vedenjske težave", team="Nastja Krajšek, psihoterapevtske znanosti", horses="4",
          url="", reg=REG + "nastja-krajsek/"),
-    dict(name="Terapija s pomočjo konja – Elizabeta Fijavž", place="Škale (Velenje)", region=["Savinjska"], group="register", offer=["T", "P"],
+    dict(name="Terapija s pomočjo konja – Elizabeta Fijavž", place="Štala Glinšek, Škale 35a, Velenje", region=["Savinjska"], group="register", offer=["T", "P"],
          who="Otroci in mladostniki s posebnimi potrebami (vse kategorije); individualno",
          programs="Terapija s pomočjo konja (30 minut, individualno): čiščenje konja, vodenje in jahanje z individualno prilagojenimi vajami za dosego zastavljenih ciljev. Cena 30 € za 30 minut.",
          team="Elizabeta Fijavž, specialna pedagoginja in terapevtka s pomočjo konja; članica društva ZIKS", horses="1",
@@ -573,6 +573,7 @@ PARTNERSHIPS = [
 # Približna lega po kraju (lat, lng). Ključ = ime centra iz CENTERS ali ime partnerja iz PARTNERSHIPS.
 # Nov center ali partner brez koordinat se na zemljevidu ne pokaže (v seznamu pa je).
 COORDS = {
+    "Terapija s pomočjo konja – Elizabeta Fijavž": (46.3880, 15.1000),
     "CUDV Dobrna": (46.3366, 15.2264),
     "CUDV Draga": (45.9612, 14.5282),
     "CIRIUS Vipava": (45.8466, 13.9620),
