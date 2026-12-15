@@ -180,6 +180,12 @@ GUIDE_ICONS = {"avtizem": "grid", "gibalne-tezave": "move", "adhd": "target", "m
 
 
 # Žive številke: izračunane iz centrov, ki so potrdili sodelovanje (confirmed=True v content.py).
+_SLO = str.maketrans({"č": "c~", "ć": "c~", "š": "s~", "ž": "z~", "đ": "d~", "Č": "c~", "Ć": "c~", "Š": "s~", "Ž": "z~", "Đ": "d~"})
+def slo_key(s):
+    """Abecedni vrstni red po slovenski abecedi (C < Č, S < Š, Z < Ž), brez narekovajev na začetku."""
+    return s.lstrip('»«"„“ ').lower().translate(_SLO)
+
+
 SHOWN = [c for c in CENTERS if c.get("confirmed")]
 N_SHOWN = len(SHOWN)
 SHOWN_REGIONS = [(r, sum(1 for c in SHOWN if r in c["region"])) for r, _ in REGIONS]
@@ -329,7 +335,7 @@ def project_groups():
 
 
 def center_cards(items):
-    return '<div class="centers">' + "".join(center_card(c) for c in items) + '</div>'
+    return '<div class="centers">' + "".join(center_card(c) for c in sorted(items, key=lambda c: slo_key(c["name"]))) + '</div>'
 
 
 
@@ -516,13 +522,13 @@ def network_section():
             partners.append(p["partner"])
     groups, chips = "", ""
     for tk, tl in NET_TYPES:
-        pl = sorted([pn for pn in partners if net_type(next(p for p in rows if p["partner"] == pn)) == tk], key=lambda pn: (reg_names.index(next(p for p in rows if p["partner"] == pn)["regija"]) if next(p for p in rows if p["partner"] == pn)["regija"] in reg_names else 99, pn))
+        pl = sorted([pn for pn in partners if net_type(next(p for p in rows if p["partner"] == pn)) == tk], key=slo_key)
         if not pl:
             continue
         chips += f'<button type="button" class="cf-chip" aria-pressed="false" data-t="{tk}">{tl} <span class="nw-cnt">{len(pl)}</span></button>'
         items = ""
         for pn in pl:
-            ps = [p for p in rows if p["partner"] == pn]
+            ps = sorted([p for p in rows if p["partner"] == pn], key=lambda p: slo_key(p["center"]))
             centers = "".join(f'<li><span class="nw-c">{icon("link")}{_clink(p["center"])}</span><span class="nw-k">{e(p["kaj"])}</span>' + (f' <a class="nw-r" href="{p["porocilo"]}">Poročilo</a>' if p.get("porocilo") else '') + (f' <a class="nw-r" href="{p["vir_url"]}" target="_blank" rel="noopener">Vir ↗</a>' if p.get("vir_url") else '') + '</li>' for p in ps)
             _pu = PARTNER_URLS.get(pn)
             _pn = f'<a href="{_pu}" target="_blank" rel="noopener">{e(pn)} ↗</a>' if _pu else e(pn)
@@ -1062,13 +1068,14 @@ def library_block():
     for ti, (theme, items) in enumerate(LIBRARY):
         for auth, title, src, doi, kind, where, year, head, summ in items:
             txt = " ".join([theme, head, summ, where, auth, title, kind, str(year)])
-            cards.append(
+            cards.append((slo_key(auth),
                 f'<li class="lib-card" data-country="{e(where.split(",")[0])}" data-topic="{ti}" data-kind="{KIND_GROUP.get(kind, "drugo")}" data-text="{e(txt)}">'
                 f'<div class="lib-meta"><span>{e(where)} · {year}</span></div>'
                 f'<b>{e(head)}</b><p>{e(summ)}</p>'
                 f'<div class="lib-foot">'
                 f'<details class="lib-src"><summary>Vir</summary><span>{e(auth)}. {e(title)}. <i>{e(src)}</i>. '
-                f'<a href="https://doi.org/{doi}" rel="noopener" target="_blank">doi.org/{doi}</a></span></details></div></li>')
+                f'<a href="https://doi.org/{doi}" rel="noopener" target="_blank">doi.org/{doi}</a></span></details></div></li>'))
+    cards = [c for _, c in sorted(cards, key=lambda x: x[0])]
     topics = '<button type="button" class="cf-chip" aria-pressed="true" data-topic="">Vse teme</button>' + "".join(
         f'<button type="button" class="cf-chip" aria-pressed="false" data-topic="{i}">{e(t)}</button>' for i, (t, _) in enumerate(LIBRARY))
     from collections import Counter
