@@ -496,8 +496,12 @@ CENTERS = [
     dict(name="Posestvo Marsilea", place="Pacinje, Dornava", region=["Podravska"], group="drugi", offer=["J"],
          who="Terapevtsko jahanje, tudi za člane društva Sonček Ptuj–Ormož", team="", horses="",
          url="https://spc-cid.si/posestvo-marsilea/", reg=""),
-    dict(name="Konjeniško-terapevtski zavod KONI", place="Ravne na Koroškem", region=["Koroška"], group="drugi", offer=["A"],
-         who="Konjeniške aktivnosti", team="", horses="", url=KZS + "konjeniski-center-lava-2/", reg=""),
+    dict(name="Konjeniško-terapevtski zavod KONI", place="Šentjanž pri Dravogradu", region=["Koroška"], group="register", offer=["T", "S", "J", "A"],
+         who="Otroci, mladostniki, odrasli, starejši ter šolske in vrtčevske skupine; individualno, v manjših skupinah in za razrede",
+         programs="Terapije in aktivnosti s konji, ki spodbujajo razvoj socialnih veščin, pozitivne samopodobe, samozavesti in sposobnosti odločanja. Coaching s konji za odrasle, programi za pare in družine ter izkustveni programi za skupine, namenjeni krepitvi zaupanja, komunikacije in sodelovanja. Cena po dogovoru glede na obliko izvajanja.",
+         team="Laura Polajner, psihologinja, terapevtka s pomočjo konja in inštruktorica jahanja; vodja programov",
+         horses="", space="Zunanja jahalnica ali ograda, dostop za invalidski voziček, sanitarije, parkirišče",
+         url="", reg="", confirmed=True),
     # --- društva, ki programe organizirajo ---
     dict(name="Sonček – Mariborsko društvo za cerebralno paralizo", place="Maribor", region=["Podravska"], group="organizator", offer=["J", "H"],
          who="Člani društva; terapevtsko jahanje na partnerskih lokacijah", team="", horses="", url="https://www.soncek.org/drustva/", reg=""),
@@ -573,6 +577,7 @@ PARTNERSHIPS = [
 # Približna lega po kraju (lat, lng). Ključ = ime centra iz CENTERS ali ime partnerja iz PARTNERSHIPS.
 # Nov center ali partner brez koordinat se na zemljevidu ne pokaže (v seznamu pa je).
 COORDS = {
+    "Konjeniško-terapevtski zavod KONI": (46.5650, 15.0230),
     "Terapija s pomočjo konja – Elizabeta Fijavž": (46.3880, 15.1000),
     "CUDV Dobrna": (46.3366, 15.2264),
     "CUDV Draga": (45.9612, 14.5282),
