@@ -1575,3 +1575,15 @@ a.cv-pill:hover{background:var(--blue-100);text-decoration:none}
 .nw-chips .cf-chip[data-t="zdrav"]::before{background:#8fb6dc}
 .nw-chips .cf-chip[data-t="drustvo"]::before{background:#d8bb8f}
 .nw-chips .cf-chip[data-t="drugo"]::before{background:#b3a8d8}
+/* mreža: zamenjava v isti celici – višina se prilagodi, nič ni odrezano */
+.nw-items .nw-i{display:flex;flex-direction:column;gap:12px;min-height:0}
+.nw-i .nw-h{height:auto;gap:8px}
+.nw-swap{display:grid;flex:1}
+.nw-front,.nw-swap .nw-back{grid-area:1/1}
+.nw-front{display:flex;flex-direction:column;gap:14px;justify-content:space-between;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.9,.2,1)}
+.nw-i .nw-pl,.nw-i .nw-n{transition:none;opacity:1;transform:none}
+.nw-i:hover .nw-pl,.nw-i:hover .nw-n,.nw-i:focus-visible .nw-pl,.nw-i:focus-visible .nw-n,.nw-i.open .nw-pl,.nw-i.open .nw-n{opacity:1;transform:none}
+.nw-i:hover .nw-front,.nw-i:focus-visible .nw-front,.nw-i.open .nw-front{opacity:0;transform:translateY(-8px)}
+.nw-swap .nw-back{position:static;inset:auto;max-height:none;padding:0;align-self:start}
+.nw-n{margin-top:0}
+.nw-pl .ic{width:14px;height:14px;vertical-align:-2px;margin-right:4px}.nw-pl{font-size:13.5px;color:var(--muted,#62666A)}
