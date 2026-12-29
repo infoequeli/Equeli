@@ -1563,12 +1563,15 @@ a.cv-pill:hover{background:var(--blue-100);text-decoration:none}
 .nw-items .nw-i{transform:none}
 .nw-items .nw-i:hover{transform:translateY(-3px)}
 @media (prefers-reduced-motion:reduce){.nw-back,.nw-i .nw-pl,.nw-i .nw-n{transition:none}}
-/* vsaka ustanova svoj odtenek */
-.nw-items .nw-i:nth-child(8n+1){--nb:#e4f1ee;--nb2:#cfe7e1;--na:#2f6f69}
-.nw-items .nw-i:nth-child(8n+2){--nb:#e9f1e3;--nb2:#d7e7cd;--na:#4f7a3f}
-.nw-items .nw-i:nth-child(8n+3){--nb:#e4eef7;--nb2:#cfe0ef;--na:#3a6889}
-.nw-items .nw-i:nth-child(8n+4){--nb:#f5eee4;--nb2:#ebdcc7;--na:#86663c}
-.nw-items .nw-i:nth-child(8n+5){--nb:#eeebf5;--nb2:#ddd8ec;--na:#5c5288}
-.nw-items .nw-i:nth-child(8n+6){--nb:#e2f2f2;--nb2:#c9e6e6;--na:#2d6b6e}
-.nw-items .nw-i:nth-child(8n+7){--nb:#f3efe9;--nb2:#e6ddd1;--na:#6f5f4a}
-.nw-items .nw-i:nth-child(8n+8){--nb:#eaf3ea;--nb2:#d3e8d4;--na:#3f7a52}
+/* barva po vrsti ustanove */
+.nw-items .nw-i[data-t="sola"]{--nb:#e4f1ee;--nb2:#cfe7e1;--na:#2f6f69}
+.nw-items .nw-i[data-t="zavod"]{--nb:#e9f1e3;--nb2:#d7e7cd;--na:#4f7a3f}
+.nw-items .nw-i[data-t="zdrav"]{--nb:#e4eef7;--nb2:#cfe0ef;--na:#3a6889}
+.nw-items .nw-i[data-t="drustvo"]{--nb:#f5eee4;--nb2:#ebdcc7;--na:#86663c}
+.nw-items .nw-i[data-t="drugo"]{--nb:#eeebf5;--nb2:#ddd8ec;--na:#5c5288}
+.nw-chips .cf-chip[data-t="sola"]::before,.nw-chips .cf-chip[data-t="zavod"]::before,.nw-chips .cf-chip[data-t="zdrav"]::before,.nw-chips .cf-chip[data-t="drustvo"]::before,.nw-chips .cf-chip[data-t="drugo"]::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
+.nw-chips .cf-chip[data-t="sola"]::before{background:#8cc4b9}
+.nw-chips .cf-chip[data-t="zavod"]::before{background:#a6c98f}
+.nw-chips .cf-chip[data-t="zdrav"]::before{background:#8fb6dc}
+.nw-chips .cf-chip[data-t="drustvo"]::before{background:#d8bb8f}
+.nw-chips .cf-chip[data-t="drugo"]::before{background:#b3a8d8}
