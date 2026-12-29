@@ -1461,3 +1461,21 @@ a.cv-pill:hover{background:var(--blue-100);text-decoration:none}
 .center.c2.pub .cv-pill{background:#fff}
 @media (prefers-reduced-motion:reduce){.c2-more{animation:none}}
 .center.c2 .otag.h,.center.c2.pub .otag.h{background:var(--blue-ink);color:#fff}
+/* === kartice centrov v4: barvna glava, brez črk in animacij === */
+.centers{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;align-items:stretch}
+.center.c4{padding:0;gap:0;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:#fff;border:1px solid var(--line);min-height:0;transition:box-shadow .3s,border-color .3s,transform .3s}
+.center.c4:hover{box-shadow:0 14px 36px rgba(23,36,38,.08);border-color:var(--blue-100);transform:translateY(-2px)}
+.c4-top{background:var(--blue-50);padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.c4-kind{align-self:flex-start;font:600 11.5px/1 var(--f-body);color:var(--blue-ink);background:#fff;border-radius:999px;padding:5px 9px}
+.center.c4 h3{margin:4px 0 0;font:600 18px/1.25 var(--f-head);letter-spacing:-.01em;color:var(--text);min-height:0}
+.c4-place{display:flex;align-items:center;gap:6px;margin:0;font-size:13.5px;color:var(--muted,#62666A)}
+.c4-place .ic{width:15px;height:15px;flex:none}
+.c4-body{display:flex;flex-direction:column;gap:12px;padding:16px 20px 18px;flex:1}
+.center.c4 .otags{max-height:none}
+.center.c4 .center-links{margin-top:auto}
+/* javni zavodi: temna glava */
+.center.c4.pub .c4-top{background:var(--blue-ink)}
+.center.c4.pub h3{color:#fff}
+.center.c4.pub .c4-place{color:rgba(255,255,255,.82)}
+.center.c4.pub .c4-kind{background:rgba(255,255,255,.16);color:#fff}
+.center.c4.spot{animation:spot 1.8s ease-out}

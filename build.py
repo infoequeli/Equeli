@@ -299,16 +299,12 @@ def center_card(c):
     if _pr:
         pills += f'<a class="cv-pill cv-proj" href="/za-podpornike/#priloznosti">{icon("heart")}Odprt projekt</a>'
     pub = c["group"] == "javni"
-    cid = "c-" + re.sub(r"[^a-z0-9]+", "-", c["name"].lower()).strip("-")
-    return (f'<article class="center c2{" pub" if pub else ""}" data-offer="{" ".join(c["offer"])}" data-region="{"|".join(c["region"])}" data-name="{e((c["name"] + " " + meta).lower())}">'
-            f'<h3 class="c2-h"><button type="button" class="c2-head" aria-expanded="false" aria-controls="{cid}">'
-            f'<span class="cv-mono" aria-hidden="true">{e(_mono(c["name"]))}</span>'
-            f'<span class="c2-t"><span class="c2-n">{e(c["name"])}</span><span class="c2-m">{e(meta)}</span></span>'
-            f'<span class="c2-chev" aria-hidden="true"></span></button></h3>'
-            f'<div class="otags">{tags}</div>'
-            f'<div class="c2-more" id="{cid}" hidden><p class="c2-kind">{kind}</p>'
+    return (f'<article class="center c4{" pub" if pub else ""}" data-offer="{" ".join(c["offer"])}" data-region="{"|".join(c["region"])}" data-name="{e((c["name"] + " " + meta).lower())}">'
+            f'<div class="c4-top"><span class="c4-kind">{kind}</span><h3>{e(c["name"])}</h3><p class="c4-place">{icon("pin")}{e(meta)}</p></div>'
+            f'<div class="c4-body"><div class="otags">{tags}</div>'
             + (f'<div class="cv-pills">{pills}</div>' if pills else "") +
-            f'<ul class="center-facts">{facts}</ul><div class="center-links">{links}</div></div></article>')
+            f'{who}<details class="center-more"><summary>Več o centru</summary><ul class="center-facts">{facts}</ul></details>'
+            f'<div class="center-links">{links}</div></div></article>')
 
 
 _COVERS = 6
