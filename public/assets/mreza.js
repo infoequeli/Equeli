@@ -46,3 +46,18 @@
   if (all) all.addEventListener('click', function () { region = null; apply(); });
   q.addEventListener('input', apply);
 })();
+
+/* kartice mreže: na zaslonih na dotik se sodelovanje pokaže ob tapu */
+(function () {
+  document.addEventListener('click', function (e) {
+    var it = e.target.closest('.nw-items .nw-i'); if (!it || e.target.closest('a')) return;
+    var was = it.classList.contains('open');
+    document.querySelectorAll('.nw-items .nw-i.open').forEach(function (x) { x.classList.remove('open'); });
+    if (!was) it.classList.add('open');
+  });
+  document.addEventListener('keydown', function (e) {
+    var it = e.target.closest && e.target.closest('.nw-items .nw-i');
+    if (it && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); it.classList.toggle('open'); }
+    if (e.key === 'Escape') document.querySelectorAll('.nw-items .nw-i.open').forEach(function (x) { x.classList.remove('open'); });
+  });
+})();
