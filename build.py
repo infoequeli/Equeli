@@ -299,26 +299,15 @@ def center_card(c):
     if _pr:
         pills += f'<a class="cv-pill cv-proj" href="/za-podpornike/#priloznosti">{icon("heart")}Odprt projekt</a>'
     pub = c["group"] == "javni"
-    k = c["offer"][0] if c["offer"] else "T"
-    facts_row = ""
-    if str(c.get("horses", "")).strip().isdigit() and int(c["horses"]) > 0:
-        facts_row += f'<span>{icon("leaf")}{int(c["horses"])} {_konj(int(c["horses"]))}</span>'
-    if _parts:
-        facts_row += f'<span>{icon("link")}{len(set(_parts))} {_ustanova(len(set(_parts)))}</span>'
-    if _pr:
-        facts_row += f'<a href="/za-podpornike/#priloznosti">{icon("heart")}Odprt projekt</a>'
-    return (f'<article class="center c5{" pub" if pub else ""}" data-offer="{" ".join(c["offer"])}" data-region="{"|".join(c["region"])}" data-name="{e((c["name"] + " " + meta).lower())}">'
-            f'<div class="c5-cover t{k}" aria-hidden="true"><span class="c5-kind">{kind}</span><span class="c5-ic">{icon(_OFFER_IC.get(k, "heart"))}</span><span class="c5-main">{OFFER[k]}</span></div>'
-            f'<div class="c5-body"><h3>{e(c["name"])}</h3><p class="c4-place">{icon("pin")}{e(meta)}</p>'
-            + (f'<p class="c5-who">{e(c["who"])}</p>' if c["who"] else "") +
-            f'<div class="otags">{tags}</div>'
-            + (f'<div class="c5-facts">{facts_row}</div>' if facts_row else "") +
-            f'<details class="center-more"><summary>Več o centru</summary><ul class="center-facts">{facts}</ul></details>'
+    return (f'<article class="center c4{" pub" if pub else ""}" data-offer="{" ".join(c["offer"])}" data-region="{"|".join(c["region"])}" data-name="{e((c["name"] + " " + meta).lower())}">'
+            f'<div class="c4-top"><span class="c4-kind">{kind}</span><h3>{e(c["name"])}</h3><p class="c4-place">{icon("pin")}{e(meta)}</p></div>'
+            f'<div class="c4-body"><div class="otags">{tags}</div>'
+            + (f'<div class="cv-pills">{pills}</div>' if pills else "") +
+            f'{who}<details class="center-more"><summary>Več o centru</summary><ul class="center-facts">{facts}</ul></details>'
             f'<div class="center-links">{links}</div></div></article>')
 
 
 _COVERS = 6
-_OFFER_IC = {"H": "move", "T": "heart", "P": "book", "S": "people", "D": "clipboard", "J": "compass", "A": "sun"}
 _SKIP = {"zavod", "center", "konjeniški", "konjeniško-terapevtski", "terapevtski", "terapevtsko-konjeniški", "cudv", "za", "s", "in", "–", "-", "društvo", "klub", "športno-terapevtski", "zavedno", "delo", "konji,", "terapija", "pomočjo", "konja", "aktivnosti", "konji"}
 
 
