@@ -1539,3 +1539,36 @@ a.cv-pill:hover{background:var(--blue-100);text-decoration:none}
 @media (hover:none){.nw-n::after{content:" · tapnite";opacity:.7}}
 @media (prefers-reduced-motion:reduce){.nw-back{transition:none}}
 .nw-bt{font-size:12.5px;line-height:1.35;margin-bottom:10px}
+/* === mreža v2: barva po vrsti ustanove, sodelovanje se zamenja spodaj (ne prekrije imena) === */
+.nw-i[data-t="sola"]{--nb:#eef6f4;--nb2:#dcefeb;--na:#2f6f69}
+.nw-i[data-t="zavod"]{--nb:#eff4ec;--nb2:#dfeadb;--na:#4f7a4f}
+.nw-i[data-t="zdrav"]{--nb:#edf3f8;--nb2:#dbe7f1;--na:#3f6a8a}
+.nw-i[data-t="drustvo"]{--nb:#f6f2ec;--nb2:#ece3d6;--na:#7f6542}
+.nw-i[data-t="drugo"]{--nb:#f1f1f5;--nb2:#e3e3ec;--na:#5d5a7a}
+.nw-items .nw-i{background:var(--nb);border-color:transparent;min-height:188px;transition:background .4s,box-shadow .4s,transform .4s}
+.nw-items .nw-i:hover,.nw-items .nw-i:focus-visible,.nw-items .nw-i.open{background:var(--nb2);border-color:transparent;box-shadow:0 14px 34px rgba(23,36,38,.08)}
+.nw-tl{color:var(--na);font-weight:600}
+.nw-n{background:#fff;color:var(--na)}
+.nw-i .nw-pl,.nw-i .nw-n{transition:opacity .35s ease,transform .45s cubic-bezier(.2,.9,.2,1)}
+.nw-i:hover .nw-pl,.nw-i:hover .nw-n,.nw-i:focus-visible .nw-pl,.nw-i:focus-visible .nw-n,.nw-i.open .nw-pl,.nw-i.open .nw-n{opacity:0;transform:translateY(-8px)}
+.nw-back{inset:auto 0 0 0;top:auto;height:auto;max-height:62%;background:none;color:var(--text);padding:0 22px 20px;transform:translateY(14px);opacity:0;transition:opacity .4s ease .05s,transform .5s cubic-bezier(.2,.9,.2,1);overflow:visible;border-radius:0;pointer-events:none}
+.nw-i:hover .nw-back,.nw-i:focus-visible .nw-back,.nw-i.open .nw-back{transform:none;opacity:1;pointer-events:auto}
+.nw-bt{color:var(--na);opacity:.85;margin:0 0 4px}
+.nw-back li{border:0!important;padding:0!important}
+.nw-back .nw-c{color:var(--text);font-size:15.5px}
+.nw-back .nw-c a{color:var(--text)}
+.nw-back .nw-c .ic{stroke:var(--na)}
+.nw-back .nw-k{color:var(--muted,#62666A);font-size:13.5px;line-height:1.45}
+.nw-back .nw-r{color:var(--na)}
+.nw-items .nw-i{transform:none}
+.nw-items .nw-i:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.nw-back,.nw-i .nw-pl,.nw-i .nw-n{transition:none}}
+/* vsaka ustanova svoj odtenek */
+.nw-items .nw-i:nth-child(8n+1){--nb:#e4f1ee;--nb2:#cfe7e1;--na:#2f6f69}
+.nw-items .nw-i:nth-child(8n+2){--nb:#e9f1e3;--nb2:#d7e7cd;--na:#4f7a3f}
+.nw-items .nw-i:nth-child(8n+3){--nb:#e4eef7;--nb2:#cfe0ef;--na:#3a6889}
+.nw-items .nw-i:nth-child(8n+4){--nb:#f5eee4;--nb2:#ebdcc7;--na:#86663c}
+.nw-items .nw-i:nth-child(8n+5){--nb:#eeebf5;--nb2:#ddd8ec;--na:#5c5288}
+.nw-items .nw-i:nth-child(8n+6){--nb:#e2f2f2;--nb2:#c9e6e6;--na:#2d6b6e}
+.nw-items .nw-i:nth-child(8n+7){--nb:#f3efe9;--nb2:#e6ddd1;--na:#6f5f4a}
+.nw-items .nw-i:nth-child(8n+8){--nb:#eaf3ea;--nb2:#d3e8d4;--na:#3f7a52}
