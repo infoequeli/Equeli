@@ -438,3 +438,49 @@ document.querySelectorAll('.finder').forEach(function (root) {
     if (s) { if (!obs) s.classList.add('go'); s.addEventListener('click', function () { burst(s); }); }
   });
 })();
+
+/* Kartice centrov: postopno pojavljanje, ponovno ob filtriranju, naključni center */
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.center.c2'));
+  if (!cards.length) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var seen = new WeakSet();
+  var io = new IntersectionObserver(function (es) {
+    var i = 0;
+    es.forEach(function (en) {
+      if (en.isIntersecting && !seen.has(en.target)) {
+        seen.add(en.target);
+        en.target.style.setProperty('--dl', (i++ % 6) * 70 + 'ms');
+        en.target.classList.add('rv1');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  cards.forEach(function (c) { c.classList.add('rv0'); io.observe(c); });
+  function replay() {
+    var vis = cards.filter(function (c) { return !c.hidden && c.offsetParent !== null; });
+    vis.forEach(function (c, i) {
+      c.classList.remove('rv1');
+      c.style.setProperty('--dl', Math.min(i, 8) * 45 + 'ms');
+      void c.offsetWidth;
+      c.classList.add('rv1');
+    });
+  }
+  var f = document.getElementById('cfilter');
+  if (f) {
+    var t;
+    f.addEventListener('click', function (e) { if (e.target.closest('.cf-chip')) { clearTimeout(t); t = setTimeout(replay, 0); } });
+    var sel = document.getElementById('cf-reg'); if (sel) sel.addEventListener('change', function () { setTimeout(replay, 0); });
+  }
+  var rnd = document.getElementById('cf-random');
+  if (rnd) rnd.addEventListener('click', function () {
+    var vis = cards.filter(function (c) { return !c.hidden && c.offsetParent !== null; });
+    if (!vis.length) return;
+    var c = vis[Math.floor(Math.random() * vis.length)];
+    c.classList.add('rv1');
+    c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    c.classList.remove('spot'); void c.offsetWidth; c.classList.add('spot');
+    var h = c.querySelector('h3'); if (h) { h.setAttribute('tabindex', '-1'); setTimeout(function () { h.focus({ preventScroll: true }); }, 600); }
+  });
+})();

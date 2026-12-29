@@ -287,10 +287,49 @@ def center_card(c):
         links += f'<a href="{c["url"]}" target="_blank" rel="noopener">{e(_host(c["url"]))} ↗</a>'
     if c["reg"]:
         links += f'<a href="{c["reg"]}" target="_blank" rel="noopener">Profil v registru ↗</a>'
-    return (f'<article class="center" data-offer="{" ".join(c["offer"])}" data-region="{"|".join(c["region"])}" data-name="{e((c["name"] + " " + meta).lower())}">'
-            f'<h3>{e(c["name"])}</h3><p class="center-meta">{icon("pin")}{e(meta)}</p><div class="otags">{tags}</div>'
+    v = sum(map(ord, c["name"])) % _COVERS
+    kind = "Javni zavod" if c["group"] == "javni" else "Terapevtski center"
+    pills = ""
+    if str(c.get("horses", "")).strip().isdigit() and int(c["horses"]) > 0:
+        n = int(c["horses"])
+        pills += f'<span class="cv-pill">{icon("leaf")}{n} {_konj(n)}</span>'
+    if _parts:
+        pills += f'<span class="cv-pill">{icon("link")}{len(set(_parts))} {_ustanova(len(set(_parts)))}</span>'
+    if _pr:
+        pills += f'<a class="cv-pill cv-proj" href="/za-podpornike/#priloznosti">{icon("heart")}Odprt projekt</a>'
+    cover = (f'<div class="cv cv{v}" aria-hidden="true"><svg class="cv-w" viewBox="0 0 400 90" preserveAspectRatio="none">'
+             f'<path d="M-20 55 Q20 25 60 55 T140 55 T220 55 T300 55 T380 55 T460 55"/><path class="w2" d="M-20 70 Q20 45 60 70 T140 70 T220 70 T300 70 T380 70 T460 70"/></svg>'
+             f'<span class="cv-kind">{kind}</span><span class="cv-mono">{e(_mono(c["name"]))}</span></div>')
+    return (f'<article class="center c2" data-offer="{" ".join(c["offer"])}" data-region="{"|".join(c["region"])}" data-name="{e((c["name"] + " " + meta).lower())}">'
+            f'{cover}<div class="c2-body"><h3>{e(c["name"])}</h3><p class="center-meta">{icon("pin")}{e(meta)}</p><div class="otags">{tags}</div>'
+            + (f'<div class="cv-pills">{pills}</div>' if pills else "") +
             f'{who}<details class="center-more"><summary>Več o centru</summary><ul class="center-facts">{facts}</ul></details>'
-            f'<div class="center-links">{links}</div></article>')
+            f'<div class="center-links">{links}</div></div></article>')
+
+
+_COVERS = 6
+_SKIP = {"zavod", "center", "konjeniški", "konjeniško-terapevtski", "terapevtski", "terapevtsko-konjeniški", "cudv", "za", "s", "in", "–", "-", "društvo", "klub", "športno-terapevtski", "zavedno", "delo", "konji,", "terapija", "pomočjo", "konja", "aktivnosti", "konji"}
+
+
+def _mono(name):
+    first = name.split()[0]
+    if first.isupper() and len(first) >= 3 and first != "CUDV":
+        return first[0]
+    base = name
+    if "," in base:
+        base = base.split(",")[-1]
+    elif "–" in base:
+        base = base.split("–")[-1] if base.startswith("Terapija") else base.split("–")[0]
+    words = [w for w in base.split() if w.lower() not in _SKIP and w.upper() != "CUDV" and w[:1].isalpha()]
+    return (words[0] if words else name)[0].upper()
+
+
+def _konj(n):
+    return "konj" if n % 100 == 1 else "konja" if n % 100 == 2 else "konji" if n % 100 in (3, 4) else "konj"
+
+
+def _ustanova(n):
+    return "ustanova" if n % 100 == 1 else "ustanovi" if n % 100 == 2 else "ustanove" if n % 100 in (3, 4) else "ustanov"
 
 
 def _budget_range(pr):
@@ -716,6 +755,7 @@ _CF = f"""  <div class="cfilter" id="cfilter">
       <button type="button" class="map-btn" data-panel="cf-area" aria-expanded="false" aria-controls="cf-area">{icon("grid")}<span>Področje</span><i class="cf-badge" hidden></i></button>
       <button type="button" class="map-btn" data-panel="cf-offer" aria-expanded="false" aria-controls="cf-offer">{icon("target")}<span>Pristop</span><i class="cf-badge" hidden></i></button>
       <button type="button" class="map-btn" data-map-toggle aria-expanded="false">{icon("pin")}<span>Išči z zemljevidom</span></button>
+      <button type="button" class="map-btn" id="cf-random">{icon("sun")}<span>Naključni center</span></button>
     </div>
     <div class="cf-row cf-panel" id="cf-area" hidden><span class="cf-l">Področje</span><div class="cf-chips"><button type="button" class="cf-chip" aria-pressed="true" data-area="">Vsa</button>{"".join(f'<button type="button" class="cf-chip" aria-pressed="false" data-area="{GUIDE_OFFERS.get(s_, "")}">{t_}</button>' for s_, _, t_ in NEEDS)}</div></div>
     <div class="cf-row cf-panel" id="cf-offer" hidden><span class="cf-l">Pristop</span><div class="cf-chips"><button type="button" class="cf-chip" aria-pressed="true" data-offer="">Vsi</button>{"".join(f'<button type="button" class="cf-chip" aria-pressed="false" data-offer="{k}">{v}</button>' for k, v in OFFER.items())}</div></div>
