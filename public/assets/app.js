@@ -484,3 +484,20 @@ document.querySelectorAll('.finder').forEach(function (root) {
     var h = c.querySelector('h3'); if (h) { h.setAttribute('tabindex', '-1'); setTimeout(function () { h.focus({ preventScroll: true }); }, 600); }
   });
 })();
+
+/* Kompaktne kartice centrov: odpri/zapri ob kliku */
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.c2-head'); if (!b) return;
+    var card = b.closest('.center'), more = card.querySelector('.c2-more');
+    var open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open)); more.hidden = !open; card.classList.toggle('open', open);
+  });
+  var rnd = document.getElementById('cf-random');
+  if (rnd) rnd.addEventListener('click', function () {
+    setTimeout(function () {
+      var c = document.querySelector('.center.c2.spot'); if (!c) return;
+      var b = c.querySelector('.c2-head'); if (b && b.getAttribute('aria-expanded') !== 'true') b.click();
+    }, 50);
+  });
+})();

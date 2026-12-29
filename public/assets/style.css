@@ -1427,3 +1427,37 @@ a.cv-pill:hover{background:var(--blue-100);text-decoration:none}
 @media (max-width:700px){.center.c2{min-height:0}.cv{height:78px}}
 @media (prefers-reduced-motion:reduce){.cv-w path{animation:none}.center.c2.rv0{opacity:1;transform:none}}
 .center.c2{background:#fff;border:1px solid var(--line)}
+/* === kartice centrov v3: kompaktne, razširijo se ob kliku === */
+.cv{display:none}
+.center.c2{padding:16px;gap:12px;min-height:0;border-radius:20px;background:#fff;border:1px solid var(--line);transition:box-shadow .3s,border-color .3s}
+.center.c2:hover{transform:none;box-shadow:0 10px 28px rgba(23,36,38,.07);border-color:var(--blue-100)}
+.centers{align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.c2-h{margin:0;font-size:inherit}
+.c2-head{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;cursor:pointer}
+.c2-head:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:12px}
+.center.c2 .cv-mono{position:static;width:44px;height:44px;border-radius:14px;font-size:20px;background:var(--blue-50);color:var(--blue-ink);border:0;box-shadow:none;transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
+.c2-head:hover .cv-mono{transform:scale(1.06)}
+.c2-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.c2-n{font:600 16.5px/1.3 var(--f-head);color:var(--text);letter-spacing:-.01em}
+.c2-m{font-size:13.5px;color:var(--muted,#62666A)}
+.c2-chev{width:30px;height:30px;border-radius:50%;background:var(--blue-50);position:relative;flex:none;transition:transform .3s,background .3s}
+.c2-chev::before,.c2-chev::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;border-radius:2px;background:var(--blue-ink);transform:translate(-50%,-50%)}
+.c2-chev::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.c2-head[aria-expanded="true"] .c2-chev::after{transform:translate(-50%,-50%) rotate(0)}
+.c2-head:hover .c2-chev{background:var(--blue-100)}
+.center.c2 .otags{max-height:none;gap:6px}
+.center.c2 .otag{font-size:12px;padding:4px 9px}
+.c2-more{display:flex;flex-direction:column;gap:10px;padding-top:4px;border-top:1px solid var(--line);animation:c2open .35s ease-out}
+.c2-more[hidden]{display:none}
+@keyframes c2open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.c2-kind{margin:8px 0 0;font:600 12px/1 var(--f-body);color:var(--muted,#62666A)}
+.center.c2 .center-facts{margin:0}
+.center.c2.open{border-color:var(--blue-100);box-shadow:0 12px 32px rgba(23,36,38,.08)}
+/* javni zavodi: temnejši */
+.center.c2.pub{background:var(--blue-50);border-color:var(--blue-100)}
+.center.c2.pub .cv-mono{background:var(--blue-ink);color:#fff}
+.center.c2.pub .c2-chev{background:#fff}
+.center.c2.pub .otag{background:#fff}
+.center.c2.pub .cv-pill{background:#fff}
+@media (prefers-reduced-motion:reduce){.c2-more{animation:none}}
+.center.c2 .otag.h,.center.c2.pub .otag.h{background:var(--blue-ink);color:#fff}
