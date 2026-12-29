@@ -1587,3 +1587,14 @@ a.cv-pill:hover{background:var(--blue-100);text-decoration:none}
 .nw-swap .nw-back{position:static;inset:auto;max-height:none;padding:0;align-self:start}
 .nw-n{margin-top:0}
 .nw-pl .ic{width:14px;height:14px;vertical-align:-2px;margin-right:4px}.nw-pl{font-size:13.5px;color:var(--muted,#62666A)}
+/* mreža: samo odtenki zelenomodre – od svetle do temnejše */
+.nw-items .nw-i[data-t="sola"]{--nb:#f3f8f7;--nb2:#e6f1ef;--na:#3f7f7d}
+.nw-items .nw-i[data-t="zavod"]{--nb:#e8f2f0;--nb2:#d8eae7;--na:#3a7673}
+.nw-items .nw-i[data-t="zdrav"]{--nb:#dbebe8;--nb2:#cae2de;--na:#336a67}
+.nw-items .nw-i[data-t="drustvo"]{--nb:#cfe4e0;--nb2:#bfdbd6;--na:#2e6260}
+.nw-items .nw-i[data-t="drugo"]{--nb:#c2dcd7;--nb2:#b2d3cd;--na:#285855}
+.nw-chips .cf-chip[data-t="sola"]::before{background:#e6f1ef;box-shadow:inset 0 0 0 1px #c2dcd7}
+.nw-chips .cf-chip[data-t="zavod"]::before{background:#cfe4e0}
+.nw-chips .cf-chip[data-t="zdrav"]::before{background:#a9cfc9}
+.nw-chips .cf-chip[data-t="drustvo"]::before{background:#7fb0ab}
+.nw-chips .cf-chip[data-t="drugo"]::before{background:#4f8f8c}
