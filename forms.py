@@ -238,7 +238,7 @@ def supporter_form():
                 text("Telefon", "Telefon", type="tel", auto="tel"),
             ),
             group("Kaj vas zanima",
-                select("Projekt", "Projekt", [f'{p["center"]}: {p["title"]}' for p in PROJECTS] + ["Splošna podpora programom"]),
+                select("Projekt", "Projekt", [f'{p["center"]}: {p["title"]}' for p in PROJECTS if not p.get("funded")] + ["Splošna podpora programom"]),
                 checks("Oblika podpore", "Oblika podpore", ["Financiranje programa za šolo ali zavod", "Sofinanciranje za družine", "Oprema ali material", "Prostovoljno delo zaposlenih", "Strokovno ali pro bono znanje"]),
                 checks("Skupina", "Komu bi radi pomagali", ["Otroci s posebnimi potrebami", "Mladostniki", "Odrasli z oviranostmi", "Starejši", "Ni pomembno"]),
                 select("Regija", "Regija", REGION_NAMES + ["Vsa Slovenija"]),

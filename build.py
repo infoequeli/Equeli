@@ -279,7 +279,7 @@ def center_card(c):
     _parts = [p["partner"] for p in PARTNERSHIPS if p["center"] == c["name"] and is_institution(p)]
     if _parts:
         facts += f'<li>{icon("link")}<span>Sodeluje z: {e(", ".join(_parts))} <a href="/za-sole-in-zavode/#mreza">Mreža</a></span></li>'
-    _pr = [pr for pr in PROJECTS if pr["center"] == c["name"]]
+    _pr = [pr for pr in PROJECTS if pr["center"] == c["name"] and not pr.get("funded")]
     if _pr:
         facts += f'<li>{icon("heart")}<span>Projekti za podporo: <a href="/za-podpornike/#priloznosti">{len(_pr)} ' + ("projekt" if len(_pr) == 1 else "projekta" if len(_pr) == 2 else "projekti") + '</a></span></li>'
     links = ""
@@ -304,7 +304,12 @@ def project_card(pr):
     rows = "".join(f'<li><span>{e(a)}</span><b class="tnum">{e(b)}</b></li>' for a, b in pr["budget"])
     ic = "chart" if pr["kind"] == "Raziskava" else "heart"
     ext = f'<a href="{pr["link"][1]}" target="_blank" rel="noopener">{e(pr["link"][0])} ↗</a>' if pr.get("link") else ""
-    return (f'<article class="proj" id="{pr["slug"]}"><p class="opp-tag">{e(pr["kind"])}</p>'
+    funded = pr.get("funded")
+    seal = ('<button type="button" class="fund-seal" aria-label="Projekt je uspešno podprt. Kliknite za praznovanje.">'
+            '<svg viewBox="0 0 52 52" aria-hidden="true"><circle class="fs-c" cx="26" cy="26" r="23"/><path class="fs-k" d="M15 27l7.5 7.5L38 19"/></svg>'
+            '<span>Uspešno podprto</span></button>') if funded else ""
+    bar = ('<div class="fund-bar" aria-hidden="true"><i></i></div><p class="fund-txt">Hvala podpornikom. Program se izvaja v letu 2027.</p>') if funded else ""
+    return (f'<article class="proj{" proj-funded" if funded else ""}" id="{pr["slug"]}"><p class="opp-tag">{e(pr["kind"])}</p>{seal}'
             f'<div class="opp-head">{badge(ic)}<div><b>{e(pr["title"])}</b><span>{e(pr["center"])} · {e(pr["place"])}</span></div></div>'
             f'<p class="proj-goal">{e(pr["goal"])}</p>'
             f'<p class="proj-sum">{icon("euro")}<span>{_budget_range(pr)}</span></p>'
@@ -312,7 +317,9 @@ def project_card(pr):
             f'<ul class="center-facts"><li>{icon("people")}<span>{e(pr["who"])}</span></li>'
             f'<li>{icon("shield")}<span>Izvajalka v registru Zavoda Nazaj na konja</span></li></ul>'
             f'<div class="proj-budget"><p>{icon("euro")}Proračun</p><ul>{rows}</ul><p class="proj-note">{e(pr["note"])}</p></div></details>'
-            f'<div class="center-links"><a class="btn btn-dark" href="/za-podpornike/?projekt={pr["slug"]}#podpora">Podprite projekt</a>{ext}</div></article>')
+            + bar +
+            (f'<div class="center-links"><a class="btn btn-ghost" href="/za-podpornike/#priloznosti">Podprite druge projekte</a>{ext}</div></article>' if funded else
+             f'<div class="center-links"><a class="btn btn-dark" href="/za-podpornike/?projekt={pr["slug"]}#podpora">Podprite projekt</a>{ext}</div></article>'))
 
 
 def project_cards(items=None):
@@ -964,7 +971,7 @@ def research_stats():
              (f"{N_REG}/12", "regij s potrjenim centrom"),
              (str(n_inst), "ustanov v mreži sodelovanj"),
              (str(n_reg_prof), "centrov s profilom v registru Nazaj na konja"),
-             (str(len(PROJECTS)), "odprtih projektov za podporo")]
+             (str(len([p for p in PROJECTS if not p.get("funded")])), "odprtih projektov za podporo")]
     cells = "".join(f'<div class="rz-stat"><b class="tnum">{v}</b><span>{l}</span></div>' for v, l in stats)
     cnt = sorted(((OFFER[k], len([c for c in shown if k in c["offer"]])) for k in OFFER), key=lambda x: -x[1])
     mx = max(n for _, n in cnt) or 1

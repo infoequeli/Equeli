@@ -658,7 +658,7 @@ PROJECTS = [
          budget=[("Naprava MyotonPRO za merjenje lastnosti mehkih tkiv", "7.285 €")],
          total="7.285 €", note="Znesek po aktualni ponudbi proizvajalca.",
          link=("myoton.com", "https://www.myoton.com/")),
-    dict(slug="rock-ranc-zavodi-2027", kind="Delavnice in terapije", center="Zavedno delo s konji, Rock Ranč", place="Šentvid pri Stični · Osrednjeslovenska",
+    dict(slug="rock-ranc-zavodi-2027", funded=True, kind="Delavnice in terapije", center="Zavedno delo s konji, Rock Ranč", place="Šentvid pri Stični · Osrednjeslovenska",
          title="Otroci iz zavodov ob konjih v letu 2027",
          goal="Skupinam iz zavodov omogočiti, da tudi v letu 2027 redno prihajajo na ranč. Otroci ob konjih, v naravi in z vrstniki gradijo sodelovanje, zaupanje, zdrave meje in samoregulacijo. Programi so se izkazali, projektna sredstva pa se iztekajo.",
          who="Otroci in mladostniki s posebnimi potrebami ter iz ranljivih okolij; Rock Ranč sodeluje s Strokovnim centrom Kranj, SC Višnja Gora, Bolnišnico za otroke Šentvid pri Stični in CSD Grosuplje (Palčica)",

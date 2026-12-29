@@ -402,3 +402,39 @@ document.querySelectorAll('.finder').forEach(function (root) {
   });
   apply();
 })();
+
+/* Uspešno podprt projekt: kljukica se nariše ob prikazu, klik sproži srčke */
+(function () {
+  var cards = document.querySelectorAll('.proj-funded');
+  if (!cards.length) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var obs = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('go'); var s = en.target.querySelector('.fund-seal'); if (s) s.classList.add('go'); obs.unobserve(en.target); }
+    });
+  }, { threshold: 0.35 }) : null;
+  var HEART = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 5 6.3 5c2 0 3.3 1.1 3.9 2.1h.1C11 6.1 12.3 5 14.3 5c3.3 0 5.4 3.3 3.9 6.7C16.1 16.4 12 21 12 21z"/></svg>';
+  var COLORS = ['#3f7f7d', '#7fb0ac', '#9fc7c3', '#2e6260', '#c4e0dd'];
+  function burst(btn) {
+    if (reduce) return;
+    var r = btn.getBoundingClientRect(), cx = r.left + 22, cy = r.top + r.height / 2;
+    for (var i = 0; i < 22; i++) {
+      var b = document.createElement('span'); b.className = 'fs-bit'; b.innerHTML = HEART;
+      b.style.left = cx + 'px'; b.style.top = cy + 'px'; b.style.color = COLORS[i % COLORS.length];
+      var s = 0.6 + Math.random() * 0.9; b.style.width = b.style.height = (12 * s + 6) + 'px';
+      document.body.appendChild(b);
+      var ang = Math.random() * Math.PI * 2, dist = 50 + Math.random() * 110;
+      var dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist - 40, rot = (Math.random() - .5) * 80;
+      b.animate([
+        { transform: 'translate(-50%,-50%) scale(.2)', opacity: 1 },
+        { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) rotate(' + rot + 'deg) scale(1)', opacity: 1, offset: .6 },
+        { transform: 'translate(calc(-50% + ' + dx * 1.1 + 'px),calc(-50% + ' + (dy + 60) + 'px)) rotate(' + rot * 1.5 + 'deg) scale(.8)', opacity: 0 }
+      ], { duration: 1100 + Math.random() * 500, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = (function (el) { return function () { el.remove(); }; })(b);
+    }
+  }
+  cards.forEach(function (c) {
+    if (obs) obs.observe(c); else { c.classList.add('go'); }
+    var s = c.querySelector('.fund-seal');
+    if (s) { if (!obs) s.classList.add('go'); s.addEventListener('click', function () { burst(s); }); }
+  });
+})();

@@ -1364,3 +1364,30 @@ footer .logo-sub{display:none!important}footer .logo{margin-bottom:6px}
 .art-funding{margin-top:40px;padding-top:24px;border-top:1px solid #EAE6DF;font-size:14px;color:#62666A}
 .art-funding img{display:block;width:100%;max-width:560px;height:auto;margin:14px 0}
 .art-funding img+img{max-width:220px}
+/* uspešno podprt projekt */
+.proj{position:relative}
+.proj-funded{border-color:var(--blue-100);background:linear-gradient(180deg,var(--blue-50),#fff 45%)}
+.fund-seal{position:absolute;top:16px;right:16px;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--blue-100);border-radius:999px;padding:6px 14px 6px 6px;font:600 13.5px/1 var(--f-body);color:var(--blue-ink);cursor:pointer;box-shadow:0 6px 18px rgba(63,127,125,.14);transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+.fund-seal:hover{transform:scale(1.06)}
+.fund-seal:active{transform:scale(.96)}
+.fund-seal:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.fund-seal svg{width:30px;height:30px}
+.fs-c{fill:var(--blue);stroke:none;transform-origin:26px 26px;transform:scale(0)}
+.fs-k{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+.fund-seal.go .fs-c{animation:fsPop .5s cubic-bezier(.2,1.6,.4,1) forwards}
+.fund-seal.go .fs-k{animation:fsDraw .45s .35s ease-out forwards}
+.fund-seal.go{animation:fsGlow 2.4s 1s ease-in-out 2}
+@keyframes fsPop{to{transform:scale(1)}}
+@keyframes fsDraw{to{stroke-dashoffset:0}}
+@keyframes fsGlow{0%,100%{box-shadow:0 6px 18px rgba(63,127,125,.14)}50%{box-shadow:0 0 0 8px rgba(63,127,125,.12),0 6px 18px rgba(63,127,125,.2)}}
+.proj-funded .opp-tag{margin-right:170px}
+.fund-bar{height:8px;border-radius:8px;background:var(--blue-50);overflow:hidden;margin-top:4px}
+.fund-bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--blue-100),var(--blue))}
+.proj-funded.go .fund-bar i{animation:fsBar 1.4s .2s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes fsBar{to{width:100%}}
+.fund-txt{margin:0;font-size:14px;color:var(--blue-ink);font-weight:500}
+.fs-bit{position:fixed;pointer-events:none;z-index:200;width:14px;height:14px;color:var(--blue);will-change:transform,opacity}
+.fs-bit svg{width:100%;height:100%;display:block}
+@media (max-width:520px){.fund-seal{position:static;align-self:flex-start;margin:-4px 0 4px}.proj-funded .opp-tag{margin-right:0}}
+@media (prefers-reduced-motion:reduce){.fs-c{transform:none}.fs-k{stroke-dashoffset:0}.fund-bar i{width:100%}}
+@media (min-width:521px){.proj-funded .opp-head{padding-right:150px}.proj-funded .opp-tag{margin-right:0}}
