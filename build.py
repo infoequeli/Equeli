@@ -219,7 +219,8 @@ def read_min(a):
 
 
 ART_TOPIC = {"hipoterapija-in-fascija-pri-otrocih-s-cerebralno-paralizo": ("gait", "Hipoterapija"),
-             "meja-kot-dinamika-blizine-in-razdalje": ("bounds", "Psihologija")}
+             "meja-kot-dinamika-blizine-in-razdalje": ("bounds", "Psihologija"),
+             "od-predanosti-do-poklica": ("net", "Vzdržnost")}
 
 
 def art_symbol(a):
@@ -231,6 +232,9 @@ def art_symbol(a):
     elif kind == "bounds":
         svg = ('<svg class="sym sym-bounds" viewBox="0 0 240 120"><circle cx="120" cy="60" r="44" class="zone"/>'
                '<circle cx="120" cy="60" r="9" class="me"/><circle cx="200" cy="60" r="9" class="other"/></svg>')
+    elif kind == "net":
+        svg = ('<svg class="sym sym-net" viewBox="0 0 240 120"><path d="M60 80 L120 34 L180 80 Z" class="ln"/>'
+               '<circle cx="60" cy="80" r="11" class="n1"/><circle cx="120" cy="34" r="11" class="n2"/><circle cx="180" cy="80" r="11" class="n3"/></svg>')
     else:
         svg = ('<svg class="sym sym-bars" viewBox="0 0 240 120"><rect x="50" y="40" width="22" height="60" rx="6"/>'
                '<rect x="90" y="20" width="22" height="80" rx="6" class="b2"/><rect x="130" y="55" width="22" height="45" rx="6" class="b3"/>'

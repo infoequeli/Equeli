@@ -181,6 +181,39 @@ BODY_TPK_SLO = """
 </ul>
 """
 
+BODY_PREDANOST = """
+<p class="art-meta">Pripravil: Equeli.si · Pogled na področje · Viri so navedeni na koncu</p>
+
+<p>Kdor je kdaj obiskal terapevtski center s konji, ve, koliko osebne predanosti v to delo vlagajo strokovnjaki, prostovoljci in družine. Konje je treba hraniti, kovati, zdraviti in trenirati vse leto, ne le takrat, ko potekajo terapije. Strokovnjaki se dodatno izobražujejo, prostovoljci pomagajo pri vodenju konj, starši pa pogosto sami doplačujejo, da lahko otrok redno prihaja. Zato si mora področje zastaviti vprašanje, ki ga je doslej raje preskakovalo: kako zagotoviti, da programov ne bo ohranjala pri življenju le osebna predanost posameznikov?</p>
+
+<h2>O istem vprašanju razmišljajo tudi v tujini</h2>
+<p>Mednarodna zveza HETI (Federation of Horses in Education and Therapy International) vsaka tri leta organizira mednarodni kongres, ki bo maja 2027 potekal v Oslu. V okviru kongresa bo 19. maja odprt forum z naslovom <em>From Passion to Profession</em> (Od predanosti do poklica). Govorci bodo predstavili kulturne, psihološke in strukturne ovire, zaradi katerih področje težko postane finančno vzdržno. Izhajali bodo iz nedavnih raziskav in iz mednarodne ankete, ki so jo izvedli pred kongresom. Organizatorji se sprašujejo, kako doseči, da bo predanosti izvajalcev sledilo tudi strokovno priznanje, ustrezno plačilo in vzdržno delovanje.</p>
+<p>Vprašanje ni novo, vendar ga raziskave vse natančneje osvetljujejo. Raziskovalki Rita Seery in Deborah Wells sta z anketo med izvajalci v Veliki Britaniji in na Irskem ugotovili, da so poleg dobrobiti udeležencev in konj med najpomembnejšimi izzivi finančna vzdržnost in prepoznavnost področja. Pokazali sta tudi, da se izobrazba izvajalcev zelo razlikuje, saj 41,5 % vprašanih ni imelo nobene kvalifikacije, povezane s konji.</p>
+<p>Podobno sliko je pokazala raziskava v Franciji, v kateri je sodelovalo 188 izvajalcev. Večina jih dela s krajšim delovnim časom, 63 % pa jih ima še drugo poklicno dejavnost. Kot glavno težavo so navedli finančne omejitve, ki otežujejo skrb za konje, njihovo zamenjavo in nakup prilagojene opreme. Kljub temu so izvajalci o prihodnosti svojega dela razmeroma optimistični.</p>
+
+<h2>Kaj to pomeni za Slovenijo</h2>
+<p>Ugotovitve iz tujine so zelo podobne temu, kar slišimo pri nas. Slovenski centri, s katerimi smo se pogovarjali v okviru nacionalnega pregleda, opisujejo podobne izzive. Stroški oskrbe konj so stalni, programi pa so pogosto financirani iz projektov in se po njihovem izteku končajo. Družine marsikje doplačujejo sorazmerno velik delež cene, zato vsi otroci ne morejo prihajati redno, čeprav je prav rednost pogosto ključna za to, kaj program lahko prinese.</p>
+<p>Pri tem ne gre le za denar. Na forumu HETI bodo govorili tudi o kulturnih in psiholoških ovirah, na primer o prepričanju, da delo, ki ga opravljamo iz predanosti, ne bi smelo biti dobro plačano, in o zadržkih, ki jih imamo, ko je treba za podporo prositi. Številni izvajalci so najprej strokovnjaki in ljubitelji konj, šele nato organizatorji in zbiralci sredstev.</p>
+
+<h2>Prvi uspešno podprt projekt</h2>
+<p>Ob koncu leta nas veseli novica, da je bil projekt <a href="/za-podpornike/">Otroci iz zavodov ob konjih v letu 2027</a>, ki ga izvaja Zavedno delo s konji, Rock Ranč, uspešno podprt. Skupine iz zavodov bodo tako tudi v novem letu lahko redno prihajale na ranč. Podpora je potekala neposredno med podpornikom in izvajalcem, Equeli pa je pomagal predstaviti potrebo in povezati obe strani.</p>
+<p>Na podporo še čakajo drugi programi. Med njimi so redne terapije za otroke Društva Sonček Notranjska pri Zavodu Hipo Team, terapije in klinična raziskava Konjeniškega zavoda Epona ter programa za mladostnike Strokovnega centra Višnja Gora in za otroke Strokovnega centra Kranj. Vsi so z namenom in zneski predstavljeni na strani <a href="/za-podpornike/">Za podpornike</a>.</p>
+
+<h2>Vabilo k sodelovanju</h2>
+<p>Centre in izvajalce vabimo, da nam pišejo, če imajo potrebo, ki bi jo radi predstavili podpornikom, ali sodelovanje, ki bi ga radi pokazali. Njihove izkušnje bodo dragocene tudi v anketi nacionalnega pregleda, ki jo pripravljamo.</p>
+<p>Šole in zavodi, ki razmišljajo o programu s konji za svoje otroke ali mladostnike, lahko izvajalce in primere sodelovanj poiščejo na strani <a href="/za-sole-in-zavode/">Za šole in zavode</a>.</p>
+<p>Podjetja in posamezniki lahko programe podprejo z donacijo ali sponzorstvom, ki vedno gre neposredno izvajalcu ali organizaciji. Projekti, ki čakajo na podporo, so predstavljeni na strani <a href="/za-podpornike/">Za podpornike</a>, za dodatne informacije pa nam lahko pišete na <a href="mailto:info.equeli@gmail.com">info.equeli@gmail.com</a>.</p>
+<p>Področje je zraslo iz predanosti posameznih strokovnjakov in centrov. Dolgoročno uspešno pa bo, ko bomo njihovo delo podprli skupaj.</p>
+
+<h2>Viri</h2>
+<ul class="art-sources">
+  <li>HETI Congress 2027, Open Forum <em>From Passion to Profession: Cultural, Psychological and Structural Barriers to Sustainable EAS</em>, 19. 5. 2027, Oslo. <a href="https://heticongress.org/" target="_blank" rel="noopener">Povezava</a></li>
+  <li>HETI Federation: Call out for 2030 HETI International Congress hosts (o kongresu 2027 v Oslu). <a href="https://hetifederation.org/?p=14391" target="_blank" rel="noopener">Povezava</a></li>
+  <li>Seery, R., Wells, D. (2024). An Exploratory Study into the Backgrounds and Perspectives of Equine-Assisted Service Practitioners. <em>Animals</em>, 14(2), 347. <a href="https://doi.org/10.3390/ani14020347" target="_blank" rel="noopener">Povezava</a></li>
+  <li>Vial, C., Neveux, C., Valenchon, M., Kergus, R. (2025). Equine assisted services in France: current status and challenges for the future. <a href="https://ideas.repec.org/p/hal/journl/hal-05265426.html" target="_blank" rel="noopener">Povezava</a></li>
+</ul>
+"""
+
 BODY_NASRCJU = """
 <p class="art-meta">Avtor: Zavod Equiness · Analiza anonimnih vprašalnikov projekta NaSrčJu (LAS) · Objavljeno z dovoljenjem zavoda</p>
 <div class="art-stats">
@@ -243,6 +276,10 @@ BODY_NASRCJU = """
 """
 
 ARTICLES = [
+    dict(slug="od-predanosti-do-poklica", rubric="analize", date="2026-12-29",
+         title="Od predanosti do poklica: kako bodo programi s konji dolgoročno uspešni",
+         lede="Strokovnjaki, ki po Evropi izvajajo intervencije s pomočjo konj, v svoje delo vlagajo veliko osebne predanosti, njihovi programi pa pogosto nimajo stabilnega financiranja. V članku predstavljamo, kaj o tem kažejo raziskave iz tujine in kaj to pomeni za Slovenijo.",
+         body=BODY_PREDANOST),
     dict(slug="nasrcju-otroci-ob-konjih-in-v-naravi", rubric="analize", date="2026-12-10",
          title="NaSrčJu: kako so otroci ocenili sebe pred programom v naravi in po njem",
          lede="Zavod Equiness je v projektu NaSrčJu z anonimnimi vprašalniki spremljal samooceno 51 otrok. Po programu so bile ocene višje pri vseh 12 trditvah, najbolj pri izražanju čustev in samozaupanju.",

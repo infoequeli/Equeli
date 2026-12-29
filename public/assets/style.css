@@ -1598,3 +1598,9 @@ a.cv-pill:hover{background:var(--blue-100);text-decoration:none}
 .nw-chips .cf-chip[data-t="zdrav"]::before{background:#a9cfc9}
 .nw-chips .cf-chip[data-t="drustvo"]::before{background:#7fb0ab}
 .nw-chips .cf-chip[data-t="drugo"]::before{background:#4f8f8c}
+/* simbol: povezovanje (vzdržnost) */
+.sym-net .ln{fill:none;stroke:var(--blue-100);stroke-width:2.5;stroke-dasharray:6 8;animation:gait 3s linear infinite}
+.sym-net circle{fill:var(--blue-100);transform-box:fill-box;transform-origin:center;animation:netpulse 3.6s ease-in-out infinite}
+.sym-net .n2{fill:var(--blue-ink);animation-delay:1.2s}.sym-net .n3{fill:#9fc7c3;animation-delay:2.4s}
+@keyframes netpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.sym-net *{animation:none!important}}
