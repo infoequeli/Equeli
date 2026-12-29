@@ -1479,3 +1479,37 @@ a.cv-pill:hover{background:var(--blue-100);text-decoration:none}
 .center.c4.pub .c4-place{color:rgba(255,255,255,.82)}
 .center.c4.pub .c4-kind{background:rgba(255,255,255,.16);color:#fff}
 .center.c4.spot{animation:spot 1.8s ease-out}
+/* === kartice centrov v6: minimalne, klik odpre podrobnosti === */
+.centers{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;align-items:stretch}
+.center.c6{padding:0;border:0;background:none;min-height:0;box-shadow:none;display:block}
+.c6-open{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:8px;width:100%;height:100%;min-height:168px;padding:22px 22px 20px;border-radius:22px;background:#fff;border:1px solid var(--line);cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.c6-open:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(23,36,38,.09);border-color:var(--blue-100)}
+.c6-open:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.c6-logo{width:auto;max-width:120px;height:44px;object-fit:contain;object-position:left center;margin-bottom:6px}
+.c6-kind{font:500 12px/1 var(--f-body);color:var(--muted,#62666A);letter-spacing:.01em}
+.c6-name{font:600 19px/1.25 var(--f-head);letter-spacing:-.015em;color:var(--text);padding-right:34px;text-wrap:balance}
+.c6-place{display:inline-flex;align-items:center;gap:6px;margin-top:auto;font-size:14px;color:var(--muted,#62666A)}
+.c6-place .ic{width:15px;height:15px;flex:none}
+.c6-go{position:absolute;right:18px;bottom:18px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--blue-50);color:var(--blue-ink);transition:transform .35s cubic-bezier(.2,1.4,.4,1),background .3s}
+.c6-go .ic{width:16px;height:16px}
+.c6-open:hover .c6-go{transform:translateX(3px);background:var(--blue-100)}
+.center.c6.pub .c6-open{background:var(--blue-ink);border-color:var(--blue-ink)}
+.center.c6.pub .c6-name{color:#fff}
+.center.c6.pub .c6-kind,.center.c6.pub .c6-place{color:rgba(255,255,255,.78)}
+.center.c6.pub .c6-go{background:rgba(255,255,255,.14);color:#fff}
+.center.c6.spot .c6-open{animation:spot 1.8s ease-out}
+/* podrobnosti centra (stranski panel) */
+.c6-dlg{position:fixed;inset:0;z-index:300;display:flex;justify-content:flex-end;background:rgba(23,36,38,.32);opacity:0;transition:opacity .3s}
+.c6-dlg.show{opacity:1}
+.c6-panel{position:relative;width:min(520px,100%);height:100%;overflow-y:auto;background:#fff;padding:max(28px,env(safe-area-inset-top,0px)) 28px 36px;box-shadow:-20px 0 60px rgba(23,36,38,.15);transform:translateX(40px);transition:transform .4s cubic-bezier(.2,.9,.2,1);display:flex;flex-direction:column;gap:14px}
+.c6-dlg.show .c6-panel{transform:none}
+.c6-x{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;cursor:pointer;color:var(--text)}
+.c6-x:hover{background:var(--blue-50)}
+.c6-dkind{margin:0;font:600 12.5px/1 var(--f-body);color:var(--blue-ink);background:var(--blue-50);align-self:flex-start;padding:6px 10px;border-radius:999px}
+.c6-dname{margin:4px 48px 0 0;font:600 clamp(24px,3vw,30px)/1.15 var(--f-head);letter-spacing:-.02em}
+.c6-panel .center-facts{margin:6px 0 0}
+.c6-panel .center-links{display:flex;flex-wrap:wrap;gap:10px 18px;padding-top:12px;border-top:1px solid var(--line)}
+.c6-help{margin:auto 0 0;padding-top:16px;font-size:14px;color:var(--muted,#62666A)}
+@media (max-width:600px){.c6-dlg{align-items:flex-end}.c6-panel{height:auto;max-height:88vh;border-radius:24px 24px 0 0;transform:translateY(40px);padding:28px 22px calc(28px + env(safe-area-inset-bottom,0px))}.c6-open{min-height:140px}}
+@media (prefers-reduced-motion:reduce){.c6-dlg,.c6-panel,.c6-open{transition:none}}
+.c6-place{padding-right:46px;align-items:flex-start}.c6-place .ic{margin-top:3px}

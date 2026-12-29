@@ -299,12 +299,17 @@ def center_card(c):
     if _pr:
         pills += f'<a class="cv-pill cv-proj" href="/za-podpornike/#priloznosti">{icon("heart")}Odprt projekt</a>'
     pub = c["group"] == "javni"
-    return (f'<article class="center c4{" pub" if pub else ""}" data-offer="{" ".join(c["offer"])}" data-region="{"|".join(c["region"])}" data-name="{e((c["name"] + " " + meta).lower())}">'
-            f'<div class="c4-top"><span class="c4-kind">{kind}</span><h3>{e(c["name"])}</h3><p class="c4-place">{icon("pin")}{e(meta)}</p></div>'
-            f'<div class="c4-body"><div class="otags">{tags}</div>'
-            + (f'<div class="cv-pills">{pills}</div>' if pills else "") +
-            f'{who}<details class="center-more"><summary>Več o centru</summary><ul class="center-facts">{facts}</ul></details>'
-            f'<div class="center-links">{links}</div></div></article>')
+    logo = f'<img class="c6-logo" src="{c["logo"]}" alt="" loading="lazy">' if c.get("logo") else ""
+    detail = (f'<p class="c6-dkind">{kind}</p><h2 class="c6-dname">{e(c["name"])}</h2><p class="c4-place">{icon("pin")}{e(meta)}</p>'
+              f'<div class="otags">{tags}</div>'
+              + (f'<div class="cv-pills">{pills}</div>' if pills else "") +
+              f'<ul class="center-facts">{facts}</ul><div class="center-links">{links}</div>'
+              f'<p class="c6-help">Ne veste, ali je center pravi za vas? <a href="/izvajalci/#iskanje">Pomagamo pri iskanju</a>.</p>')
+    return (f'<article class="center c6{" pub" if pub else ""}{" has-logo" if logo else ""}" data-offer="{" ".join(c["offer"])}" data-region="{"|".join(c["region"])}" data-name="{e((c["name"] + " " + meta).lower())}">'
+            f'<button type="button" class="c6-open" aria-haspopup="dialog">{logo}<span class="c6-kind">{kind}</span>'
+            f'<span class="c6-name">{e(c["name"])}</span><span class="c6-place">{icon("pin")}{e(c["place"])}</span>'
+            f'<span class="c6-go" aria-hidden="true">{icon("arrow")}</span></button>'
+            f'<template class="c6-detail">{detail}</template></article>')
 
 
 _COVERS = 6

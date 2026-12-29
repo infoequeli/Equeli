@@ -501,3 +501,43 @@ document.querySelectorAll('.finder').forEach(function (root) {
     }, 50);
   });
 })();
+
+/* Minimalne kartice: klik odpre podrobnosti v stranskem panelu */
+(function () {
+  if (!document.querySelector('.center.c6')) return;
+  var last = null, dlg = null;
+  function close() {
+    if (!dlg) return;
+    var d = dlg; dlg = null; d.classList.remove('show');
+    document.documentElement.style.overflow = '';
+    setTimeout(function () { d.remove(); }, 320);
+    if (last) last.focus();
+  }
+  function open(card) {
+    last = card.querySelector('.c6-open');
+    var tpl = card.querySelector('.c6-detail');
+    dlg = document.createElement('div'); dlg.className = 'c6-dlg';
+    dlg.innerHTML = '<div class="c6-panel" role="dialog" aria-modal="true" tabindex="-1"><button type="button" class="c6-x" aria-label="Zapri">×</button></div>';
+    var panel = dlg.querySelector('.c6-panel');
+    panel.appendChild(tpl.content.cloneNode(true));
+    var h = panel.querySelector('.c6-dname'); if (h) { h.id = 'c6-t'; panel.setAttribute('aria-labelledby', 'c6-t'); }
+    document.body.appendChild(dlg);
+    document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(function () { dlg.classList.add('show'); panel.focus(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('.c6-x')) close(); });
+    panel.addEventListener('click', function (e) { var a = e.target.closest('a[href^="/izvajalci/#"]'); if (a) close(); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.c6-open'); if (b) open(b.closest('.center'));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!dlg) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') {
+      var f = dlg.querySelectorAll('button, a[href]'); if (!f.length) return;
+      var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+})();
