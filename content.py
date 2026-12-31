@@ -2,7 +2,7 @@
 
 SITE = "https://equeli.si"
 EMAIL = "info.equeli@gmail.com"
-UPDATED = "29. 12. 2026"
+UPDATED = "31. 12. 2026"
 
 # Obrazci so na strani sami (glej forms.py). Povezave do njih:
 FORMS = {
@@ -387,9 +387,9 @@ CENTERS = [
          who="Otroci, mladostniki in odrasli z gibalnimi in razvojnimi ovirami", team="Doc. dr. Tine Kovačič, magister fizioterapije", horses="2",
          url="https://centerdobrna.si/", reg=REG + "tine-kovacic/", confirmed=True),
     dict(name="CUDV Draga", place="Ig", region=["Osrednjeslovenska"], group="javni", offer=["T", "J", "A"],
-         who="Otroci, mladostniki in odrasli z motnjami v duševnem razvoju – uporabniki centra",
-         programs="Program aktivnosti in terapij s pomočjo konj poteka praviloma šest ur tedensko. Vključuje aktivnosti ob konju in terapevtsko jahanje, prilagojeno sposobnostim, potrebam in zmožnostim posameznih uporabnikov. Center ima lastne konje in infrastrukturo.",
-         team="Dve terapevtki in podporno osebje", horses="",
+         who="Otroci, mladostniki in odrasli z motnjami v duševnem razvoju, tudi z dodatnimi motnjami v gibanju, avtizmom ali težavami pri sprejemanju dražljajev iz okolja – samo uporabniki centra",
+         programs="V program terapij s pomočjo konja je vključenih 75 do 80 uporabnikov centra, nekateri vsak teden, drugi na dva ali tri tedne. Terapije potekajo štirikrat tedensko po dva termina na dan, uporabniki pa vsak delovni dan skrbijo za konje v okviru Zelenega programa varstveno delovnega centra. Ob slabem vremenu potekajo aktivnosti, povezane s konji, v notranjih prostorih. Vsak uporabnik se vključi po predhodnem posvetu z zdravnikom. Center ima lastne konje in infrastrukturo.",
+         team="Diplomirana delovna terapevtka in specialna pedagoginja, obe terapevtki TPK, ob podpori inštruktorja jahanja in pomočnika za TPK", horses="",
          url="https://www.center-db.si/", reg="", confirmed=True),
     dict(name="CIRIUS Vipava", place="Vipava", region=["Goriška"], group="javni", offer=["H"],
          who="Učenci zavoda – otroci in mladostniki s posebnimi potrebami; sodeluje tudi z društvi za otroke s posebnimi potrebami",
