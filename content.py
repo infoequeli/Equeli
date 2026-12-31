@@ -181,6 +181,34 @@ BODY_TPK_SLO = """
 </ul>
 """
 
+BODY_ZAVODI = """
+<p class="art-meta">Pripravil: Equeli.si · Pogled na področje · Viri so navedeni na koncu</p>
+
+<p>Ko govorimo o terapiji s pomočjo konja, najpogosteje pomislimo na zasebne centre, ranče in društva. Manj znano je, da v Sloveniji programe s konji že vrsto let izvajajo tudi javni zavodi, ki imajo lastne konje, lastno infrastrukturo in strokovne ekipe. Ob koncu leta smo dopolnili podatke o enem od teh programov in ob tem pogledali, kako podobne programe razumejo in podpirajo v drugih evropskih državah in v ZDA.</p>
+
+<h2>Programi s konji v javnih zavodih</h2>
+<p>Med javnimi zavodi, ki so na Equeli.si potrdili svoje programe, so centri za usposabljanje, delo in varstvo ter centri za izobraževanje, rehabilitacijo in usposabljanje. CUDV Draga na Igu nam je ta teden poslal podrobnejši opis svojega programa terapij s pomočjo konja. Vanj je vključenih 75 do 80 uporabnikov centra, terapije potekajo štirikrat tedensko po dva termina na dan, uporabniki pa vsak delovni dan skrbijo za konje v okviru Zelenega programa varstveno delovnega centra. Program izvajata diplomirana delovna terapevtka in specialna pedagoginja, obe terapevtki TPK, ob podpori inštruktorja jahanja in pomočnika za TPK. Vsak uporabnik se vključi po predhodnem posvetu z zdravnikom, ob slabem vremenu pa potekajo aktivnosti, povezane s konji, v notranjih prostorih.</p>
+<p>Ta opis lepo pokaže, kako se v enem programu povezujeta oba dela intervencij s pomočjo konja: terapija s pomočjo konja (TPK), ki jo vodi strokovnjak z zdravstveno ali pedagoško izobrazbo in dodatnim znanjem za delo s konjem, ter aktivnosti s pomočjo konja (APK), kot je vsakodnevna skrb za konje, ki krepi samostojnost, odgovornost in občutek pripadnosti. Ključno vlogo ima pri tem ekipa, v kateri vsak prispeva svoje znanje: terapevt cilje in strokovno vodenje, inštruktor in pomočnik pa varnost konja in udeleženca.</p>
+
+<h2>Kako to urejajo drugod</h2>
+<p>V tujini je vprašanje, kako programe s konji umestiti v sistem zdravstva in socialnega varstva, že dolgo predmet strokovnih razprav. Raziskovalna služba nemškega zveznega parlamenta je leta 2020 pripravila primerjavo, kako so terapije s pomočjo konja financirane v Nemčiji in nekaterih drugih evropskih državah. Pregled pokaže zelo različne rešitve.</p>
+<p>V Avstriji lahko zdravstvena zavarovalnica stroške krije v okviru fizioterapije ali delovne terapije, Avstrijska zdravstvena blagajna (ÖGK) pa to možnost navaja na primer pri otroški cerebralni paralizi in multipli sklerozi. V Švici obvezno zdravstveno zavarovanje stroške krije pri multipli sklerozi, invalidsko zavarovanje pa pri prirojeni cerebralni paralizi in trisomiji 21 do 20. leta starosti. V Nemčiji zakonska zdravstvena zavarovalnica stroškov ne krije, ker skupni zvezni odbor leta 2006 koristi ni ocenil kot dovolj dokazane. Tam se zato programi financirajo drugače, posamezni programi terapevtskega jahanja pa lahko dobijo podporo tudi v okviru pomoči otrokom in mladim.</p>
+<p>V ZDA Ameriško združenje za hipoterapijo (AHA) poudarja, da gibanje konja uporabljajo licencirani fizioterapevti, delovni terapevti in logopedi kot eno od orodij v okviru svoje terapije. Zato se storitev obračuna po šifrah teh terapij in ne kot ločena storitev. Ameriški svet za konje (American Horse Council) skupaj s PATH Intl. in AHA opozarja, da posebna šifra, ki to delo opisuje kot ločeno in »eksperimentalno« storitev, vodi v zavrnitve zahtevkov, zato si prizadevajo za jasnejšo zakonsko opredelitev. Ena od zveznih držav, Kolorado, ima že zakon, ki programu Medicaid izrecno nalaga plačilo terapije z uporabo gibanja konja.</p>
+
+<h2>Kaj lahko iz tega vzamemo</h2>
+<p>Primeri iz tujine nakazujejo, da je za stabilno financiranje pomembno jasno opredeliti, kdo program izvaja, s kakšno izobrazbo, za katere cilje in kako se spremljajo rezultati. Tudi slovenska stroka ima pri tem dobra izhodišča: skupno terminologijo, register strokovnjakov z ustreznim usposabljanjem, interdisciplinarne ekipe v javnih zavodih in prve raziskave, ki nastajajo v sodelovanju s kliničnimi ustanovami.</p>
+<p>Pri nas programe TPK in APK danes financirajo starši, zavodi iz lastnih sredstev, društva, donatorji in projekti. Vsak od teh virov je dragocen, dolgoročno pa bodo programi najbolj stabilni, ko se bodo povezovali med seboj. Javni zavodi lahko z izkušnjami in podatki pokažejo, kako program deluje v vsakdanjem življenju uporabnikov. Centri lahko svoje znanje delijo z zavodi, ki konj nimajo. Raziskovalci lahko pomagajo, da učinke spremljamo natančno in pošteno, podjetja in fundacije pa lahko podprejo konkretne programe, dokler ne najdejo trajnejšega mesta v sistemu.</p>
+<p>Če ste zavod, ki izvaja program s konji ali bi ga rad začel, center, ki bi z zavodi rad sodeloval, ali raziskovalec, ki ga zanima to področje, nam pišite na <a href="mailto:info.equeli@gmail.com">info.equeli@gmail.com</a>. Programe, ki čakajo na podporo, si lahko ogledate na strani <a href="/za-podpornike/">Za donatorje</a>, sodelovanja med centri in ustanovami pa v <a href="/za-sole-in-zavode/#mreza">Mreži sodelovanj</a>.</p>
+
+<h2>Viri</h2>
+<ul class="art-sources">
+  <li><a href="https://www.bundestag.de/resource/blob/827938/05d9b516b330d5d22252271b51408d7d/WD-9-096-20-pdf-data.pdf" target="_blank" rel="noopener">Wissenschaftliche Dienste des Deutschen Bundestages: Zur Kostenübernahme einer Hippotherapie im Rahmen der gesetzlichen Krankenversicherung in Deutschland und ausgewählten europäischen Ländern (WD 9 - 3000 - 096/20), 2020</a></li>
+  <li><a href="https://www.americanhippotherapyassociation.org/assets/docs/AHA-Coding-and-billing-position-March-2018-1.pdf" target="_blank" rel="noopener">American Hippotherapy Association: Position on Coding and Billing When Hippotherapy Is Part of a Plan of Care, 2018</a></li>
+  <li><a href="https://horsecouncil.org/project/poorly-written-insurance-codes-cause-patients-to-lose-care/" target="_blank" rel="noopener">American Horse Council: Poorly written insurance codes cause patients to lose care</a></li>
+  <li><a href="/izvajalci/">Equeli.si: profil CUDV Draga (podatki centra, december 2026)</a></li>
+</ul>
+"""
+
 BODY_PREDANOST = """
 <p class="art-meta">Pripravil: Equeli.si · Pogled na področje · Viri so navedeni na koncu</p>
 
@@ -276,6 +304,10 @@ BODY_NASRCJU = """
 """
 
 ARTICLES = [
+    dict(slug="programi-s-konji-v-javnih-zavodih", rubric="analize", date="2026-12-31",
+         title="Programi s konji v javnih zavodih: kako jih razumejo in podpirajo drugod",
+         lede="Nekateri slovenski javni zavodi imajo lastne konje in interdisciplinarne ekipe. Pogledali smo, kako je organiziran eden od teh programov in kako terapije s pomočjo konja umeščajo v sistem v Avstriji, Švici, Nemčiji in ZDA.",
+         body=BODY_ZAVODI),
     dict(slug="od-predanosti-do-poklica", rubric="analize", date="2026-12-29",
          title="Od predanosti do poklica: kako bodo programi s konji dolgoročno uspešni",
          lede="Strokovnjaki, ki po Evropi izvajajo intervencije s pomočjo konj, v svoje delo vlagajo veliko osebne predanosti, njihovi programi pa pogosto nimajo stabilnega financiranja. V članku predstavljamo, kaj o tem kažejo raziskave iz tujine in kaj to pomeni za Slovenijo.",
